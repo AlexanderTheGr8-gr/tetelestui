@@ -1,0 +1,8 @@
+[package]
+name = "tetelestui-native-incompatible"
+version = "1.0.0-rc.1"
+edition = "2026"
+
+[lib]
+name = "tetelestui_plugin_incompatible"
+crate-type = ["cdylib"]

@@ -1,0 +1,65 @@
+{
+  "type": "rwMsgDialog",
+  "state": {
+    "active": true,
+    "title": "rat-widget MsgDialog",
+    "message": [
+      "# Tetelestui",
+      "Schema-built modal message dialog."
+    ]
+  },
+  "props": {
+    "markdown": true,
+    "hide_paragraph_focus": true,
+    "width": "70%",
+    "height": "min:10",
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "markdown_header_1": {
+      "fg": "cyan",
+      "bold": true
+    },
+    "markdown_header_n": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        },
+        "title_style": {
+          "fg": "cyan",
+          "bold": true
+        },
+        "padding": {
+          "left": 1,
+          "right": 1,
+          "top": 1,
+          "bottom": 1
+        }
+      }
+    },
+    "button_style": {
+      "style": {
+        "fg": "white",
+        "bg": "black"
+      },
+      "focus_style": {
+        "fg": "black",
+        "bg": "cyan",
+        "bold": true
+      },
+      "armed_style": {
+        "fg": "black",
+        "bg": "yellow",
+        "bold": true
+      }
+    }
+  }
+}

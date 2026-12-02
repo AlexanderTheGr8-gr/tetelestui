@@ -1,0 +1,68 @@
+{
+  "type": "rwStatusLineStacked",
+  "props": {
+    "style": {
+      "fg": "white",
+      "bg": "dark_gray"
+    },
+    "center_margin": 2,
+    "start": [
+      {
+        "text": {
+          "text": " Tetelestui ",
+          "style": {
+            "fg": "black",
+            "bg": "cyan",
+            "bold": true
+          }
+        },
+        "gap": {
+          "text": "$slant_bl_tr",
+          "style": {
+            "fg": "cyan",
+            "bg": "blue"
+          }
+        }
+      },
+      {
+        "text": {
+          "text": " JSON ",
+          "style": {
+            "fg": "white",
+            "bg": "blue"
+          }
+        },
+        "gap": {
+          "text": "$slant_bl_tr",
+          "style": {
+            "fg": "blue",
+            "bg": "dark_gray"
+          }
+        }
+      }
+    ],
+    "center": {
+      "text": "rat-widget/statusline_stacked",
+      "alignment": "center"
+    },
+    "end": [
+      {
+        "text": {
+          "text": " ready ",
+          "style": {
+            "fg": "black",
+            "bg": "green",
+            "bold": true
+          }
+        },
+        "gap": {
+          "text": "$slant_bl_tr",
+          "style": {
+            "fg": "green",
+            "bg": "dark_gray"
+          }
+        }
+      }
+    ]
+  }
+}

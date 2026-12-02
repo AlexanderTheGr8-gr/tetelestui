@@ -1,0 +1,88 @@
+{
+  "type": "rBarChart",
+  "props": {
+    "constructor": "grouped",
+    "data": [
+      {
+        "label": {
+          "spans": [
+            {
+              "content": "Group A",
+              "style": {
+                "fg": "cyan",
+                "bold": true
+              }
+            }
+          ]
+        },
+        "bars": [
+          {
+            "label": "A0",
+            "value": 4,
+            "text_value": "4",
+            "style": {
+              "fg": "light_green"
+            }
+          },
+          {
+            "label": "A1",
+            "value": 7,
+            "text_value": "7",
+            "style": {
+              "fg": "yellow"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Group B",
+        "bars": [
+          {
+            "label": "B0",
+            "value": 5,
+            "text_value": "5",
+            "value_style": {
+              "fg": "black",
+              "bg": "white",
+              "bold": true
+            }
+          },
+          {
+            "label": "B1",
+            "value": 9,
+            "text_value": "9"
+          }
+        ]
+      }
+    ],
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " Schema BarChart ",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    },
+    "bar_width": 5,
+    "bar_gap": 1,
+    "group_gap": 4,
+    "bar_set": "nine_levels",
+    "max": 10,
+    "bar_style": {
+      "fg": "green"
+    },
+    "value_style": {
+      "fg": "white",
+      "bold": true
+    },
+    "label_style": {
+      "fg": "gray"
+    },
+    "style": {
+      "fg": "white"
+    },
+    "direction": "vertical"
+  }
+}

@@ -1,0 +1,1453 @@
+{
+    "version": 1,
+    "app": {
+        "title": "File manager",
+        "permissions": [
+            "$fs.copy",
+            "$fs.move",
+            "$fs.rename",
+            "$fs.mkdir",
+            "$fs.delete"
+        ],
+        "help": false
+    },
+    "state": {
+        "data": {
+            "path": ".",
+            "path_input": ".",
+            "selected": [],
+            "argument": ""
+        },
+        "widgets": {
+            "screen": "browse",
+            "busy": false,
+            "rows": [],
+            "message": "",
+            "scan": null,
+            "current": null,
+            "result": null,
+            "operation": "",
+            "prompt": ""
+        }
+    },
+    "focus": {
+        "initial": "files_table"
+    },
+    "layers": [
+        {
+            "id": "browse",
+            "root": "browse_form",
+            "visible": {
+                "$eq": [
+                    "$/widgets/screen",
+                    "browse"
+                ]
+            }
+        },
+        {
+            "id": "command",
+            "root": "command_form",
+            "visible": {
+                "$eq": [
+                    "$/widgets/screen",
+                    "command"
+                ]
+            }
+        }
+    ],
+    "on_global": {
+        "app.ready": "scan",
+        "key:escape": [
+            {
+                "action": "event.prevent_default"
+            },
+            {
+                "$if": [
+                    {
+                        "$eq": [
+                            "$/widgets/screen",
+                            "command"
+                        ]
+                    },
+                    {
+                        "$if": [
+                            {
+                                "$not": "$/widgets/busy"
+                            },
+                            "cancel",
+                            null
+                        ]
+                    },
+                    {
+                        "action": "quit"
+                    }
+                ]
+            }
+        ],
+        "key:enter": {
+            "$if": [
+                {
+                    "$not": "$/widgets/busy"
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "$if": [
+                            {
+                                "$eq": [
+                                    "$/widgets/screen",
+                                    "command"
+                                ]
+                            },
+                            {
+                                "$if": [
+                                    {
+                                        "$eq": [
+                                            "$/widgets/operation",
+                                            "delete"
+                                        ]
+                                    },
+                                    "apply",
+                                    {
+                                        "$if": [
+                                            {
+                                                "$ne": [
+                                                    "$/data/argument",
+                                                    ""
+                                                ]
+                                            },
+                                            "apply",
+                                            null
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "$if": [
+                                    {
+                                        "$eq": [
+                                            "$/runtime/focused",
+                                            "path_input"
+                                        ]
+                                    },
+                                    "scan",
+                                    "open"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                null
+            ]
+        },
+        "key:f5": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/data/path_input",
+                        "value": "$/data/path"
+                    },
+                    "scan"
+                ],
+                null
+            ]
+        },
+        "key:f7": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    "parent"
+                ],
+                null
+            ]
+        },
+        "key:f2": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    "prepare_rename"
+                ],
+                null
+            ]
+        },
+        "key:f3": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    "prepare_copy"
+                ],
+                null
+            ]
+        },
+        "key:f4": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    "prepare_move"
+                ],
+                null
+            ]
+        },
+        "key:f6": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    "prepare_mkdir"
+                ],
+                null
+            ]
+        },
+        "key:f8": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    "prepare_delete"
+                ],
+                null
+            ]
+        },
+        "key: ": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.selection.toggle_row",
+                        "target": "files_table",
+                        "advance": true
+                    }
+                ],
+                null
+            ]
+        },
+        "key:shift+a": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.selection.select_all",
+                        "target": "files_table"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:a": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.selection.select_visible",
+                        "target": "files_table"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:i": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.selection.invert_visible",
+                        "target": "files_table"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:shift+i": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.selection.invert",
+                        "target": "files_table"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:ctrl+@": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.selection.range",
+                        "target": "files_table"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:ctrl+ ": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.selection.range",
+                        "target": "files_table"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:up": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.move",
+                        "target": "files_table",
+                        "direction": "up"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:down": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.move",
+                        "target": "files_table",
+                        "direction": "down"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:page_up": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.page",
+                        "target": "files_table",
+                        "direction": "up"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:page_down": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.page",
+                        "target": "files_table",
+                        "direction": "down"
+                    }
+                ],
+                null
+            ]
+        },
+        "key:left": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.scroll",
+                        "target": "files_table",
+                        "dx": -1
+                    }
+                ],
+                null
+            ]
+        },
+        "key:right": {
+            "$if": [
+                {
+                    "$and": [
+                        {
+                            "$eq": [
+                                "$/widgets/screen",
+                                "browse"
+                            ]
+                        },
+                        {
+                            "$not": "$/widgets/busy"
+                        },
+                        {
+                            "$eq": [
+                                "$/runtime/focused",
+                                "files_table"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "action": "event.prevent_default"
+                    },
+                    {
+                        "action": "table.scroll",
+                        "target": "files_table",
+                        "dx": 1
+                    }
+                ],
+                null
+            ]
+        }
+    },
+    "nodes": {
+        "browse_form": {
+            "type": "rLayout",
+            "props": {
+                "direction": "vertical",
+                "constraints": [
+                    "length:1",
+                    "min:1",
+                    "length:1",
+                    "length:1",
+                    "length:1"
+                ],
+                "spacing": 0
+            },
+            "children": [
+                {
+                    "type": "rLayout",
+                    "props": {
+                        "direction": "horizontal",
+                        "constraints": [
+                            "length:6",
+                            "min:1"
+                        ],
+                        "spacing": 0
+                    },
+                    "children": [
+                        {
+                            "type": "rParagraph",
+                            "props": {
+                                "text": "Path: "
+                            }
+                        },
+                        {
+                            "type": "rwTextInput",
+                            "id": "path_input",
+                            "bind": "$/data/path_input",
+                            "focus": {
+                                "enabled": true,
+                                "order": 10
+                            },
+                            "props": {
+                                "focus_style": {
+                                    "fg": "black",
+                                    "bg": "yellow"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "yAdvancedTable",
+                    "id": "files_table",
+                    "bind": "$/data/selected",
+                    "focus": {
+                        "enabled": true,
+                        "order": 20
+                    },
+                    "props": {
+                        "columns": [
+                            {
+                                "key": "kind",
+                                "title": "Type",
+                                "width": "length:11",
+                                "scroll": false
+                            },
+                            {
+                                "key": "name",
+                                "title": "Name",
+                                "width": {
+                                    "fill": 1
+                                }
+                            },
+                            {
+                                "key": "size",
+                                "title": "Bytes",
+                                "width": "length:12",
+                                "scroll": false
+                            }
+                        ],
+                        "data": "$/widgets/rows",
+                        "value_field": "path",
+                        "multiple": true,
+                        "selection": {
+                            "mode": "multi",
+                            "navigation": "cursor",
+                            "marker": "cursor",
+                            "cursor_prefix": "> ",
+                            "selected_style": {
+                                "fg": "black",
+                                "bg": "cyan"
+                            }
+                        },
+                        "cell_scroll": true,
+                        "scroll": {
+                            "vertical": true,
+                            "horizontal": true,
+                            "horizontal_mode": "overflowing_cells_only",
+                            "clamp_cells": true,
+                            "page_overlap": 2
+                        },
+                        "status_line": true,
+                        "header_style": {
+                            "underlined": true
+                        },
+                        "column_spacing": 1
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": "$/widgets/message"
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": "Enter: Open/go | Tab: Path/table | Space: Select | F2: Rename | F3: Copy | F4: Move | F5: Refresh | F6: Mkdir | F7: Parent | F8: Delete | Esc: Quit"
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": "↑↓ PgUp/PgDn: Navigate | ←→: Scroll | A/a: All/visible | I/i: Invert | Ctrl+Space: Range"
+                    }
+                }
+            ]
+        },
+        "command_form": {
+            "type": "rLayout",
+            "props": {
+                "direction": "vertical",
+                "constraints": [
+                    "length:1",
+                    "length:1",
+                    "length:1",
+                    "length:1",
+                    "min:0"
+                ],
+                "spacing": 0
+            },
+            "children": [
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": "$/widgets/prompt"
+                    }
+                },
+                {
+                    "type": "rwTextInput",
+                    "id": "command_argument",
+                    "bind": "$/data/argument",
+                    "focus": {
+                        "enabled": true,
+                        "order": 10
+                    },
+                    "props": {
+                        "focus_style": {
+                            "fg": "black",
+                            "bg": "yellow"
+                        }
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": {
+                            "$format_0": [
+                                "{{n}} selected entries. Enter: Confirm | Esc: Cancel",
+                                {
+                                    "n": {
+                                        "$len": "$/data/selected"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": "Existing destinations are not overwritten. Delete is nonrecursive."
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": ""
+                    }
+                }
+            ]
+        }
+    },
+    "actions": {
+        "scan": [
+            {
+                "action": "set",
+                "target": "$/widgets/busy",
+                "value": true
+            },
+            {
+                "action": "set",
+                "target": "$/widgets/message",
+                "value": "Reading directory…"
+            },
+            {
+                "$fs.list": {
+                    "path": "$/data/path_input",
+                    "cwd": "$/data/path",
+                    "include_root": true,
+                    "hidden": true,
+                    "result": "$/widgets/scan",
+                    "on_error": "continue"
+                }
+            },
+            {
+                "$if": [
+                    "$/widgets/scan/ok",
+                    [
+                        {
+                            "action": "set",
+                            "target": "$/data/path",
+                            "value": "$/widgets/scan/data/0/path"
+                        },
+                        {
+                            "action": "set",
+                            "target": "$/data/path_input",
+                            "value": "$/data/path"
+                        },
+                        {
+                            "action": "set",
+                            "target": "$/widgets/rows",
+                            "value": {
+                                "$filter": [
+                                    "$/widgets/scan/data",
+                                    {
+                                        "$ne": [
+                                            "$l_e/path",
+                                            "$/data/path"
+                                        ]
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "action": "set",
+                            "target": "$/data/selected",
+                            "value": []
+                        },
+                        {
+                            "action": "set",
+                            "target": "$/widgets/message",
+                            "value": {
+                                "$format_0": [
+                                    "{{n}} entries",
+                                    {
+                                        "n": {
+                                            "$len": "$/widgets/rows"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    [
+                        {
+                            "action": "set",
+                            "target": "$/data/path_input",
+                            "value": "$/data/path"
+                        },
+                        {
+                            "action": "set",
+                            "target": "$/widgets/message",
+                            "value": {
+                                "$format_0": [
+                                    "Cannot read directory: {{error}}",
+                                    {
+                                        "error": "$/widgets/scan/errors/0/message"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                ]
+            },
+            {
+                "action": "set",
+                "target": "$/widgets/busy",
+                "value": false
+            },
+            {
+                "action": "focus",
+                "target": "files_table"
+            }
+        ],
+        "parent": [
+            {
+                "$if": [
+                    {
+                        "$ne": [
+                            {
+                                "$path.parent": "$/data/path"
+                            },
+                            null
+                        ]
+                    },
+                    [
+                        {
+                            "action": "set",
+                            "target": "$/data/path_input",
+                            "value": {
+                                "$path.parent": "$/data/path"
+                            }
+                        },
+                        "scan"
+                    ],
+                    null
+                ]
+            }
+        ],
+        "open": [
+            {
+                "action": "set",
+                "target": "$/widgets/current",
+                "value": {
+                    "$state": {
+                        "$format_0": [
+                            "widgets/rows/{{index}}",
+                            {
+                                "index": {"$int": "$/widgets/files_table/lead"}
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "$if": [
+                    {
+                        "$eq": [
+                            "$/widgets/current/kind",
+                            "directory"
+                        ]
+                    },
+                    [
+                        {
+                            "action": "set",
+                            "target": "$/data/path_input",
+                            "value": "$/widgets/current/path"
+                        },
+                        "scan"
+                    ],
+                    {
+                        "action": "set",
+                        "target": "$/widgets/message",
+                        "value": "Enter opens directories. Use Space to select files."
+                    }
+                ]
+            }
+        ],
+        "cancel": [
+            {
+                "action": "set",
+                "target": "$/widgets/screen",
+                "value": "browse"
+            },
+            {
+                "action": "focus",
+                "target": "files_table"
+            }
+        ],
+        "apply": [
+            {
+                "action": "set",
+                "target": "$/widgets/busy",
+                "value": true
+            },
+            {
+                "action": "set",
+                "target": "$/widgets/message",
+                "value": "Working…"
+            },
+            {
+                "$if": [
+                    {
+                        "$eq": [
+                            "$/widgets/operation",
+                            "copy"
+                        ]
+                    },
+                    {
+                        "$fs.copy": {
+                            "from": "$/data/selected",
+                            "to": "$/data/argument",
+                            "cwd": "$/data/path",
+                            "recursive": true,
+                            "result": "$/widgets/result",
+                            "on_error": "continue"
+                        }
+                    },
+                    {
+                        "$if": [
+                            {
+                                "$eq": [
+                                    "$/widgets/operation",
+                                    "move"
+                                ]
+                            },
+                            {
+                                "$fs.move": {
+                                    "from": "$/data/selected",
+                                    "to": "$/data/argument",
+                                    "cwd": "$/data/path",
+                                    "result": "$/widgets/result",
+                                    "on_error": "continue"
+                                }
+                            },
+                            {
+                                "$if": [
+                                    {
+                                        "$eq": [
+                                            "$/widgets/operation",
+                                            "rename"
+                                        ]
+                                    },
+                                    {
+                                        "$fs.rename": {
+                                            "from": "$/data/selected/0",
+                                            "name": "$/data/argument",
+                                            "result": "$/widgets/result",
+                                            "on_error": "continue"
+                                        }
+                                    },
+                                    {
+                                        "$if": [
+                                            {
+                                                "$eq": [
+                                                    "$/widgets/operation",
+                                                    "mkdir"
+                                                ]
+                                            },
+                                            {
+                                                "$fs.mkdir": {
+                                                    "path": "$/data/argument",
+                                                    "cwd": "$/data/path",
+                                                    "result": "$/widgets/result",
+                                                    "on_error": "continue"
+                                                }
+                                            },
+                                            {
+                                                "$fs.delete": {
+                                                    "path": "$/data/selected",
+                                                    "recursive": false,
+                                                    "result": "$/widgets/result",
+                                                    "on_error": "continue"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "action": "set",
+                "target": "$/widgets/screen",
+                "value": "browse"
+            },
+            "scan",
+            {
+                "action": "set",
+                "target": "$/widgets/message",
+                "value": {
+                    "$if": [
+                        "$/widgets/result/ok",
+                        "Operation completed.",
+                        {
+                            "$format_0": [
+                                "Operation {{status}}: {{error}}",
+                                {
+                                    "status": "$/widgets/result/status",
+                                    "error": "$/widgets/result/errors/0/message"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "prepare_copy": {
+            "$if": [
+                {
+                    "$gt": [
+                        {
+                            "$len": "$/data/selected"
+                        },
+                        0
+                    ]
+                },
+                [
+                    {
+                        "action": "set",
+                        "target": "$/widgets/operation",
+                        "value": "copy"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/prompt",
+                        "value": "Copy selected entries to existing directory:"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/data/argument",
+                        "value": ""
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/screen",
+                        "value": "command"
+                    },
+                    {
+                        "action": "focus",
+                        "target": "command_argument"
+                    }
+                ],
+                {
+                    "action": "set",
+                    "target": "$/widgets/message",
+                    "value": "Select entries first."
+                }
+            ]
+        },
+        "prepare_move": {
+            "$if": [
+                {
+                    "$gt": [
+                        {
+                            "$len": "$/data/selected"
+                        },
+                        0
+                    ]
+                },
+                [
+                    {
+                        "action": "set",
+                        "target": "$/widgets/operation",
+                        "value": "move"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/prompt",
+                        "value": "Move selected entries to existing directory:"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/data/argument",
+                        "value": ""
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/screen",
+                        "value": "command"
+                    },
+                    {
+                        "action": "focus",
+                        "target": "command_argument"
+                    }
+                ],
+                {
+                    "action": "set",
+                    "target": "$/widgets/message",
+                    "value": "Select entries first."
+                }
+            ]
+        },
+        "prepare_rename": {
+            "$if": [
+                {
+                    "$eq": [
+                        {
+                            "$len": "$/data/selected"
+                        },
+                        1
+                    ]
+                },
+                [
+                    {
+                        "action": "set",
+                        "target": "$/widgets/operation",
+                        "value": "rename"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/prompt",
+                        "value": "Rename selected entry (new basename):"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/data/argument",
+                        "value": ""
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/screen",
+                        "value": "command"
+                    },
+                    {
+                        "action": "focus",
+                        "target": "command_argument"
+                    }
+                ],
+                {
+                    "action": "set",
+                    "target": "$/widgets/message",
+                    "value": "Select exactly one entry."
+                }
+            ]
+        },
+        "prepare_mkdir": {
+            "$if": [
+                true,
+                [
+                    {
+                        "action": "set",
+                        "target": "$/widgets/operation",
+                        "value": "mkdir"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/prompt",
+                        "value": "Create directory:"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/data/argument",
+                        "value": ""
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/screen",
+                        "value": "command"
+                    },
+                    {
+                        "action": "focus",
+                        "target": "command_argument"
+                    }
+                ],
+                {
+                    "action": "set",
+                    "target": "$/widgets/message",
+                    "value": "Select entries first."
+                }
+            ]
+        },
+        "prepare_delete": {
+            "$if": [
+                {
+                    "$gt": [
+                        {
+                            "$len": "$/data/selected"
+                        },
+                        0
+                    ]
+                },
+                [
+                    {
+                        "action": "set",
+                        "target": "$/widgets/operation",
+                        "value": "delete"
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/prompt",
+                        "value": "Delete selected entries? Only files or empty directories."
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/data/argument",
+                        "value": ""
+                    },
+                    {
+                        "action": "set",
+                        "target": "$/widgets/screen",
+                        "value": "command"
+                    },
+                    {
+                        "action": "focus",
+                        "target": "command_argument"
+                    }
+                ],
+                {
+                    "action": "set",
+                    "target": "$/widgets/message",
+                    "value": "Select entries first."
+                }
+            ]
+        }
+    }
+}

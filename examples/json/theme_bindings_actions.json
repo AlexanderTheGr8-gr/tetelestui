@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "state": {
+    "data": {
+      "user": "Alexandros",
+      "dirty": false,
+      "saved": false,
+      "messages": []
+    },
+    "widgets": {
+      "name_input": {
+        "enabled": true
+      }
+    },
+    "runtime": {
+      "layers": {
+        "popup": {
+          "visible": false
+        }
+      }
+    }
+  },
+  "theme": {
+    "engine": "rat-theme4",
+    "palette": "Imperial",
+    "style": {
+      "input": {
+        "fg": "white",
+        "bg": "black"
+      },
+      "focus": {
+        "fg": "cyan",
+        "bold": true
+      },
+      "input_focus": {
+        "base": "focus",
+        "bg": "black"
+      },
+      "status": {
+        "fg": "yellow"
+      }
+    },
+    "styles": {
+      "textInput": {
+        "style": "$style.input",
+        "focus_style": "$style.input_focus"
+      }
+    }
+  },
+  "actions": {
+    "saveAndQuit": [
+      {
+        "action": "set",
+        "path": "$/data/saved",
+        "value": true
+      },
+      {
+        "action": "array.push",
+        "path": "$/data/messages",
+        "value": "saved"
+      },
+      {
+        "action": "emit",
+        "name": "save",
+        "target": "$/data"
+      },
+      {
+        "action": "quit"
+      }
+    ],
+    "markDirty": [
+      {
+        "action": "set",
+        "target": "$/data",
+        "field": "dirty",
+        "value": true
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "body",
+      "root": "main"
+    },
+    {
+      "id": "popup",
+      "root": "help"
+    }
+  ],
+  "focus": {
+    "initial": "name_input"
+  },
+  "on": {
+    "key:ctrl+s": [
+      {
+        "action": "saveAndQuit"
+      }
+    ],
+    "key:f1": [
+      {
+        "action": "layer.show",
+        "layer": "popup"
+      }
+    ]
+  },
+  "children": [
+    {
+      "type": "rLayout",
+      "id": "main",
+      "children": [
+        {
+          "type": "rwTextInput",
+          "id": "name_input",
+          "focus": {
+            "enabled": true,
+            "order": 10
+          },
+          "bind": "$/data/user",
+          "style": "textInput",
+          "props": {
+            "text": {
+              "$format_0": [
+                "Current user: {{v0}}",
+                {
+                  "v0": "$/data/user"
+                }
+              ]
+            },
+            "focused_style": {
+              "$if": [
+                {
+                  "$eq": [
+                    "$/runtime/focused",
+                    "name_input"
+                  ]
+                },
+                "$style.input_focus",
+                "$style.input"
+              ]
+            }
+          },
+          "on": {
+            "change": [
+              {
+                "action": "markDirty"
+              }
+            ],
+            "submit": [
+              {
+                "action": "saveAndQuit"
+              }
+            ]
+          }
+        },
+        {
+          "type": "rParagraph",
+          "id": "status",
+          "style": "$style.status",
+          "props": {
+            "text": {
+              "$format_0": [
+                "dirty={{v0}} saved={{v1}}",
+                {
+                  "v0": "$/data/dirty",
+                  "v1": "$/data/saved"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "props": {
+        "direction": "vertical"
+      }
+    },
+    {
+      "type": "rwPopup",
+      "id": "help",
+      "children": [
+        {
+          "type": "rParagraph",
+          "id": "help_text",
+          "props": {
+            "text": "F1 opens this layer; Esc closes it."
+          }
+        }
+      ]
+    }
+  ]
+}

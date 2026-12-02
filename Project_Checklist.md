@@ -1,0 +1,247 @@
+## Verification status — 2026-12-02
+
+The latest supplied test bundle passed compilation, workspace/Phase 19, offline runtime, Gates 2–3 and Level 3. Gate 4 completed 36/36 cases; its stale expected count and formatting errors were corrected. The user subsequently reported all gates passed after the whitespace-only event changes. That successful baseline predates the new ownership-picker scanning/acknowledgement UI; its added tests and actual release build still require a fresh run. Windows remains unverified. Items marked as implemented are not necessarily exhaustively tested.
+
+- [ ] V1 — core engine and public schema contract
+	- [x] JSON, YAML/YML and HJSON loaders normalize to one schema representation.
+	- [x] Standalone and library modes use the same runtime, registry, renderer and upstream widgets.
+	- [x] Separate Ratatui, rat-widget and Tetelestui behavior; never modify upstream sources or infer widget type from properties.
+	- [x] Canonical type names, `r`/`rw`/`y` aliases, free unprefixed names, deterministic Ref/layout/surface shorthand and collision checks.
+	- [x] Register all 60 roadmap widget/structural types.
+		- [x] Ratatui (20): Layout, BarChart, Block, Monthly, Canvas, Chart, Clear, Fill, Gauge, LineGauge, Line, List, Logo, Mascot, Paragraph, Scrollbar, Sparkline, Span, Table, Tabs.
+		- [x] rat-widget (34): Button, Calendar, Checkbox, Choice, Clipper, Combobox, DateInput, DialogFrame, FileDialog, Form, Hover, LineNumber, List, MenuLine, PopupMenu, Menubar, MsgDialog, NumberInput, Paired, Paragraph, Popup, Radio, Shadow, Slider, Splitter, StatusLine, StatusLineStacked, Tabbed, Table, TextInput, TextInputMask, TextArea, Toolbar, View.
+		- [x] Tetelestui (6): Overlay, Margin, Ref, SurfaceRef, Absolute, AdvancedTable.
+	- [x] Expressions: recursive resolution, truthiness, `$$` escaping, state fetch, negated fetch, lazy conditionals, formatting, casts, comparison and boolean operators.
+	- [x] Collection expressions: loop locals, map/filter/sort, len, contains, min/max; scalar casts and array rejection with map guidance.
+	- [x] Document the actual `$sort` contract: numeric-convertible pairs compare numerically; other keys use string comparison, so `file10` precedes `file2`.
+	- [ ] Decide separately whether natural filename sorting should be added; no change to current ordering.
+	- [ ] App and state model
+		- [x] Configurable focus-history and macro-depth limits.
+		- [x] Separate data/widgets/runtime namespaces, JSON projections, application result and private persistent native state.
+		- [x] Enforce read-only runtime mirrors and root object invariants at schema-driven mutation boundaries; leave internal state setters untouched.
+		- [x] Per-ID visible/enabled defaults, anonymous element defaults, explicit expressions and implicit/explicit value bindings.
+		- [x] Implement `app` title, version, description and author-supplied help shortcut descriptions.
+		- [x] Implement default-enabled F1 help, configurable key, false to disable, preserve explicit event bindings and widget focus.
+		- [x] Implement `app.logs` and explicit log action; report rejected writes.
+		- [x] Verify state-boundary, logging and help regressions (7/7 in supplied 2026-12-01 workspace log).
+		- [x] Use `on`/`on_global` for event bindings instead of a separate keymap mechanism.
+		- [x] Decline separate general validation feature; retain structural and runtime error reporting.
+		- [x] Remove obsolete general `keymap`/`validation` requirements; retain compatibility with existing schemas without inventing behavior.
+	- [x] Visibility and enabled gating: ancestors, layers, groups, input/focus/hit participation and persistent native state.
+	- [x] Control groups: independent membership and gates, multi-group eligibility, group-target actions and no inherited group props.
+	- [x] Themes: rat-theme4 palettes, concrete style namespace, type/code bundles, inheritance, recursive merge, explicit props and runtime overlays.
+	- [x] Identity and resolved structure: named/inline/anonymous nodes, duplicate active placement rejection, shared resolved ancestry, Ref identity preservation.
+	- [x] Common element fields, registered property/child/placement capabilities, rich Span/Line/Paragraph text and Block titles.
+	- [x] Reusable layout definitions/instances, recursive prop patching, upstream rLayout constraints/flex/spacing/margins and hidden-child constraint handling.
+	- [ ] Persistent native-state registry and generic capabilities
+		- [x] Central registry for stateless/stateful/container types, native state factory/store, state patch/projection, read/write bindings and focus/cursor projection.
+		- [x] Registered event handlers, child layout/after-render/special rendering, active children, named surfaces and relocation; one normal Buffer path.
+		- [x] Register `focus_navigation` capability; use it for FileDialog and external widgets instead of a type check.
+	- [x] Focus: one authority, independent focus groups, order/inheritance, remembered focus, traps, history, eligibility, blur/focus vetoes and force-focus.
+	- [x] Events: raw/native/named/internal categories, global capture, surface routing, widget input, resolved ancestry bubbling, contextual `$self`/`$data`, propagation/default controls.
+	- [x] Keyboard/mouse/system normalization, original event forwarding, matching down/up click, injected raw events, queued named events, infinite-event safety bound.
+	- [x] Dynamic action registry and schema macros: contextual targets, group selectors, captured macro arguments, late expression resolution and depth limits.
+	- [x] State, focus, layer, array, arithmetic, property and event actions; shorthand, negative indices and divide-by-zero warning.
+	- [x] Delay action: non-blocking continuation storage, rat-salsa timers and queued ResumeActions.
+	- [x] JSON/YAML/HJSON file output/append and schema-local data imports.
+	- [x] `process.spawn` with explicit schema grant, no launcher setup, explicit argument array, no implicit shell, asynchronous child reaping.
+	- [x] Return/quit semantics: explicit payload, override, default result and silent quit.
+	- [x] Layers and surfaces: ordered/rootless layers, runtime/schema gates, automatic/manual placement, source identity, paint/activation order, hidden destinations, input priority.
+	- [x] PopupCore arbitrary children, native popup/dialog ownership and focus-group modal policy.
+	- [x] Three distinct table families; advanced selection/value_field, cell/table horizontal scrolling and table actions.
+	- [x] Overlay/margin/block/absolute composition and registered structural semantics; no structural Group.
+	- [x] Splitter, Tabbed, DialogFrame, View, Clipper, Form, Hover, Paired and wrapped interactive widget adapters.
+	- [x] Breakpoints: non-overlap, default alternatives, runtime mirror and persistent Ref state.
+	- [x] Mouse hit regions, actual geometry, source identity, clipped relocation and paint-order routing.
+	- [ ] Shared rat-salsa runtime and host boundary
+		- [x] Production host: Crossterm/Timers/Tasks/Quit pollers, main-loop state ownership, queued events, control-based redraw; no competing scheduler.
+		- [x] Level 1 convenience runner migrated to the same rat-salsa timer/task pollers and continuation scheduling.
+		- [x] Verify Level 1 delayed-key and prequeued-delay PTY regressions (Gate 2, 6/6 passed).
+	- [x] RuntimeCore/host separation, derived resolved structure and native upstream interaction authority.
+	- [x] Runtime structural errors without a dedicated preflight validation pass.
+	- [x] Extensibility: empty/core registry, typed registrations, external actions, replacement, aliases, introspection and generic capabilities.
+	- [x] Comprehensive roadmap schema example, interactive playground, picker and A/B/C examples.
+- [ ] V1 — native plugins, executable and distribution
+	- [x] Level 1 compiled custom widgets and actions using the normal runtime.
+	- [x] Level 2 SDK deliberately excluded; version-specific native plugins accepted.
+	- [x] Level 3 dynamic Linux native registration: multiple plugins, shared registry/buffer, widgets/containers/actions, state/bindings, focus, events, child rendering and surfaces.
+	- [x] Reject duplicate/invalid/incompatible libraries; explicit owner lifetime, native state destruction and build fingerprint.
+	- [x] Independently build fixtures with compatible dependency graphs; verify actual loading, mouse targeting, overlapping surfaces, clipped relocation and destruction (14/14 passed).
+	- [x] Re-verify plugin-owned Tab navigation after fixing literal false layer visibility; supplied 2026-12-01 Level 3 run passed 15/15.
+	- [ ] Maintain experimental native ABI restrictions and verify matching release-profile host/plugin builds; no stable cross-version Rust ABI promised.
+	- [x] Production executable: path/ENV/discovery precedence, all formats, `--out`, help/version/build ID, plugin discovery and diagnostics (24/24 CLI cases passed).
+	- [x] Release scripts, independent author example, binary/source-kit packaging and checksums implemented.
+	- [ ] Verify Windows builds, terminal behavior, native plugin loading and distribution. Linux is the tested runtime target and only current release-builder target; Windows is experimental pending verification.
+	- [ ] Execute and verify actual Linux release build, release-profile plugins, standalone author example, install/run instructions and distributable archives.
+	- [x] Automated synthetic release packaging test checks archive contents, matching metadata, checksums and invalid version rejection in Gate 1.
+	- [x] Stage release candidates, verify the extracted executable and independently build the author plugin from the extracted source kit before publishing; synthetic extraction and orchestration checks passed. Actual release execution remains pending.
+- [ ] V1 — verification
+	- [x] Latest supplied compilation and Phase 19 passed.
+	- [x] Re-verify previous OS regression corrections: all 23 OS function regressions passed in the supplied run.
+	- [x] Re-run workspace after the rwTable scalar-cell fix; workspace and offline rendering passed in the supplied 2026-12-02 run.
+	- [x] Latest production playground / Level 1 runner and formats/results gates passed.
+	- [x] Re-verify CLI startup, worker, ownership-picker, ZIP and native discovery corrections: 31/34 cases passed in the supplied run.
+	- [x] Re-run Gate 4 after foreground PTY and file-manager synchronization fixes; all 36 cases passed in the supplied 2026-12-02 run. Corrected the stale expected count of 35; the user subsequently reported all gates passed.
+	- [x] Apply 385 previously reported formatting hunks and 93 exact hunks from the 2026-12-01 log; retain formatting check in Gate 1.
+	- [x] Unified `run_tests.sh`: Gate 1–4 and real Level 3; preserve failures; one upload archive containing all reports and source snapshot.
+	- [x] Direct gate invocations produce one report archive each; no new loose report files left in `logs/`.
+	- [ ] Re-run complete verification after this delivery; confirm rustfmt, workspace, Level 1 PTY, Level 3 and CLI results.
+	- [ ] Review remaining compiler warnings for genuine defects; avoid unrelated refactors.
+		- [x] Reject out-of-range gauge progress before upstream builder assertions; add endpoint and invalid-input regressions.
+		- [x] Release temporary Chart and Canvas coordinate storage after normal rendering; reject overflowing calendar/chart numeric inputs.
+		- [x] Avoid permanent custom-symbol allocations during Scrollbar and Sparkline rendering; reject overflowing DateInput dates and cursor positions.
+		- [x] Borrow menu/menu-bar/popup labels, LineGauge/BarChart custom symbols and structural Block border symbols during normal rendering.
+		- [x] Verify the existing redraw and numeric-boundary regressions (13/14 widget reference tests passed; the sole failure was the rwTable example).
+		- [x] Borrow DialogFrame/FileDialog labels and blocks, Form page marks and blocks, nested Paragraph/Chart/Gauge blocks during normal rendering.
+		- [x] Reject overflowing DialogFrame/FileDialog/MsgDialog constraints and dialog dimensions.
+		- [x] Review remaining static compatibility builders; deduplicate custom symbols, menu structures and chart coordinates, with normal borrowed rendering and public signatures unchanged.
+		- [x] Compile and run the scalar-table and static chart/menu reuse regressions (latest supplied workspace passed).
+		- [x] Reuse identical static-only list/splitter and custom border symbols across redraws; document process-lifetime storage for distinct symbols.
+	- [ ] Complete final roadmap acceptance and V1 release smoke test.
+- [ ] Documentation — offline HTML
+	- [x] Consolidate installation, CLI, application integration, examples, plugin development, embedding, architecture and release guidance in the offline HTML manual.
+	- [x] Review all seven superseded Markdown guides under `docs/`; integrate practical nonduplicated content in the existing offline pages, retire the outdated proposal/audit, and remove the old guides in the prepared source tree. Apply the explicit seven-file deletion list when importing the overwrite archive.
+	- [x] Keep the offline manual as the canonical public reference without GitHub Pages-specific layout or link changes.
+	- [x] Distribute HTML documentation rather than development Markdown; include standalone example schemas in the binary package.
+	- [x] PHP-style offline reference demo: index, category and leaf pages with signatures, parameters, result/context, errors, examples and cross-links.
+	- [x] Revised demo reviewed; linked signature parameters/types, plain language, no empty sections or planning text.
+	- [x] Initial HTML introduction and Basics examples.
+	- [x] Short introduction, architecture, installation/invocation and one minimal usable example are present in the offline manual.
+	- [ ] The Basics: complete remaining detail and verify all examples; include layout, focus, layers, breakpoints and themes.
+		- [x] Argumentless invocation/discovery, linked chapters and OS function examples.
+	- [ ] Complete PHP-style reference for every schema-accessible element, object, property, enum, alias, shorthand, event, action, macro grammar, expression and value type.
+		- [ ] Core schema/root/element fields, structural types, identity, state paths, reserved values and runtime mirrors.
+			- [x] Document reusable layouts, layers, yRef/ySurfaceRef, yOverlay/yMargin/yAbsolute, placement, focus groups, breakpoints and events.
+		- [ ] All Tetelestui actions (including widget-specific), argument forms, macro grammar, targets, errors, effects and results.
+			- [x] Individual linked entries and examples for all 45 registered built-in actions.
+			- [ ] Verify documented action semantics and examples against runtime; complete aliases and macro reference coverage.
+		- [ ] All operators and shorthand forms.
+			- [x] Individual reference entries for current expression operators, aliases and new OS functions.
+			- [ ] Verify examples and complete coverage of all widget/property wrappers.
+		- [ ] Ratatui: all exposed widgets, properties, upstream builder-call forms, helper objects, colors/styles, layouts, text, constraints and enums.
+			- [x] Individual pages for all 20 exposed Ratatui registrations, with property tables, helper types and examples.
+			- [ ] Verify all documented Ratatui calls, helper values and examples against runtime behavior.
+		- [ ] rat-widget: all exposed widgets, native state projections, property forms, methods, event names, bindings, focus and secondary surfaces.
+			- [x] Individual pages for all 34 rat-widget registrations, with property/state types, builder methods, bindings, events and examples.
+			- [x] Correct popup-bearing widget examples with destination layers; document the Toolbar collapsed_popup surface and builder arguments.
+			- [ ] Verify all documented rat-widget properties, helper types, aliases and examples against runtime behavior.
+		- [x] rat-theme4: palettes, all 29 exposed named styles, concrete style namespace, bundles, inheritance and merge precedence.
+		- [x] Verify documented palette styles and theme precedence against the actual runtime (supplied widget reference regression passed).
+		- [ ] Link every signature parameter to its description and every type to a dedicated reference page; inline property tables where practical.
+		- [ ] Plain public documentation, compact version metadata, omit empty sections and format examples.
+		- [ ] Dependency versions prominently visible in global navigation; derive resolved versions from Cargo.lock; record introduction/change versions when known.
+		- [ ] Complete navigable index, offline local search, breadcrumbs, related links, previous/next navigation; no network dependencies.
+		- [ ] Cross-check reference coverage against registry, expression/action registries, builders, runtime and examples; explicitly identify unsupported upstream APIs.
+		- [x] Gate 1 validates offline links, anchors, JSON examples and search index automatically.
+		- [x] Add automated registry-to-reference page coverage checks for widgets, pure/I/O functions, operators and built-in actions.
+		- [x] Gate 1 extracts complete widget examples directly from HTML and invokes a two-size Rust render regression.
+		- [x] Pass the documentation render regressions after the rwTable scalar-cell correction (latest supplied Gate 1 offline runtime passed).
+		- [ ] Complete exhaustive property and event/interaction coverage beyond the existing regressions.
+		- [x] Add canonical widget-name rendering, registry alias checks, pure expression result/alias checks and physical F5 conditional-action example regression.
+		- [x] Execute documented pure expression and conditional-action tests, canonical registry/alias checks (supplied run passed).
+		- [x] Compare documented widget-name and canonical-name render buffers at both terminal sizes.
+		- [x] Extract four complete keyboard/mouse interaction sequences directly from the offline widget reference.
+		- [x] Add six widget property/alias/builder-call equivalence cases with visible-change checks.
+		- [x] Execute the new documentation interaction and property equivalence regressions (latest supplied workspace and offline runtime passed).
+		- [ ] Complete remaining property/event interaction coverage.
+	- [ ] Plugin author guide, independent build/distribution and host integration documentation, separate from schema-user reference.
+	- [x] Exact existing Level 3 author workflow in offline HTML: matching source dependency, manifest, complete Rust plugin, schema, graph comparison, compilation, installation and distribution.
+	- [ ] Verify manual independent build and provided helper with matching release binary.
+- [ ] Standalone OS capability track — schema-facing functionality
+	- [x] Approve dollar-prefixed named/positional/scalar syntax, return envelopes, explicit effects and optional schema-local `app.permissions`.
+	- [x] Implement path/text/data pure expressions; prevent repeated I/O during rendering.
+	- [x] Verify pure functions, I/O render guard and event-triggered worker effects against runtime (supplied OS and CLI regression logs).
+	- [x] Implement filesystem list, exists, stat, read, search, compare, hash, size, capacity and access checks.
+		- [x] Separate downward listing and upward parent-chain traversal; remove combined traversal; merge distinct calls in schemas.
+		- [x] Verify traversal modes and exclusive directions in the supplied directory-scan regression.
+		- [x] Separate matching-result limits from visited-entry safety limits; reject invalid filter types and Windows reparse-point roots; add filtered-limit and symlink regressions.
+		- [x] Execute the new filtered traversal and boundary regressions (latest supplied workspace passed).
+		- [ ] Expand cancellation/platform coverage where required.
+	- [x] Implement filesystem copy, move, rename, delete, mkdir, write (append), overwrite, touch, links, chmod/chown, trash/restore.
+	- [x] Implement regular-file cross-filesystem move fallback; preserve source on copy failure, preserve basic metadata, report source-removal failures.
+	- [ ] Verify regular-file moves between mounted volumes, including removable disks.
+	- [ ] OS queries: users/groups, environment, OS/hostname/current user, mounts/disks, process listing, services and system metrics.
+	- [ ] Process actions
+		- [x] Run/capture, spawn, timeout, cancellation, bounded live stdout/stderr tails and explicit argument handling.
+		- [x] Implement Linux foreground terminal handoff, direct process-group signals, exit result and action continuation.
+		- [x] Implement Windows attached-console handoff, parent-local Ctrl+C/Break handler, console mode restoration and direct-child cancellation.
+		- [x] Supplied Linux foreground debug traces confirm successful child input/exit, Ctrl+C signal, launch failure and continuation. Correct shared PTY harness to answer cursor-position queries; synthetic PTY regression passed.
+		- [x] Re-run Linux foreground PTY cases after harness fix; Gate 4 cases passed.
+		- [ ] Compile and verify Windows console handoff, exit, Ctrl+C, timeout and launch failure.
+		- [x] Verify live process progress (supplied Gate 4 os_live_progress passed).
+	- [ ] OS services: open file/URL, clipboard read/write, environment overrides, optional notifications, default application lookup.
+	- [ ] Verify services: inspect/start/stop/restart; network interface/address queries.
+	- [ ] Archive operations
+		- [x] Implement uncompressed POSIX ustar list/create/extract with native portable I/O, limits, cancellation and no overwrite.
+		- [x] Verify Linux archive round trips, external TAR compatibility and traversal/header rejection in supplied OS regressions.
+		- [ ] Expand failure cleanup and platform coverage as necessary.
+		- [x] Implement native ZIP32 stored/DEFLATE listing, creation and extraction; validate headers, paths, CRC and expansion limits.
+		- [x] Verify Linux ZIP32 round trips, Python interoperability/data descriptors and rejection of invalid names, checksums and headers.
+		- [ ] Complete remaining ZIP32 cancellation/rollback and platform-specific coverage.
+		- [x] Implement native gzip-compressed TAR creation, listing and extraction with bounded staging, CRC32/size validation and cancellation.
+		- [x] Verify Linux gzip round trip, checksum validation and system TAR interoperability in supplied OS regressions.
+		- [ ] Complete remaining corrupt/truncated stream, cleanup and Windows coverage.
+	- [ ] Dollar-prefixed functions callable as actions or expressions; explicit event-triggered I/O, cached property results and startup event.
+	- [x] Implement bounded OS workers, job result binding, cancellation requests, completion events and deferred action continuation.
+	- [ ] Shared worker/job handling
+		- [x] Publish bounded job progress through read-only job mirrors and job.progress events; path batches, scans, archive entries and live process output.
+		- [x] Implement cancellable, bounded metadata polling watchers with change revisions, interval, timeout and job progress.
+		- [x] Add cancellable byte-level copying, bounded reads, file comparison and TAR payload progress; preserve existing file on cancelled replacement.
+		- [x] Publish recursive size-scan progress and check cancellation between entries.
+		- [x] Verify watcher changes/cancellation, byte-copy progress and cancelled replacement preservation, worker continuation and live process output in supplied regressions.
+		- [ ] Review remaining long operations and platform-specific cancellation/cleanup.
+	- [x] Remove external OS/process authorization; explicit `app.permissions` grants required for sensitive operations. Omitted/empty grants no extras; metadata queries remain available; all enables everything.
+	- [x] Verify permission-free startup, omitted/empty denial, explicit grants and legacy actions (supplied OS/CLI regressions passed).
+	- [ ] Finish symlink, overwrite and cross-filesystem policies; no implicit privilege escalation or shell.
+	- [x] Implement Windows equivalents for hashing, local users/groups, disks, metrics, processes, services, network addresses, default open and clipboard via installed OS cmdlets.
+	- [x] Windows native existing-path access probe; document sharing-rule differences from Linux.
+	- [x] Windows desktop notification-area balloon backend via installed Windows Forms; document visibility limitations.
+	- [x] Implement Windows Recycle Bin recycling, listing and exact-ID restoration; document limitations.
+	- [ ] Verify Windows backends (including notifications and opt-in Recycle Bin round trip); assess ACL/ownership equivalents where practical.
+	- [ ] Self-contained file manager and user/group/path ownership picker examples without shell/PHP data preparation.
+		- [x] One self-contained ownership-editor schema with schema-driven scans, ownership form, separate scanning/acknowledgement layers, selection, and ownership changes; optional developer invocation script only.
+		- [x] Ownership editor uses only widgets state, local table/form bindings and silent quit; table supports optional schema-owned keyboard input.
+		- [x] Verify original form/table focus transition, Escape, recursive filtering, range/selection and cell clamping (supplied ownership/OS and production CLI regressions passed).
+		- [ ] Verify new scan-progress and acknowledgement layers, content-sized choices, local shortcuts, and no mutation for empty or failed scans (updated Rust and Gate 4 tests; fresh run pending).
+		- [ ] Verify nonempty bulk ownership-change outcomes across real accounts where permitted.
+		- [x] Single-schema file manager: directory browsing, parent navigation, advanced-table selection, rename/copy/move/mkdir/delete confirmation.
+		- [x] Add Gate 4 production smoke case for the unmodified standalone file manager: directory navigation, focus, selection, rename/copy/move/mkdir/delete, confirmation cancellation and silent quit.
+		- [x] Pass the production file-manager case. State-synchronized Gate 4 run passed all 36 cases; latest user report confirms all gates passed.
+	- [ ] Verify OS implementation and worker continuations using all gates and dedicated regression tests, including the new permissions and archive regressions.
+	- [x] Dedicated offline Linux and Windows reference indexes, linked per-function platform notes, prerequisites, permission requirements and return-value differences.
+	- [x] Dedicated offline Permissions page with every grant, permission-free call, examples and function/reference cross-links.
+	- [ ] Verify platform availability and practical Windows equivalents, including Linux-only POSIX operations.
+- [ ] Closing examples and usability
+	- [x] Add a schema-defined dynamic example gallery; run existing application schemas and widget-fixture previews in fresh runtimes in one Tetelestui process, with return-to-gallery and remembered selection.
+	- [x] Expose separate Rust-only runners as explicitly external entries; use existing Level 3 loading for native plugin schemas.
+	- [x] Package gallery schema, examples and their data files in the binary distribution; document usage in the offline manual.
+	- [x] Simplify the existing standalone ownership picker with registered shorthand, reusable layouts, theme bundles, inferred IDs and parameterized action macros; preserve separate traversal calls and private widget state.
+	- [x] Execute fresh picker and gallery Rust/PTY smoke regressions (supplied 2026-12-02 results passed).
+	- [ ] Verify all gallery previews and distributed execution.
+	- [x] Approve and implement optional conditional fallback, compact set/toggle/focus actions, atomic multi-assignment, guarded event groups, multiple keys per binding, document-local path aliases, `$switch` and `$format_1`.
+	- [x] Apply approved shorthand to the standalone ownership picker and document all forms in the offline reference.
+	- [x] Add eight focused schema-sugar regressions for expression evaluation, action execution, alias expansion, event groups, batch atomicity, worker continuations and imported data.
+	- [x] Compile and execute the eight initial sugar regressions and verify the simplified picker in the production runtime (supplied 2026-12-02 results passed).
+	- [x] Restrict multi-event bindings to whitespace delimiters, including explicit bracket groups; preserve named literal-character aliases and document the final grammar in the offline reference.
+	- [x] Previous event grammar unit and dispatch regressions passed in the supplied 2026-12-02 run.
+	- [x] Compile and execute the updated whitespace-only event grammar regressions (latest user report: all gates passed).
+	- [x] Correct reported moved-PathBuf compilation error and 28 formatting hunks; prevent Gate 4 from testing stale binaries after failed compilation.
+	- [x] Correct file-manager initial Enter fallback when the native table has no lead row.
+	- [x] Fresh supplied compilation, workspace, offline reference/runtime, phase 19, Gates 2–3, Level 3 and release package checks passed.
+	- [x] Apply the 20 formatting hunks from the latest supplied run; synchronize the file-manager gate with debug state rather than relying solely on timing.
+	- [x] Re-run formatting and all gates after the whitespace-only event grammar and Gate 4 case-count correction (user confirmed pass).
+	- [x] Incorporate the separate progress screen, no-match/failed-scan acknowledgement, top legends and content-sized choices into the shipped ownership schema.
+	- [ ] Execute the updated ownership-picker regression and verify with an actual large directory scan.
+- [ ] Publication
+	- [x] Provide root repository README and ignore rules for local backups, logs, results and build outputs.
+	- [x] Include existing root license and notice files in both release archives; add a synthetic inclusion test.
+	- [ ] Choose the project license and check third-party license/notice obligations before public distribution.
+	- [ ] Confirm package release version (current manifest 0.1.0; suggested 1.0.0-rc.1), synchronize version metadata and lockfiles, and rerun verification.
+	- [ ] Review tracked/staged files and all Git history for secrets, backups and private data; publish only the intended repository contents.
+	- [ ] Build and verify matching release archives, create a matching tag and publish the binary/source-kit/checksum assets on GitHub.
+	- [ ] GitHub Pages deployment is optional and deferred; preserve offline documentation behavior.
+- [ ] Deferred roadmap functionality — outside V1, not part of current implementation
+	- [ ] Parameterized templates/components and structural-expression Ref selection.
+	- [ ] Grid/Dock if nested rLayout becomes insufficient.
+	- [ ] Application router/navigation if needed.
+	- [ ] Profiling-driven layer/render caching.

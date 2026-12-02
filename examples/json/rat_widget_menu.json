@@ -1,0 +1,48 @@
+{
+  "type": "rwMenuLine",
+  "id": "demo_menu_line",
+  "state": {
+    "focused": true,
+    "selected": 0
+  },
+  "props": {
+    "title": "Tetelestui",
+    "items": [
+      "_File",
+      "_Edit",
+      "_View",
+      "_Help"
+    ],
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "highlight_style": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "right_style": {
+      "fg": "cyan"
+    },
+    "title_style": {
+      "fg": "cyan",
+      "bold": true
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget MenuLine ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

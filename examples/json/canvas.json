@@ -1,0 +1,96 @@
+{
+  "type": "rCanvas",
+  "props": {
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " Schema Canvas ",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    },
+    "x_bounds": [
+      -180.0,
+      180.0
+    ],
+    "y_bounds": [
+      -90.0,
+      90.0
+    ],
+    "background_color": "reset",
+    "marker": "braille",
+    "paint": [
+      {
+        "type": "map",
+        "resolution": "low",
+        "color": "dark_gray"
+      },
+      {
+        "type": "layer"
+      },
+      {
+        "type": "line",
+        "x1": -120.0,
+        "y1": -20.0,
+        "x2": 120.0,
+        "y2": 40.0,
+        "color": "yellow"
+      },
+      {
+        "type": "rectangle",
+        "x": -20.0,
+        "y": -10.0,
+        "width": 40.0,
+        "height": 20.0,
+        "color": "light_green"
+      },
+      {
+        "type": "circle",
+        "x": 45.0,
+        "y": 20.0,
+        "radius": 12.0,
+        "color": "red"
+      },
+      {
+        "type": "points",
+        "coords": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            10.0,
+            10.0
+          ],
+          [
+            20.0,
+            5.0
+          ],
+          [
+            30.0,
+            20.0
+          ]
+        ],
+        "color": "cyan"
+      },
+      {
+        "type": "print",
+        "x": -170.0,
+        "y": 80.0,
+        "text": {
+          "spans": [
+            {
+              "content": "schema paint ops",
+              "style": {
+                "fg": "white",
+                "bold": true
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

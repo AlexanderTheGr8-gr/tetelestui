@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "app": {
+    "title": "Custom widget registration demo"
+  },
+  "state": {
+    "data": {
+      "message": "Hello from xGreeting!"
+    }
+  },
+  "focus": {
+    "initial": "toggle_message"
+  },
+  "on": {
+    "key:q": "quit",
+    "key:ctrl+c": "quit"
+  },
+  "layers": [
+    {
+      "id": "main",
+      "root": "main_panel"
+    }
+  ],
+  "nodes": {
+    "main_panel": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": "External registry / xGreeting | Tab / Enter / q"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "len:2",
+              "len:5",
+              "len:3",
+              "fill"
+            ]
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "This cyan bordered panel is painted by your registered Rust callback."
+              }
+            },
+            {
+              "type": "xGreeting",
+              "id": "hello_panel",
+              "props": {
+                "message": {
+                  "$format_0": [
+                    "Runtime message: {{m}}",
+                    {
+                      "m": "$/data/message"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "rwButton",
+              "id": "toggle_message",
+              "focus": {
+                "enabled": true,
+                "order": 10
+              },
+              "props": {
+                "label": "Change the message (Enter)"
+              },
+              "on": {
+                "submit": {
+                  "action": "set",
+                  "path": "$/data/message",
+                  "value": {
+                    "$if": [
+                      {
+                        "$eq": [
+                          "$/data/message",
+                          "Hello from xGreeting!"
+                        ]
+                      },
+                      "The Rust extension sees updated state.",
+                      "Hello from xGreeting!"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "Q quits. The new widget is registered in src/registry.rs, not in Tetelestui core."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

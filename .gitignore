@@ -1,1 +1,16 @@
 /target
+
+# Independent Cargo examples and transient build output
+/standalone/C_custom_widget/target/
+/standalone/C_custom_widget/.cargo/target/
+
+# Local development data (not release sources)
+/backup/
+/logs/
+/tetelestui-result.hjson
+**/target/
+**/__pycache__/
+*.pyc
+/.env
+/.env.*
+!/.env.example

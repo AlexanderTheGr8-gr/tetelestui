@@ -1,0 +1,209 @@
+{
+  "id": "breakpoint_layers_example",
+  "global": true,
+  "state": {
+    "data": {
+      "note": "Resize the terminal to switch layouts."
+    }
+  },
+  "breakpoints": {
+    "small": {
+      "width": {
+        "min": 0,
+        "max": 80
+      }
+    },
+    "medium": {
+      "width": {
+        "min": 81,
+        "max": 140
+      }
+    },
+    "large": {
+      "width": {
+        "min": 141
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "body"
+    }
+  ],
+  "on": {
+    "key:q": {
+      "action": "quit"
+    },
+    "key:escape": {
+      "action": "quit"
+    }
+  },
+  "nodes": {
+    "body_small": {
+      "type": "rBlock",
+      "id": "body_small",
+      "props": {
+        "constructor": "bordered",
+        "title": " small breakpoint ",
+        "border_style": {
+          "fg": "yellow"
+        }
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "constraints": [
+              "len:3",
+              "min:1"
+            ],
+            "direction": "vertical"
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": {
+                  "$format_0": [
+                    "active={{v0}} width={{v1}} height={{v2}}",
+                    {
+                      "v0": "$/runtime/breakpoints/active",
+                      "v1": "$/runtime/area/width",
+                      "v2": "$/runtime/area/height"
+                    }
+                  ]
+                },
+                "style": {
+                  "fg": "yellow",
+                  "bold": true
+                }
+              }
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "Small layout: stacked, compact, one column.\nPress q or Esc to quit.",
+                "wrap": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "body_medium": {
+      "type": "rBlock",
+      "id": "body_medium",
+      "props": {
+        "constructor": "bordered",
+        "title": " medium breakpoint ",
+        "border_style": {
+          "fg": "cyan"
+        }
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "35%",
+              "65%"
+            ],
+            "direction": "horizontal"
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": {
+                  "$format_0": [
+                    "active={{v0}}\nwidth={{v1}}\nheight={{v2}}",
+                    {
+                      "v0": "$/runtime/breakpoints/active",
+                      "v1": "$/runtime/area/width",
+                      "v2": "$/runtime/area/height"
+                    }
+                  ]
+                },
+                "style": {
+                  "fg": "cyan",
+                  "bold": true
+                }
+              }
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "Medium layout: two columns.\nThe layer resolved layout id is body_medium.",
+                "wrap": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "body_large": {
+      "type": "rBlock",
+      "id": "body_large",
+      "props": {
+        "constructor": "bordered",
+        "title": " large breakpoint ",
+        "border_style": {
+          "fg": "green"
+        }
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "25%",
+              "25%",
+              "50%"
+            ],
+            "direction": "horizontal"
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": {
+                  "$format_0": [
+                    "active={{v0}}\nwidth={{v1}}\nheight={{v2}}",
+                    {
+                      "v0": "$/runtime/breakpoints/active",
+                      "v1": "$/runtime/area/width",
+                      "v2": "$/runtime/area/height"
+                    }
+                  ]
+                },
+                "style": {
+                  "fg": "green",
+                  "bold": true
+                }
+              }
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "$/data/note",
+                "wrap": true
+              }
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "Large layout: three columns. This proves the runtime is selecting a different schema node as the layer layout root.",
+                "wrap": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

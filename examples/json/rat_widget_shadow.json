@@ -1,0 +1,9 @@
+{
+  "type": "rwShadow",
+  "props": {
+    "direction": "bottom_right",
+    "style": {
+      "bg": "dark_gray"
+    }
+  }
+}

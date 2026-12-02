@@ -1,0 +1,46 @@
+{
+  "type": "rwPaired",
+  "props": {
+    "split": {
+      "type": "ratio",
+      "first": 1,
+      "second": 2
+    },
+    "spacing": 2,
+    "flex": "start",
+    "first": {
+      "type": "rParagraph",
+      "props": {
+        "text": "First paragraph\nBuilt through Paired::new(first, second).",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " first ",
+            "border_type": "rounded",
+            "border_style": {
+              "fg": "cyan"
+            }
+          }
+        }
+      }
+    },
+    "second": {
+      "type": "rParagraph",
+      "props": {
+        "text": "Second paragraph\nSplit, spacing, and flex are schema-controlled.",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " second ",
+            "border_type": "rounded",
+            "border_style": {
+              "fg": "yellow"
+            }
+          }
+        }
+      }
+    }
+  }
+}

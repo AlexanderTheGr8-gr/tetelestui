@@ -1,0 +1,43 @@
+{
+  "type": "rwParagraph",
+  "id": "scrolling_paragraph",
+  "state": {
+    "focused": true,
+    "line_offset": 0,
+    "col_offset": 0
+  },
+  "props": {
+    "text": {
+      "lines": [
+        "Tetelestui drives real rat-widget widgets from JSON.",
+        "This paragraph is stateful and scroll-aware.",
+        "Use ↓ and ↑ to change line offset.",
+        "Use ← and → to change column offset.",
+        "",
+        "The builder reuses existing tetelestui text, block, style, wrap, and alignment schemas.",
+        "Long line: schema adapters should preserve crate APIs instead of replacing widget behavior."
+      ]
+    },
+    "wrap": false,
+    "alignment": "left",
+    "style": {
+      "fg": "white"
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Paragraph ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

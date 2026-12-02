@@ -1,0 +1,31 @@
+{
+  "type": "rwDialogFrame",
+  "id": "confirm_dialog",
+  "props": {
+    "ok_text": "Apply",
+    "cancel_text": "Cancel",
+    "left": "percentage:20",
+    "right": "percentage:20",
+    "top": "length:4",
+    "bottom": "length:4",
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "border_style": {
+      "fg": "cyan"
+    },
+    "title_style": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget DialogFrame ",
+        "border_type": "rounded"
+      }
+    }
+  }
+}

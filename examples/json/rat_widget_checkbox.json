@@ -1,0 +1,45 @@
+{
+  "type": "rwCheckbox",
+  "id": "recursive_checkbox",
+  "state": {
+    "focused": true,
+    "checked": false,
+    "default": false
+  },
+  "props": {
+    "label": "Recursive",
+    "true_str": {
+      "content": "[✓]",
+      "style": {
+        "fg": "green",
+        "bold": true
+      }
+    },
+    "false_str": {
+      "content": "[ ]",
+      "style": {
+        "fg": "gray"
+      }
+    },
+    "behave_check": "single_click",
+    "style": {
+      "fg": "white"
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Checkbox ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

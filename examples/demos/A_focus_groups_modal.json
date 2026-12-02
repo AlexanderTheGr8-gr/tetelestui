@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "app": {
+    "title": "Focus groups + trapping modal"
+  },
+  "id": "focus_groups_modal_demo",
+  "global": true,
+  "focus": {
+    "initial": "left_1",
+    "groups": [
+      {
+        "id": "left",
+        "order": 10
+      },
+      {
+        "id": "right",
+        "order": 20
+      },
+      {
+        "id": "modal",
+        "order": 30,
+        "trap_focus": true
+      }
+    ]
+  },
+  "state": {
+    "data": {
+      "left_1": null,
+      "left_2": null,
+      "left_3": null,
+      "right_1": null,
+      "right_2": null,
+      "right_3": null
+    },
+    "widgets": {
+      "modal": {
+        "visible": false
+      }
+    }
+  },
+  "theme": {
+    "style": {
+      "plain": {
+        "fg": "white",
+        "bg": "reset"
+      },
+      "focus": {
+        "fg": "black",
+        "bg": "cyan",
+        "bold": true
+      },
+      "selected": {
+        "fg": "black",
+        "bg": "yellow",
+        "bold": true
+      },
+      "modal": {
+        "fg": "white",
+        "bg": "reset"
+      },
+      "backdrop": {
+        "fg": "#8998b7",
+        "bg": "#253044"
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "root": "demo_screen"
+    },
+    {
+      "id": "modal",
+      "root": "modal_owner",
+      "visible": "$/widgets/modal/visible"
+    },
+    {
+      "id": "popup",
+      "root": false
+    }
+  ],
+  "actions": {
+    "openModal": [
+      {
+        "action": "set",
+        "path": "$/widgets/modal/visible",
+        "value": true
+      }
+    ],
+    "closeModal": [
+      {
+        "action": "set",
+        "path": "$/widgets/modal/visible",
+        "value": false
+      }
+    ]
+  },
+  "on": {
+    "key:f2": {
+      "action": "openModal"
+    },
+    "key:f3": {
+      "action": "closeModal"
+    },
+    "key:escape": {
+      "action": "closeModal"
+    },
+    "key:q": "quit",
+    "key:ctrl+c": "quit"
+  },
+  "nodes": {
+    "demo_screen": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " Focus groups | Tab: fields | F6: switch | F2: modal | q: quit ",
+        "style": "$style.plain"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "constraints": [
+              "len:3",
+              "fill",
+              "len:2"
+            ],
+            "margin": 1,
+            "spacing": 1
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "F2 open modal | F3/Esc close modal | F6/Shift+F6 switch groups | Space operate Choice",
+                "style": "$style.plain",
+                "wrap": true
+              }
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "horizontal",
+                "constraints": [
+                  "50%",
+                  "50%"
+                ],
+                "spacing": 2
+              },
+              "children": [
+                {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " LEFT focus group ",
+                    "style": "$style.plain"
+                  },
+                  "children": [
+                    {
+                      "type": "rLayout",
+                      "props": {
+                        "direction": "vertical",
+                        "constraints": [
+                          "len:3",
+                          "len:3",
+                          "len:3",
+                          "fill"
+                        ],
+                        "margin": 1,
+                        "spacing": 1
+                      },
+                      "children": [
+                        {
+                          "ref": "left_1"
+                        },
+                        {
+                          "ref": "left_2"
+                        },
+                        {
+                          "ref": "left_3"
+                        },
+                        {
+                          "type": "rParagraph",
+                          "props": {
+                            "text": "F6 switches focus groups.",
+                            "style": "$style.plain",
+                            "wrap": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " RIGHT focus group ",
+                    "style": "$style.plain"
+                  },
+                  "children": [
+                    {
+                      "type": "rLayout",
+                      "props": {
+                        "direction": "vertical",
+                        "constraints": [
+                          "len:3",
+                          "len:3",
+                          "len:3",
+                          "fill"
+                        ],
+                        "margin": 1,
+                        "spacing": 1
+                      },
+                      "children": [
+                        {
+                          "ref": "right_1"
+                        },
+                        {
+                          "ref": "right_2"
+                        },
+                        {
+                          "ref": "right_3"
+                        },
+                        {
+                          "type": "rParagraph",
+                          "props": {
+                            "text": "F6 switches focus groups.",
+                            "style": "$style.plain",
+                            "wrap": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": {
+                  "$format_0": [
+                    "Focused: {{v0}} | Modal: {{v1}}",
+                    {
+                      "v0": "$/runtime/focused",
+                      "v1": "$/widgets/modal/visible"
+                    }
+                  ]
+                },
+                "style": "$style.plain",
+                "wrap": true
+              }
+            }
+          ]
+        }
+      ],
+      "id": "demo_screen"
+    },
+    "modal_owner": {
+      "type": "yOverlay",
+      "id": "modal_owner",
+      "visible": "$/widgets/modal/visible",
+      "focus": {
+        "group": "modal",
+        "enabled": false
+      },
+      "on": {
+        "key:escape": {
+          "action": "closeModal"
+        },
+        "key:f3": {
+          "action": "closeModal"
+        }
+      },
+      "children": [
+        {
+          "type": "rFill",
+          "props": {
+            "symbol": " ",
+            "style": "$style.backdrop"
+          }
+        },
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "constraints": [
+              "fill",
+              "len:12",
+              "fill"
+            ]
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "",
+                "style": "$style.plain",
+                "wrap": true
+              }
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "horizontal",
+                "constraints": [
+                  "fill",
+                  "len:64",
+                  "fill"
+                ]
+              },
+              "children": [
+                {
+                  "type": "rParagraph",
+                  "props": {
+                    "text": "",
+                    "style": "$style.plain",
+                    "wrap": true
+                  }
+                },
+                {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " MODAL: trapped focus ",
+                    "style": "$style.modal"
+                  },
+                  "children": [
+                    {
+                      "type": "rLayout",
+                      "props": {
+                        "direction": "vertical",
+                        "constraints": [
+                          "len:3",
+                          "len:3",
+                          "fill"
+                        ],
+                        "margin": 2,
+                        "spacing": 1
+                      },
+                      "children": [
+                        {
+                          "type": "rParagraph",
+                          "props": {
+                            "text": "F6 cannot escape the modal. Esc/F3 or Close dismisses it.",
+                            "style": "$style.modal",
+                            "wrap": true
+                          }
+                        },
+                        {
+                          "type": "rwButton",
+                          "id": "close_modal_button",
+                          "focus": {
+                            "enabled": true,
+                            "order": 10
+                          },
+                          "props": {
+                            "label": "Close modal",
+                            "style": "$style.modal",
+                            "focus_style": "$style.focus"
+                          },
+                          "on": {
+                            "submit": {
+                              "action": "closeModal"
+                            }
+                          }
+                        },
+                        {
+                          "type": "rParagraph",
+                          "props": {
+                            "text": "Background is painted with rFill.",
+                            "style": "$style.modal",
+                            "wrap": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rParagraph",
+                  "props": {
+                    "text": "",
+                    "style": "$style.plain",
+                    "wrap": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "",
+                "style": "$style.plain",
+                "wrap": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "left_1": {
+      "type": "rwChoice",
+      "id": "left_1",
+      "focus": {
+        "enabled": true,
+        "group": "left",
+        "order": 10
+      },
+      "bind": "$/data/left_1",
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "items": [
+          "left 1: Alpha",
+          "left 1: Beta",
+          "left 1: Gamma"
+        ],
+        "popup_len": 4,
+        "style": "$style.plain",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.modal",
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " LEFT 1 "
+          }
+        }
+      }
+    },
+    "left_2": {
+      "type": "rwChoice",
+      "id": "left_2",
+      "focus": {
+        "enabled": true,
+        "group": "left",
+        "order": 20
+      },
+      "bind": "$/data/left_2",
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "items": [
+          "left 2: Alpha",
+          "left 2: Beta",
+          "left 2: Gamma"
+        ],
+        "popup_len": 4,
+        "style": "$style.plain",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.modal",
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " LEFT 2 "
+          }
+        }
+      }
+    },
+    "left_3": {
+      "type": "rwChoice",
+      "id": "left_3",
+      "focus": {
+        "enabled": true,
+        "group": "left",
+        "order": 30
+      },
+      "bind": "$/data/left_3",
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "items": [
+          "left 3: Alpha",
+          "left 3: Beta",
+          "left 3: Gamma"
+        ],
+        "popup_len": 4,
+        "style": "$style.plain",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.modal",
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " LEFT 3 "
+          }
+        }
+      }
+    },
+    "right_1": {
+      "type": "rwChoice",
+      "id": "right_1",
+      "focus": {
+        "enabled": true,
+        "group": "right",
+        "order": 10
+      },
+      "bind": "$/data/right_1",
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "items": [
+          "right 1: Alpha",
+          "right 1: Beta",
+          "right 1: Gamma"
+        ],
+        "popup_len": 4,
+        "style": "$style.plain",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.modal",
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " RIGHT 1 "
+          }
+        }
+      }
+    },
+    "right_2": {
+      "type": "rwChoice",
+      "id": "right_2",
+      "focus": {
+        "enabled": true,
+        "group": "right",
+        "order": 20
+      },
+      "bind": "$/data/right_2",
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "items": [
+          "right 2: Alpha",
+          "right 2: Beta",
+          "right 2: Gamma"
+        ],
+        "popup_len": 4,
+        "style": "$style.plain",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.modal",
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " RIGHT 2 "
+          }
+        }
+      }
+    },
+    "right_3": {
+      "type": "rwChoice",
+      "id": "right_3",
+      "focus": {
+        "enabled": true,
+        "group": "right",
+        "order": 30
+      },
+      "bind": "$/data/right_3",
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "items": [
+          "right 3: Alpha",
+          "right 3: Beta",
+          "right 3: Gamma"
+        ],
+        "popup_len": 4,
+        "style": "$style.plain",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.modal",
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " RIGHT 3 "
+          }
+        }
+      }
+    }
+  }
+}

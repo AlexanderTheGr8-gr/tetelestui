@@ -1,0 +1,51 @@
+{
+  "type": "rwList",
+  "id": "demo_rat_widget_list",
+  "state": {
+    "focused": true,
+    "rows": 8,
+    "selected": 0,
+    "scroll_selection": true
+  },
+  "props": {
+    "items": [
+      "calendar",
+      "clipper",
+      "combobox",
+      "date_input",
+      "dialog_frame",
+      "file_dialog",
+      "form",
+      "hover"
+    ],
+    "highlight_symbol": "▶ ",
+    "highlight_spacing": "always",
+    "scroll_padding": 1,
+    "direction": "top_to_bottom",
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "select_style": {
+      "fg": "black",
+      "bg": "yellow",
+      "bold": true
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget List ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

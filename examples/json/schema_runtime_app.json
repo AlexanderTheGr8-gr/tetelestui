@@ -1,0 +1,499 @@
+{
+  "id": "todo_app",
+  "global": true,
+  "focus": {
+    "initial": "draft_input",
+    "groups": [
+      {
+        "id": "help",
+        "order": 20,
+        "trap_focus": true
+      }
+    ]
+  },
+  "state": {
+    "data": {
+      "title": "Tetelestui schema runtime app",
+      "status": "Tab moves focus. Click widgets or type in the input. Enter/Add pushes through schema actions.",
+      "saved": true,
+      "help_open": false,
+      "todos": [
+        "Builder registry dispatches this tree",
+        "Universal renderer mixes Ratatui + rat-widget leaves"
+      ]
+    },
+    "widgets": {
+      "draft_input": {
+        "value": ""
+      },
+      "accept_checkbox": {
+        "value": false
+      }
+    },
+    "runtime": {
+      "layers": {
+        "help": {
+          "visible": false
+        }
+      }
+    }
+  },
+  "theme": {
+    "styles": {
+      "base": {
+        "fg": "white"
+      },
+      "muted": {
+        "fg": "dark_gray"
+      },
+      "panel": {
+        "fg": "white",
+        "bg": "black"
+      },
+      "accent": {
+        "fg": "cyan",
+        "bold": true
+      },
+      "focus": {
+        "fg": "black",
+        "bg": "yellow",
+        "bold": true
+      },
+      "input": {
+        "fg": "white",
+        "bg": "black"
+      },
+      "cursor": {
+        "fg": "black",
+        "bg": "cyan"
+      },
+      "ok": {
+        "fg": "light_green",
+        "bold": true
+      },
+      "warn": {
+        "fg": "yellow"
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "root": "main_panel"
+    },
+    {
+      "id": "help",
+      "root": "help_panel"
+    }
+  ],
+  "actions": {
+    "submitTodo": [
+      {
+        "action": "array.push",
+        "path": "$/data/todos",
+        "value": "$/widgets/draft_input/value"
+      },
+      {
+        "action": "set",
+        "path": "$/widgets/draft_input/value",
+        "value": ""
+      },
+      {
+        "action": "set",
+        "path": "$/data/saved",
+        "value": false
+      },
+      {
+        "action": "set",
+        "path": "$/data/status",
+        "value": "Added todo through schema action macro"
+      }
+    ],
+    "saveApp": [
+      {
+        "action": "set",
+        "path": "$/data/saved",
+        "value": true
+      },
+      {
+        "action": "set",
+        "path": "$/data/status",
+        "value": "Saved through Ctrl-S binding"
+      }
+    ],
+    "openHelp": [
+      {
+        "action": "layer.show",
+        "layer": "help"
+      },
+      {
+        "action": "focus",
+        "target": "help_panel"
+      },
+      {
+        "action": "set",
+        "path": "$/runtime/layers/help/open",
+        "value": true
+      },
+      {
+        "action": "set",
+        "path": "$/data/status",
+        "value": "Help layer opened"
+      }
+    ],
+    "closeHelp": [
+      {
+        "action": "layer.hide",
+        "layer": "help"
+      },
+      {
+        "action": "set",
+        "path": "$/runtime/layers/help/open",
+        "value": false
+      }
+    ],
+    "resetTodos": [
+      {
+        "action": "set",
+        "path": "$/data/todos",
+        "value": []
+      },
+      {
+        "action": "set",
+        "path": "$/data/status",
+        "value": "Todos reset through Ctrl-R binding"
+      },
+      {
+        "action": "set",
+        "path": "$/data/saved",
+        "value": false
+      }
+    ]
+  },
+  "on": {
+    "key:ctrl+q": {
+      "action": "quit"
+    },
+    "key:q": {
+      "action": "quit"
+    },
+    "key:ctrl+s": {
+      "action": "saveApp"
+    },
+    "key:ctrl+r": {
+      "action": "resetTodos"
+    },
+    "key:f1": {
+      "action": "openHelp"
+    }
+  },
+  "children": [
+    {
+      "type": "rBlock",
+      "id": "main_panel",
+      "props": {
+        "constructor": "bordered",
+        "title": " schema-runtime-app: q quit | Tab focus | F1 help | Ctrl-S save | Ctrl-R reset ",
+        "border_style": "$style.accent",
+        "style": "$style.panel"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "len:3",
+              "len:5",
+              "fill",
+              "len:4",
+              "len:4"
+            ],
+            "direction": "vertical"
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "id": "header",
+              "props": {
+                "block": {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " Runtime state via expressions "
+                  }
+                },
+                "text": {
+                  "$format_0": [
+                    "{{v0}} | saved={{v1}} | help_open={{v2}}",
+                    {
+                      "v0": "$/data/title",
+                      "v1": "$/data/saved",
+                      "v2": "$/runtime/layers/help/open"
+                    }
+                  ]
+                },
+                "style": "$style.base"
+              }
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "spacing": 1,
+                "constraints": [
+                  "50%",
+                  "20%",
+                  "15%",
+                  "15%"
+                ],
+                "direction": "horizontal"
+              },
+              "children": [
+                {
+                  "type": "rwTextInput",
+                  "id": "draft_input",
+                  "focus": {
+                    "enabled": true,
+                    "order": 10
+                  },
+                  "bind": "$/widgets/draft_input",
+                  "bind_prop": "state",
+                  "props": {
+                    "block": {
+                      "type": "rBlock",
+                      "props": {
+                        "constructor": "bordered",
+                        "title": " Todo text "
+                      }
+                    },
+                    "style": "$style.input",
+                    "focus_style": "$style.focus",
+                    "cursor_style": "$style.cursor"
+                  },
+                  "on": {
+                    "change": [
+                      {
+                        "action": "set",
+                        "path": "$/data/saved",
+                        "value": false
+                      },
+                      {
+                        "action": "set",
+                        "path": "$/data/status",
+                        "value": "Draft changed through input binding"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "rwCheckbox",
+                  "id": "accept_checkbox",
+                  "focus": {
+                    "enabled": true,
+                    "order": 20
+                  },
+                  "bind": "$/widgets/accept_checkbox",
+                  "bind_prop": "state",
+                  "props": {
+                    "text": "accepted",
+                    "block": {
+                      "type": "rBlock",
+                      "props": {
+                        "constructor": "bordered",
+                        "title": " Checkbox "
+                      }
+                    },
+                    "style": "$style.base",
+                    "focus_style": "$style.focus"
+                  },
+                  "on": {
+                    "change": {
+                      "action": "set",
+                      "path": "$/data/status",
+                      "value": "Checkbox toggled through runtime event"
+                    },
+                    "mouse:down": [
+                      {
+                        "action": "toggle",
+                        "path": "$/widgets/accept_checkbox/value"
+                      },
+                      {
+                        "action": "set",
+                        "path": "$/data/status",
+                        "value": "Checkbox toggled through mouse routing"
+                      },
+                      {
+                        "action": "set",
+                        "path": "$/data/saved",
+                        "value": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "rwButton",
+                  "id": "submit_button",
+                  "focus": {
+                    "enabled": true,
+                    "order": 30
+                  },
+                  "bind": "$/widgets/submit_button",
+                  "bind_prop": "state",
+                  "props": {
+                    "text": "Add",
+                    "block": {
+                      "type": "rBlock",
+                      "props": {
+                        "constructor": "bordered",
+                        "title": " Enter "
+                      }
+                    },
+                    "style": "$style.ok",
+                    "focus_style": "$style.focus"
+                  },
+                  "on": {
+                    "submit": {
+                      "action": "submitTodo"
+                    },
+                    "mouse:down": {
+                      "action": "submitTodo"
+                    }
+                  }
+                },
+                {
+                  "type": "rwButton",
+                  "id": "save_button",
+                  "focus": {
+                    "enabled": true,
+                    "order": 40
+                  },
+                  "bind": "$/widgets/save_button",
+                  "bind_prop": "state",
+                  "props": {
+                    "text": "Save",
+                    "block": {
+                      "type": "rBlock",
+                      "props": {
+                        "constructor": "bordered",
+                        "title": " Ctrl-S "
+                      }
+                    },
+                    "style": "$style.accent",
+                    "focus_style": "$style.focus"
+                  },
+                  "on": {
+                    "submit": {
+                      "action": "saveApp"
+                    },
+                    "mouse:down": {
+                      "action": "saveApp"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "rList",
+              "id": "todo_list",
+              "props": {
+                "block": {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " Todos from $/data/todos "
+                  }
+                },
+                "items": "$/data/todos",
+                "highlight_symbol": "> ",
+                "highlight_style": "$style.focus"
+              },
+              "state": {
+                "selected": 0
+              }
+            },
+            {
+              "type": "rParagraph",
+              "id": "status",
+              "props": {
+                "block": {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " Status "
+                  }
+                },
+                "text": {
+                  "$format_0": [
+                    "{{v0}}\nDraft: '{{v1}}' | accepted={{v2}} | focused={{v3}}",
+                    {
+                      "v0": "$/data/status",
+                      "v1": "$/widgets/draft_input/value",
+                      "v2": "$/widgets/accept_checkbox/value",
+                      "v3": "$/runtime/focused"
+                    }
+                  ]
+                },
+                "style": {
+                  "$if": [
+                    "$/data/saved",
+                    "$style.ok",
+                    "$style.warn"
+                  ]
+                },
+                "wrap": {
+                  "trim": false
+                }
+              }
+            },
+            {
+              "type": "rParagraph",
+              "id": "footer",
+              "props": {
+                "text": "This screen is external JSON. Runtime resolves expressions, applies bindings/theme, routes events, executes schema actions, then universal renders Ratatui + rat-widget leaves.",
+                "style": "$style.muted",
+                "wrap": {
+                  "trim": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "help_panel": {
+      "type": "rBlock",
+      "id": "help_panel",
+      "focus": {
+        "enabled": true,
+        "order": 1,
+        "group": "help"
+      },
+      "props": {
+        "constructor": "bordered",
+        "title": " Help layer ",
+        "border_style": "$style.focus",
+        "style": "$style.panel"
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "F1 opens this runtime layer. Esc closes it through layer routing.\n\nTab/Shift-Tab move focus. Type in Todo text. Space or mouse click toggles the checkbox. Click outside this panel to close it. Enter on Add runs the submitTodo action macro. Ctrl-S saves. Ctrl-R resets. q quits.",
+            "wrap": {
+              "trim": false
+            },
+            "style": "$style.base"
+          }
+        }
+      ],
+      "on": {
+        "cancel": {
+          "action": "closeHelp"
+        }
+      }
+    }
+  }
+}

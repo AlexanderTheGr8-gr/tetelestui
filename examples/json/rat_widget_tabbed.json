@@ -1,0 +1,47 @@
+{
+  "type": "rwTabbed",
+  "id": "demo_tabbed",
+  "state": {
+    "selected": 0,
+    "focused": true
+  },
+  "props": {
+    "tab_type": "attached",
+    "placement": "top",
+    "closeable": true,
+    "tabs": [
+      "Overview",
+      "Details",
+      "Logs"
+    ],
+    "style": {
+      "fg": "gray"
+    },
+    "tab_style": {
+      "fg": "white"
+    },
+    "hover_style": {
+      "fg": "yellow"
+    },
+    "select_style": {
+      "fg": "cyan",
+      "bold": true
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Tabbed ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

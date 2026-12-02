@@ -1,0 +1,23 @@
+{
+  "type": "rwPopup",
+  "props": {
+    "placement": "below_or_above",
+    "alignment": "center",
+    "relative_to": [
+      0,
+      0,
+      24,
+      3
+    ],
+    "boundary": [
+      0,
+      0,
+      80,
+      24
+    ],
+    "offset": [
+      0,
+      1
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+[workspace]
+members = ["host", "plugins/greeting", "plugins/greeting_clone", "plugins/parity_probe", "plugins/incompatible"]
+resolver = "3"

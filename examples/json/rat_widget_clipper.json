@@ -1,0 +1,127 @@
+{
+  "type": "rwClipper",
+  "id": "settings_clipper",
+  "state": {
+    "focused": true,
+    "vertical_offset": 0
+  },
+  "props": {
+    "auto_label": true,
+    "scroll": true,
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "label_style": {
+      "fg": "cyan"
+    },
+    "label_alignment": "left",
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Clipper ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "rParagraph",
+      "layout_key": 0,
+      "label": "intro",
+      "layout": {
+        "x": 1,
+        "y": 0,
+        "width": 48,
+        "height": 1
+      },
+      "props": {
+        "text": "Visible child area is clipped and scrollable."
+      }
+    },
+    {
+      "type": "rwButton",
+      "layout_key": 1,
+      "label": "save",
+      "layout": {
+        "x": 1,
+        "y": 2,
+        "width": 20,
+        "height": 3
+      },
+      "state": {
+        "focused": true
+      },
+      "props": {
+        "label": "Save",
+        "style": {
+          "fg": "white"
+        },
+        "focus_style": {
+          "fg": "black",
+          "bg": "green"
+        }
+      }
+    },
+    {
+      "type": "rwCheckbox",
+      "layout_key": 2,
+      "label": "alpha",
+      "layout": {
+        "x": 1,
+        "y": 6,
+        "width": 24,
+        "height": 1
+      },
+      "state": {
+        "checked": true
+      },
+      "props": {
+        "text": "Enable alpha",
+        "focus_style": {
+          "fg": "black",
+          "bg": "cyan"
+        }
+      }
+    },
+    {
+      "type": "rwCheckbox",
+      "layout_key": 3,
+      "label": "beta",
+      "layout": {
+        "x": 1,
+        "y": 9,
+        "width": 24,
+        "height": 1
+      },
+      "state": {
+        "checked": false
+      },
+      "props": {
+        "text": "Enable beta",
+        "focus_style": {
+          "fg": "black",
+          "bg": "cyan"
+        }
+      }
+    },
+    {
+      "type": "rParagraph",
+      "layout_key": 4,
+      "label": "footer",
+      "layout": {
+        "x": 1,
+        "y": 13,
+        "width": 48,
+        "height": 2
+      },
+      "props": {
+        "text": "This paragraph lives below the initial viewport."
+      }
+    }
+  ]
+}

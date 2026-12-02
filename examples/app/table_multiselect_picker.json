@@ -1,0 +1,643 @@
+{
+  "id": "table_multiselect_picker",
+  "global": true,
+  "focus": {
+    "initial": "transfer_table"
+  },
+  "state": {
+    "data": {
+      "selected_rows": []
+    },
+    "widgets": {
+      "transfer_table": {
+        "row_offset": 0,
+        "x_offset": 0,
+        "selected_rows": []
+      }
+    }
+  },
+  "on": {
+    "key:q": {
+      "action": "return"
+    },
+    "key:escape": {
+      "action": "quit"
+    }
+  },
+  "children": [
+    {
+      "type": "rLayout",
+      "props": {
+        "constraints": [
+          "fill",
+          "len:3",
+          "len:3"
+        ],
+        "spacing": 0,
+        "margin": 1,
+        "direction": "vertical"
+      },
+      "children": [
+        {
+          "type": "rwTable",
+          "id": "transfer_table",
+          "focus": {
+            "enabled": true,
+            "order": 10
+          },
+          "bind": "$/data/selected_rows",
+          "state": {
+            "focused": {
+              "$eq": [
+                "$/runtime/focused",
+                "transfer_table"
+              ]
+            },
+            "rows": 90,
+            "selected_rows": "$/data/selected_rows",
+            "row_offset": "$/widgets/transfer_table/row_offset",
+            "x_offset": "$/widgets/transfer_table/x_offset"
+          },
+          "props": {
+            "page_len": 18,
+            "auto_page_len": true,
+            "horizontal_scroll_by": 1,
+            "widths": [
+              "25%",
+              "25%",
+              "50%"
+            ],
+            "header": {
+              "style": {
+                "fg": "yellow",
+                "bold": true
+              },
+              "cells": [
+                "From",
+                "To",
+                "Path"
+              ]
+            },
+            "rows": [
+              [
+                "server-001.prod.eu-west-1.example.internal:/var/lib/source/application/001",
+                "backup-02.archive.eu-central-1.example.internal:/mnt/replica/tenant/001",
+                "/datasets/customer_001/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-001/snapshots/2026-06-03/full-copy/manifest-001-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-002.prod.eu-west-1.example.internal:/var/lib/source/application/002",
+                "backup-03.archive.eu-central-1.example.internal:/mnt/replica/tenant/002",
+                "/datasets/customer_002/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-002/snapshots/2026-06-03/full-copy/manifest-002-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-003.prod.eu-west-1.example.internal:/var/lib/source/application/003",
+                "backup-04.archive.eu-central-1.example.internal:/mnt/replica/tenant/003",
+                "/datasets/customer_003/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-003/snapshots/2026-06-03/full-copy/manifest-003-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-004.prod.eu-west-1.example.internal:/var/lib/source/application/004",
+                "backup-05.archive.eu-central-1.example.internal:/mnt/replica/tenant/004",
+                "/datasets/customer_004/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-004/snapshots/2026-06-03/full-copy/manifest-004-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-005.prod.eu-west-1.example.internal:/var/lib/source/application/005",
+                "backup-06.archive.eu-central-1.example.internal:/mnt/replica/tenant/005",
+                "/datasets/customer_005/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-005/snapshots/2026-06-03/full-copy/manifest-005-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-006.prod.eu-west-1.example.internal:/var/lib/source/application/006",
+                "backup-07.archive.eu-central-1.example.internal:/mnt/replica/tenant/006",
+                "/datasets/customer_006/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-006/snapshots/2026-06-03/full-copy/manifest-006-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-007.prod.eu-west-1.example.internal:/var/lib/source/application/007",
+                "backup-08.archive.eu-central-1.example.internal:/mnt/replica/tenant/007",
+                "/datasets/customer_007/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-007/snapshots/2026-06-03/full-copy/manifest-007-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-008.prod.eu-west-1.example.internal:/var/lib/source/application/008",
+                "backup-09.archive.eu-central-1.example.internal:/mnt/replica/tenant/008",
+                "/datasets/customer_008/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-008/snapshots/2026-06-03/full-copy/manifest-008-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-009.prod.eu-west-1.example.internal:/var/lib/source/application/009",
+                "backup-10.archive.eu-central-1.example.internal:/mnt/replica/tenant/009",
+                "/datasets/customer_009/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-009/snapshots/2026-06-03/full-copy/manifest-009-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-010.prod.eu-west-1.example.internal:/var/lib/source/application/010",
+                "backup-11.archive.eu-central-1.example.internal:/mnt/replica/tenant/010",
+                "/datasets/customer_010/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-010/snapshots/2026-06-03/full-copy/manifest-010-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-011.prod.eu-west-1.example.internal:/var/lib/source/application/011",
+                "backup-12.archive.eu-central-1.example.internal:/mnt/replica/tenant/011",
+                "/datasets/customer_011/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-011/snapshots/2026-06-03/full-copy/manifest-011-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-012.prod.eu-west-1.example.internal:/var/lib/source/application/012",
+                "backup-01.archive.eu-central-1.example.internal:/mnt/replica/tenant/012",
+                "/datasets/customer_012/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-012/snapshots/2026-06-03/full-copy/manifest-012-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-013.prod.eu-west-1.example.internal:/var/lib/source/application/013",
+                "backup-02.archive.eu-central-1.example.internal:/mnt/replica/tenant/013",
+                "/datasets/customer_013/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-013/snapshots/2026-06-03/full-copy/manifest-013-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-014.prod.eu-west-1.example.internal:/var/lib/source/application/014",
+                "backup-03.archive.eu-central-1.example.internal:/mnt/replica/tenant/014",
+                "/datasets/customer_014/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-014/snapshots/2026-06-03/full-copy/manifest-014-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-015.prod.eu-west-1.example.internal:/var/lib/source/application/015",
+                "backup-04.archive.eu-central-1.example.internal:/mnt/replica/tenant/015",
+                "/datasets/customer_015/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-015/snapshots/2026-06-03/full-copy/manifest-015-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-016.prod.eu-west-1.example.internal:/var/lib/source/application/016",
+                "backup-05.archive.eu-central-1.example.internal:/mnt/replica/tenant/016",
+                "/datasets/customer_016/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-016/snapshots/2026-06-03/full-copy/manifest-016-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-017.prod.eu-west-1.example.internal:/var/lib/source/application/017",
+                "backup-06.archive.eu-central-1.example.internal:/mnt/replica/tenant/017",
+                "/datasets/customer_017/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-017/snapshots/2026-06-03/full-copy/manifest-017-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-018.prod.eu-west-1.example.internal:/var/lib/source/application/018",
+                "backup-07.archive.eu-central-1.example.internal:/mnt/replica/tenant/018",
+                "/datasets/customer_018/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-018/snapshots/2026-06-03/full-copy/manifest-018-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-019.prod.eu-west-1.example.internal:/var/lib/source/application/019",
+                "backup-08.archive.eu-central-1.example.internal:/mnt/replica/tenant/019",
+                "/datasets/customer_019/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-019/snapshots/2026-06-03/full-copy/manifest-019-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-020.prod.eu-west-1.example.internal:/var/lib/source/application/020",
+                "backup-09.archive.eu-central-1.example.internal:/mnt/replica/tenant/020",
+                "/datasets/customer_020/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-020/snapshots/2026-06-03/full-copy/manifest-020-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-021.prod.eu-west-1.example.internal:/var/lib/source/application/021",
+                "backup-10.archive.eu-central-1.example.internal:/mnt/replica/tenant/021",
+                "/datasets/customer_021/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-021/snapshots/2026-06-03/full-copy/manifest-021-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-022.prod.eu-west-1.example.internal:/var/lib/source/application/022",
+                "backup-11.archive.eu-central-1.example.internal:/mnt/replica/tenant/022",
+                "/datasets/customer_022/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-022/snapshots/2026-06-03/full-copy/manifest-022-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-023.prod.eu-west-1.example.internal:/var/lib/source/application/023",
+                "backup-12.archive.eu-central-1.example.internal:/mnt/replica/tenant/023",
+                "/datasets/customer_023/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-023/snapshots/2026-06-03/full-copy/manifest-023-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-024.prod.eu-west-1.example.internal:/var/lib/source/application/024",
+                "backup-01.archive.eu-central-1.example.internal:/mnt/replica/tenant/024",
+                "/datasets/customer_024/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-024/snapshots/2026-06-03/full-copy/manifest-024-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-025.prod.eu-west-1.example.internal:/var/lib/source/application/025",
+                "backup-02.archive.eu-central-1.example.internal:/mnt/replica/tenant/025",
+                "/datasets/customer_025/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-025/snapshots/2026-06-03/full-copy/manifest-025-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-026.prod.eu-west-1.example.internal:/var/lib/source/application/026",
+                "backup-03.archive.eu-central-1.example.internal:/mnt/replica/tenant/026",
+                "/datasets/customer_026/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-026/snapshots/2026-06-03/full-copy/manifest-026-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-027.prod.eu-west-1.example.internal:/var/lib/source/application/027",
+                "backup-04.archive.eu-central-1.example.internal:/mnt/replica/tenant/027",
+                "/datasets/customer_027/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-027/snapshots/2026-06-03/full-copy/manifest-027-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-028.prod.eu-west-1.example.internal:/var/lib/source/application/028",
+                "backup-05.archive.eu-central-1.example.internal:/mnt/replica/tenant/028",
+                "/datasets/customer_028/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-028/snapshots/2026-06-03/full-copy/manifest-028-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-029.prod.eu-west-1.example.internal:/var/lib/source/application/029",
+                "backup-06.archive.eu-central-1.example.internal:/mnt/replica/tenant/029",
+                "/datasets/customer_029/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-029/snapshots/2026-06-03/full-copy/manifest-029-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-030.prod.eu-west-1.example.internal:/var/lib/source/application/030",
+                "backup-07.archive.eu-central-1.example.internal:/mnt/replica/tenant/030",
+                "/datasets/customer_030/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-030/snapshots/2026-06-03/full-copy/manifest-030-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-031.prod.eu-west-1.example.internal:/var/lib/source/application/031",
+                "backup-08.archive.eu-central-1.example.internal:/mnt/replica/tenant/031",
+                "/datasets/customer_031/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-031/snapshots/2026-06-03/full-copy/manifest-031-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-032.prod.eu-west-1.example.internal:/var/lib/source/application/032",
+                "backup-09.archive.eu-central-1.example.internal:/mnt/replica/tenant/032",
+                "/datasets/customer_032/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-032/snapshots/2026-06-03/full-copy/manifest-032-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-033.prod.eu-west-1.example.internal:/var/lib/source/application/033",
+                "backup-10.archive.eu-central-1.example.internal:/mnt/replica/tenant/033",
+                "/datasets/customer_033/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-033/snapshots/2026-06-03/full-copy/manifest-033-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-034.prod.eu-west-1.example.internal:/var/lib/source/application/034",
+                "backup-11.archive.eu-central-1.example.internal:/mnt/replica/tenant/034",
+                "/datasets/customer_034/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-034/snapshots/2026-06-03/full-copy/manifest-034-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-035.prod.eu-west-1.example.internal:/var/lib/source/application/035",
+                "backup-12.archive.eu-central-1.example.internal:/mnt/replica/tenant/035",
+                "/datasets/customer_035/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-035/snapshots/2026-06-03/full-copy/manifest-035-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-036.prod.eu-west-1.example.internal:/var/lib/source/application/036",
+                "backup-01.archive.eu-central-1.example.internal:/mnt/replica/tenant/036",
+                "/datasets/customer_036/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-036/snapshots/2026-06-03/full-copy/manifest-036-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-037.prod.eu-west-1.example.internal:/var/lib/source/application/037",
+                "backup-02.archive.eu-central-1.example.internal:/mnt/replica/tenant/037",
+                "/datasets/customer_037/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-037/snapshots/2026-06-03/full-copy/manifest-037-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-038.prod.eu-west-1.example.internal:/var/lib/source/application/038",
+                "backup-03.archive.eu-central-1.example.internal:/mnt/replica/tenant/038",
+                "/datasets/customer_038/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-038/snapshots/2026-06-03/full-copy/manifest-038-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-039.prod.eu-west-1.example.internal:/var/lib/source/application/039",
+                "backup-04.archive.eu-central-1.example.internal:/mnt/replica/tenant/039",
+                "/datasets/customer_039/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-039/snapshots/2026-06-03/full-copy/manifest-039-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-040.prod.eu-west-1.example.internal:/var/lib/source/application/040",
+                "backup-05.archive.eu-central-1.example.internal:/mnt/replica/tenant/040",
+                "/datasets/customer_040/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-040/snapshots/2026-06-03/full-copy/manifest-040-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-041.prod.eu-west-1.example.internal:/var/lib/source/application/041",
+                "backup-06.archive.eu-central-1.example.internal:/mnt/replica/tenant/041",
+                "/datasets/customer_041/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-041/snapshots/2026-06-03/full-copy/manifest-041-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-042.prod.eu-west-1.example.internal:/var/lib/source/application/042",
+                "backup-07.archive.eu-central-1.example.internal:/mnt/replica/tenant/042",
+                "/datasets/customer_042/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-042/snapshots/2026-06-03/full-copy/manifest-042-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-043.prod.eu-west-1.example.internal:/var/lib/source/application/043",
+                "backup-08.archive.eu-central-1.example.internal:/mnt/replica/tenant/043",
+                "/datasets/customer_043/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-043/snapshots/2026-06-03/full-copy/manifest-043-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-044.prod.eu-west-1.example.internal:/var/lib/source/application/044",
+                "backup-09.archive.eu-central-1.example.internal:/mnt/replica/tenant/044",
+                "/datasets/customer_044/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-044/snapshots/2026-06-03/full-copy/manifest-044-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-045.prod.eu-west-1.example.internal:/var/lib/source/application/045",
+                "backup-10.archive.eu-central-1.example.internal:/mnt/replica/tenant/045",
+                "/datasets/customer_045/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-045/snapshots/2026-06-03/full-copy/manifest-045-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-046.prod.eu-west-1.example.internal:/var/lib/source/application/046",
+                "backup-11.archive.eu-central-1.example.internal:/mnt/replica/tenant/046",
+                "/datasets/customer_046/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-046/snapshots/2026-06-03/full-copy/manifest-046-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-047.prod.eu-west-1.example.internal:/var/lib/source/application/047",
+                "backup-12.archive.eu-central-1.example.internal:/mnt/replica/tenant/047",
+                "/datasets/customer_047/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-047/snapshots/2026-06-03/full-copy/manifest-047-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-048.prod.eu-west-1.example.internal:/var/lib/source/application/048",
+                "backup-01.archive.eu-central-1.example.internal:/mnt/replica/tenant/048",
+                "/datasets/customer_048/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-048/snapshots/2026-06-03/full-copy/manifest-048-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-049.prod.eu-west-1.example.internal:/var/lib/source/application/049",
+                "backup-02.archive.eu-central-1.example.internal:/mnt/replica/tenant/049",
+                "/datasets/customer_049/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-049/snapshots/2026-06-03/full-copy/manifest-049-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-050.prod.eu-west-1.example.internal:/var/lib/source/application/050",
+                "backup-03.archive.eu-central-1.example.internal:/mnt/replica/tenant/050",
+                "/datasets/customer_050/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-050/snapshots/2026-06-03/full-copy/manifest-050-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-051.prod.eu-west-1.example.internal:/var/lib/source/application/051",
+                "backup-04.archive.eu-central-1.example.internal:/mnt/replica/tenant/051",
+                "/datasets/customer_051/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-051/snapshots/2026-06-03/full-copy/manifest-051-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-052.prod.eu-west-1.example.internal:/var/lib/source/application/052",
+                "backup-05.archive.eu-central-1.example.internal:/mnt/replica/tenant/052",
+                "/datasets/customer_052/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-052/snapshots/2026-06-03/full-copy/manifest-052-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-053.prod.eu-west-1.example.internal:/var/lib/source/application/053",
+                "backup-06.archive.eu-central-1.example.internal:/mnt/replica/tenant/053",
+                "/datasets/customer_053/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-053/snapshots/2026-06-03/full-copy/manifest-053-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-054.prod.eu-west-1.example.internal:/var/lib/source/application/054",
+                "backup-07.archive.eu-central-1.example.internal:/mnt/replica/tenant/054",
+                "/datasets/customer_054/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-054/snapshots/2026-06-03/full-copy/manifest-054-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-055.prod.eu-west-1.example.internal:/var/lib/source/application/055",
+                "backup-08.archive.eu-central-1.example.internal:/mnt/replica/tenant/055",
+                "/datasets/customer_055/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-055/snapshots/2026-06-03/full-copy/manifest-055-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-056.prod.eu-west-1.example.internal:/var/lib/source/application/056",
+                "backup-09.archive.eu-central-1.example.internal:/mnt/replica/tenant/056",
+                "/datasets/customer_056/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-056/snapshots/2026-06-03/full-copy/manifest-056-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-057.prod.eu-west-1.example.internal:/var/lib/source/application/057",
+                "backup-10.archive.eu-central-1.example.internal:/mnt/replica/tenant/057",
+                "/datasets/customer_057/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-057/snapshots/2026-06-03/full-copy/manifest-057-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-058.prod.eu-west-1.example.internal:/var/lib/source/application/058",
+                "backup-11.archive.eu-central-1.example.internal:/mnt/replica/tenant/058",
+                "/datasets/customer_058/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-058/snapshots/2026-06-03/full-copy/manifest-058-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-059.prod.eu-west-1.example.internal:/var/lib/source/application/059",
+                "backup-12.archive.eu-central-1.example.internal:/mnt/replica/tenant/059",
+                "/datasets/customer_059/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-059/snapshots/2026-06-03/full-copy/manifest-059-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-060.prod.eu-west-1.example.internal:/var/lib/source/application/060",
+                "backup-01.archive.eu-central-1.example.internal:/mnt/replica/tenant/060",
+                "/datasets/customer_060/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-060/snapshots/2026-06-03/full-copy/manifest-060-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-061.prod.eu-west-1.example.internal:/var/lib/source/application/061",
+                "backup-02.archive.eu-central-1.example.internal:/mnt/replica/tenant/061",
+                "/datasets/customer_061/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-061/snapshots/2026-06-03/full-copy/manifest-061-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-062.prod.eu-west-1.example.internal:/var/lib/source/application/062",
+                "backup-03.archive.eu-central-1.example.internal:/mnt/replica/tenant/062",
+                "/datasets/customer_062/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-062/snapshots/2026-06-03/full-copy/manifest-062-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-063.prod.eu-west-1.example.internal:/var/lib/source/application/063",
+                "backup-04.archive.eu-central-1.example.internal:/mnt/replica/tenant/063",
+                "/datasets/customer_063/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-063/snapshots/2026-06-03/full-copy/manifest-063-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-064.prod.eu-west-1.example.internal:/var/lib/source/application/064",
+                "backup-05.archive.eu-central-1.example.internal:/mnt/replica/tenant/064",
+                "/datasets/customer_064/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-064/snapshots/2026-06-03/full-copy/manifest-064-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-065.prod.eu-west-1.example.internal:/var/lib/source/application/065",
+                "backup-06.archive.eu-central-1.example.internal:/mnt/replica/tenant/065",
+                "/datasets/customer_065/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-065/snapshots/2026-06-03/full-copy/manifest-065-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-066.prod.eu-west-1.example.internal:/var/lib/source/application/066",
+                "backup-07.archive.eu-central-1.example.internal:/mnt/replica/tenant/066",
+                "/datasets/customer_066/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-066/snapshots/2026-06-03/full-copy/manifest-066-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-067.prod.eu-west-1.example.internal:/var/lib/source/application/067",
+                "backup-08.archive.eu-central-1.example.internal:/mnt/replica/tenant/067",
+                "/datasets/customer_067/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-067/snapshots/2026-06-03/full-copy/manifest-067-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-068.prod.eu-west-1.example.internal:/var/lib/source/application/068",
+                "backup-09.archive.eu-central-1.example.internal:/mnt/replica/tenant/068",
+                "/datasets/customer_068/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-068/snapshots/2026-06-03/full-copy/manifest-068-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-069.prod.eu-west-1.example.internal:/var/lib/source/application/069",
+                "backup-10.archive.eu-central-1.example.internal:/mnt/replica/tenant/069",
+                "/datasets/customer_069/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-069/snapshots/2026-06-03/full-copy/manifest-069-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-070.prod.eu-west-1.example.internal:/var/lib/source/application/070",
+                "backup-11.archive.eu-central-1.example.internal:/mnt/replica/tenant/070",
+                "/datasets/customer_070/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-070/snapshots/2026-06-03/full-copy/manifest-070-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-071.prod.eu-west-1.example.internal:/var/lib/source/application/071",
+                "backup-12.archive.eu-central-1.example.internal:/mnt/replica/tenant/071",
+                "/datasets/customer_071/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-071/snapshots/2026-06-03/full-copy/manifest-071-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-072.prod.eu-west-1.example.internal:/var/lib/source/application/072",
+                "backup-01.archive.eu-central-1.example.internal:/mnt/replica/tenant/072",
+                "/datasets/customer_072/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-072/snapshots/2026-06-03/full-copy/manifest-072-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-073.prod.eu-west-1.example.internal:/var/lib/source/application/073",
+                "backup-02.archive.eu-central-1.example.internal:/mnt/replica/tenant/073",
+                "/datasets/customer_073/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-073/snapshots/2026-06-03/full-copy/manifest-073-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-074.prod.eu-west-1.example.internal:/var/lib/source/application/074",
+                "backup-03.archive.eu-central-1.example.internal:/mnt/replica/tenant/074",
+                "/datasets/customer_074/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-074/snapshots/2026-06-03/full-copy/manifest-074-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-075.prod.eu-west-1.example.internal:/var/lib/source/application/075",
+                "backup-04.archive.eu-central-1.example.internal:/mnt/replica/tenant/075",
+                "/datasets/customer_075/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-075/snapshots/2026-06-03/full-copy/manifest-075-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-076.prod.eu-west-1.example.internal:/var/lib/source/application/076",
+                "backup-05.archive.eu-central-1.example.internal:/mnt/replica/tenant/076",
+                "/datasets/customer_076/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-076/snapshots/2026-06-03/full-copy/manifest-076-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-077.prod.eu-west-1.example.internal:/var/lib/source/application/077",
+                "backup-06.archive.eu-central-1.example.internal:/mnt/replica/tenant/077",
+                "/datasets/customer_077/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-077/snapshots/2026-06-03/full-copy/manifest-077-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-078.prod.eu-west-1.example.internal:/var/lib/source/application/078",
+                "backup-07.archive.eu-central-1.example.internal:/mnt/replica/tenant/078",
+                "/datasets/customer_078/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-078/snapshots/2026-06-03/full-copy/manifest-078-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-079.prod.eu-west-1.example.internal:/var/lib/source/application/079",
+                "backup-08.archive.eu-central-1.example.internal:/mnt/replica/tenant/079",
+                "/datasets/customer_079/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-079/snapshots/2026-06-03/full-copy/manifest-079-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-080.prod.eu-west-1.example.internal:/var/lib/source/application/080",
+                "backup-09.archive.eu-central-1.example.internal:/mnt/replica/tenant/080",
+                "/datasets/customer_080/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-080/snapshots/2026-06-03/full-copy/manifest-080-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-081.prod.eu-west-1.example.internal:/var/lib/source/application/081",
+                "backup-10.archive.eu-central-1.example.internal:/mnt/replica/tenant/081",
+                "/datasets/customer_081/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-081/snapshots/2026-06-03/full-copy/manifest-081-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-082.prod.eu-west-1.example.internal:/var/lib/source/application/082",
+                "backup-11.archive.eu-central-1.example.internal:/mnt/replica/tenant/082",
+                "/datasets/customer_082/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-082/snapshots/2026-06-03/full-copy/manifest-082-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-083.prod.eu-west-1.example.internal:/var/lib/source/application/083",
+                "backup-12.archive.eu-central-1.example.internal:/mnt/replica/tenant/083",
+                "/datasets/customer_083/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-083/snapshots/2026-06-03/full-copy/manifest-083-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-084.prod.eu-west-1.example.internal:/var/lib/source/application/084",
+                "backup-01.archive.eu-central-1.example.internal:/mnt/replica/tenant/084",
+                "/datasets/customer_084/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-084/snapshots/2026-06-03/full-copy/manifest-084-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-085.prod.eu-west-1.example.internal:/var/lib/source/application/085",
+                "backup-02.archive.eu-central-1.example.internal:/mnt/replica/tenant/085",
+                "/datasets/customer_085/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-085/snapshots/2026-06-03/full-copy/manifest-085-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-086.prod.eu-west-1.example.internal:/var/lib/source/application/086",
+                "backup-03.archive.eu-central-1.example.internal:/mnt/replica/tenant/086",
+                "/datasets/customer_086/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-086/snapshots/2026-06-03/full-copy/manifest-086-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-087.prod.eu-west-1.example.internal:/var/lib/source/application/087",
+                "backup-04.archive.eu-central-1.example.internal:/mnt/replica/tenant/087",
+                "/datasets/customer_087/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-087/snapshots/2026-06-03/full-copy/manifest-087-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-088.prod.eu-west-1.example.internal:/var/lib/source/application/088",
+                "backup-05.archive.eu-central-1.example.internal:/mnt/replica/tenant/088",
+                "/datasets/customer_088/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-088/snapshots/2026-06-03/full-copy/manifest-088-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-089.prod.eu-west-1.example.internal:/var/lib/source/application/089",
+                "backup-06.archive.eu-central-1.example.internal:/mnt/replica/tenant/089",
+                "/datasets/customer_089/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-089/snapshots/2026-06-03/full-copy/manifest-089-with-extra-horizontal-overflow-data-and-checksums.json"
+              ],
+              [
+                "server-090.prod.eu-west-1.example.internal:/var/lib/source/application/090",
+                "backup-07.archive.eu-central-1.example.internal:/mnt/replica/tenant/090",
+                "/datasets/customer_090/projects/tetelestui/schema-runtime/table-selection/very-long-path-segment-090/snapshots/2026-06-03/full-copy/manifest-090-with-extra-horizontal-overflow-data-and-checksums.json"
+              ]
+            ],
+            "footer": [
+              "",
+              "",
+              ""
+            ],
+            "column_spacing": 2,
+            "flex": "legacy",
+            "style": {
+              "fg": "white",
+              "bg": "black"
+            },
+            "header_style": {
+              "fg": "yellow",
+              "bold": true
+            },
+            "footer_style": {
+              "fg": "gray"
+            },
+            "select_row_style": {
+              "fg": "black",
+              "bg": "blue",
+              "bold": true
+            },
+            "cursor_style": {
+              "fg": "black",
+              "bg": "yellow",
+              "bold": true
+            },
+            "show_row_focus": true,
+            "show_empty": true,
+            "selection_prefix": {
+              "selected": "✓ ",
+              "unselected": "  ",
+              "cursor": "null"
+            },
+            "keymap": {
+              "move_up": "up",
+              "move_down": "down",
+              "page_up": "pageup",
+              "page_down": "pagedown",
+              "select_move_up": "shift+up",
+              "select_move_down": "shift+down",
+              "deselect_move_up": "shift+alt+up",
+              "deselect_move_down": "shift+alt+down",
+              "toggle_move_up": "alt+up",
+              "toggle_move_down": "alt+down",
+              "scroll_left": "left",
+              "scroll_right": "right",
+              "select_visible": "a",
+              "select_all": "shift+a",
+              "invert_visible": "i",
+              "invert_all": "shift+i",
+              "toggle_row_advance": [
+                "space",
+                "enter"
+              ],
+              "range_toggle": "r",
+              "submit": "ctrl+enter"
+            },
+            "block": {
+              "type": "rBlock",
+              "props": {
+                "constructor": "bordered",
+                "title": " Table multi-select: a visible, A all, i invert visible, I invert all, PgUp/PgDn, r range, Ctrl+Enter submit ",
+                "border_type": "rounded",
+                "border_style": {
+                  "fg": "cyan"
+                }
+              }
+            },
+            "cell_scroll": true
+          },
+          "on": {
+            "submit": {
+              "action": "return"
+            }
+          }
+        },
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Up/Down move | PgUp/PgDn page | Shift+Up/Down toggle while moving | Left/Right per-column scroll | Space/Enter toggle+advance | Shift+Space range toggle | Ctrl+Enter/q submit | Esc cancels"
+          }
+        },
+        {
+          "type": "rwButton",
+          "id": "done_button",
+          "focus": {
+            "enabled": true,
+            "order": 20
+          },
+          "props": {
+            "text": "Done",
+            "block": {
+              "type": "rBlock",
+              "props": {
+                "constructor": "bordered",
+                "title": " Enter submits "
+              }
+            }
+          },
+          "on": {
+            "submit": {
+              "action": "return"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

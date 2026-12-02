@@ -1,0 +1,51 @@
+{
+  "type": "rwHover",
+  "props": {
+    "area": {
+      "x": 8,
+      "y": 4,
+      "width": 52,
+      "height": 7
+    }
+  },
+  "children": [
+    {
+      "type": "rBlock",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 52,
+        "height": 7
+      },
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Hover ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "yellow"
+        },
+        "style": {
+          "fg": "white",
+          "bg": "black"
+        }
+      }
+    },
+    {
+      "type": "rParagraph",
+      "layout": {
+        "x": 2,
+        "y": 2,
+        "width": 48,
+        "height": 3
+      },
+      "props": {
+        "text": "This popup is a schema-rendered hover buffer.",
+        "style": {
+          "fg": "cyan",
+          "bg": "black"
+        },
+        "wrap": true
+      }
+    }
+  ]
+}

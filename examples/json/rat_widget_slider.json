@@ -1,0 +1,44 @@
+{
+  "type": "rwSlider",
+  "id": "volume_slider",
+  "state": {
+    "value": 42,
+    "focused": true
+  },
+  "props": {
+    "direction": "horizontal",
+    "range": [
+      0,
+      100
+    ],
+    "step": 1,
+    "long_step": 10,
+    "lower_bound": "0",
+    "upper_bound": "100",
+    "track_char": "─",
+    "horizontal_knob": "●",
+    "text_align": "center",
+    "style": {
+      "fg": "gray"
+    },
+    "bounds_style": {
+      "fg": "dark_gray"
+    },
+    "knob_style": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "focus_style": {
+      "fg": "cyan",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Slider ",
+        "border_type": "rounded"
+      }
+    }
+  }
+}

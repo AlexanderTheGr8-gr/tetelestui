@@ -1,0 +1,45 @@
+{
+  "type": "rwTextInputMask",
+  "id": "card_input",
+  "focused": true,
+  "state": {
+    "mask": "dddd dddd dddd dddd",
+    "value": "4111 1111 1111 1111",
+    "default_cursor": true
+  },
+  "props": {
+    "compact": false,
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "select_style": {
+      "fg": "black",
+      "bg": "yellow"
+    },
+    "invalid_style": {
+      "fg": "red",
+      "bold": true
+    },
+    "cursor_style": {
+      "fg": "black",
+      "bg": "white"
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget TextInputMask ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

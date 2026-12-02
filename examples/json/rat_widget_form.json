@@ -1,0 +1,167 @@
+{
+  "type": "rwForm",
+  "id": "profile_form",
+  "state": {
+    "focused": true,
+    "page": 0
+  },
+  "props": {
+    "show_navigation": true,
+    "auto_label": true,
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "nav_style": {
+      "fg": "yellow"
+    },
+    "nav_hover_style": {
+      "fg": "black",
+      "bg": "yellow",
+      "bold": true
+    },
+    "title_style": {
+      "fg": "cyan",
+      "bold": true
+    },
+    "label_style": {
+      "fg": "cyan"
+    },
+    "label_alignment": "right",
+    "next_page_mark": "Next",
+    "prev_page_mark": "Prev",
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Form ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    },
+    "layout": {
+      "page_size": {
+        "width": 64,
+        "height": 6
+      },
+      "page_count": 2,
+      "widgets": [
+        {
+          "key": 0,
+          "label": "Name",
+          "label_area": {
+            "x": 1,
+            "y": 1,
+            "width": 12,
+            "height": 1
+          },
+          "rect": {
+            "x": 15,
+            "y": 1,
+            "width": 30,
+            "height": 1
+          }
+        },
+        {
+          "key": 1,
+          "label": "Mail",
+          "label_area": {
+            "x": 1,
+            "y": 3,
+            "width": 12,
+            "height": 1
+          },
+          "rect": {
+            "x": 15,
+            "y": 3,
+            "width": 30,
+            "height": 1
+          }
+        },
+        {
+          "key": 2,
+          "label": "Save",
+          "label_area": {
+            "x": 1,
+            "y": 5,
+            "width": 12,
+            "height": 1
+          },
+          "rect": {
+            "x": 15,
+            "y": 5,
+            "width": 16,
+            "height": 3
+          }
+        },
+        {
+          "key": 3,
+          "label": "Notes",
+          "label_area": {
+            "x": 1,
+            "y": 8,
+            "width": 12,
+            "height": 1
+          },
+          "rect": {
+            "x": 15,
+            "y": 8,
+            "width": 40,
+            "height": 3
+          }
+        }
+      ]
+    }
+  },
+  "children": [
+    {
+      "type": "rParagraph",
+      "layout_key": 0,
+      "props": {
+        "text": "Alex"
+      }
+    },
+    {
+      "type": "rwCheckbox",
+      "layout_key": 1,
+      "state": {
+        "checked": true
+      },
+      "props": {
+        "text": "receive updates",
+        "checked": true,
+        "focus_style": {
+          "fg": "black",
+          "bg": "cyan"
+        }
+      }
+    },
+    {
+      "type": "rwButton",
+      "layout_key": 2,
+      "props": {
+        "label": "Save",
+        "alignment": "center",
+        "focus_style": {
+          "fg": "black",
+          "bg": "green",
+          "bold": true
+        }
+      }
+    },
+    {
+      "type": "rwParagraph",
+      "layout_key": 3,
+      "props": {
+        "text": "Second page content rendered through FormBuffer.",
+        "wrap": true,
+        "focus_style": {
+          "fg": "black",
+          "bg": "cyan"
+        }
+      }
+    }
+  ]
+}

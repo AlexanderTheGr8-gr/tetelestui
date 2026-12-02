@@ -1,0 +1,48 @@
+{
+  "type": "rwCalendar",
+  "id": "month_calendar",
+  "state": {
+    "focused": true,
+    "date": "2026-05-01",
+    "selected": "2026-05-26"
+  },
+  "props": {
+    "date": "2026-05-01",
+    "show_year": true,
+    "show_month": true,
+    "show_weekdays": true,
+    "title_align": "center",
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "select_style": {
+      "fg": "black",
+      "bg": "yellow",
+      "bold": true
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "title_style": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "weekday_style": {
+      "fg": "cyan"
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Month ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

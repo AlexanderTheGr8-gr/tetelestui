@@ -1,0 +1,35 @@
+{
+  "type": "rwStatusLine",
+  "id": "demo_status_line",
+  "state": {
+    "status": [
+      "NORMAL",
+      "updates: 0",
+      "tetelestui"
+    ]
+  },
+  "props": {
+    "layout": [
+      "length:14",
+      "fill",
+      "length:16"
+    ],
+    "separator": " │ ",
+    "style": [
+      {
+        "fg": "black",
+        "bg": "cyan",
+        "bold": true
+      },
+      {
+        "fg": "white",
+        "bg": "dark_gray"
+      },
+      {
+        "fg": "yellow",
+        "bg": "blue",
+        "bold": true
+      }
+    ]
+  }
+}

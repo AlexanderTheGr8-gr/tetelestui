@@ -1,0 +1,71 @@
+{
+  "type": "rList",
+  "props": {
+    "items": [
+      "plain string item",
+      {
+        "content": "styled item",
+        "style": {
+          "fg": "cyan",
+          "bold": true
+        }
+      },
+      {
+        "line": {
+          "spans": [
+            {
+              "content": "line with ",
+              "style": {
+                "fg": "white"
+              }
+            },
+            {
+              "content": "spans",
+              "style": {
+                "fg": "yellow",
+                "bold": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "lines": [
+          "multi",
+          "line",
+          "item"
+        ],
+        "style": {
+          "fg": "light_green"
+        }
+      },
+      "another item",
+      "last item"
+    ],
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": "schema List"
+      }
+    },
+    "style": {
+      "fg": "gray"
+    },
+    "highlight_symbol": {
+      "text": "➜ ",
+      "style": {
+        "fg": "yellow",
+        "bold": true
+      }
+    },
+    "highlight_style": {
+      "fg": "black",
+      "bg": "yellow"
+    },
+    "repeat_highlight_symbol": true,
+    "highlight_spacing": "always",
+    "direction": "top_to_bottom",
+    "scroll_padding": 1
+  }
+}

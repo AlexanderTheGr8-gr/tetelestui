@@ -1,0 +1,76 @@
+{
+  "type": "rwToolbar",
+  "id": "main_toolbar",
+  "state": {
+    "focused": true
+  },
+  "props": {
+    "spacing": 1,
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "key_style": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Toolbar ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    },
+    "tools": [
+      {
+        "type": "collapsed_buttons",
+        "text": "More"
+      },
+      {
+        "type": "button",
+        "key": "F1",
+        "text": "Help",
+        "collapsible": true
+      },
+      {
+        "type": "button",
+        "key": "F2",
+        "text": "Save",
+        "collapsible": true
+      },
+      {
+        "type": "checkbox",
+        "key": "A",
+        "text": "Auto",
+        "checked": true
+      },
+      {
+        "type": "choice",
+        "key": "M",
+        "items": [
+          "Dev",
+          "Ops",
+          "Prod"
+        ],
+        "selected": 1
+      },
+      {
+        "type": "text",
+        "text": {
+          "spans": [
+            {
+              "content": " status: ready",
+              "style": {
+                "fg": "green"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

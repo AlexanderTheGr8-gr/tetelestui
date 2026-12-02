@@ -1,0 +1,279 @@
+{
+  "id": "user_group_picker",
+  "global": true,
+  "focus": {
+    "initial": "user_row"
+  },
+  "state": {
+    "data": {
+      "user": "same",
+      "group": "same",
+      "recursive": false
+    }
+  },
+  "actions": {
+    "toggleRecursive": [
+      {
+        "action": "toggle",
+        "path": "$/data/recursive"
+      }
+    ],
+    "confirmPicker": [
+      {
+        "action": "return"
+      }
+    ]
+  },
+  "on": {
+    "key:*": {
+      "action": "toggleRecursive"
+    },
+    "key:q": {
+      "action": "quit"
+    },
+    "key:escape": {
+      "action": "quit"
+    }
+  },
+  "children": [
+    {
+      "type": "rLayout",
+      "props": {
+        "constraints": [
+          "len:1",
+          "len:1",
+          "len:1"
+        ],
+        "spacing": 0,
+        "direction": "vertical"
+      },
+      "children": [
+        {
+          "type": "rwCheckbox",
+          "id": "recursive_checkbox",
+          "focus": false,
+          "bind": "$/data/recursive",
+          "state": {
+            "focused": false,
+            "checked": false
+          },
+          "props": {
+            "label": "Recursive (*)",
+            "true_str": {
+              "content": "[x]",
+              "style": {
+                "fg": "green",
+                "bold": true
+              }
+            },
+            "false_str": {
+              "content": "[ ]",
+              "style": {
+                "fg": "dark_gray"
+              }
+            },
+            "focus_style": {
+              "fg": "black",
+              "bg": "cyan",
+              "bold": true
+            }
+          }
+        },
+        {
+          "type": "rLayout",
+          "id": "user_row",
+          "focus": {
+            "enabled": true,
+            "order": 10,
+            "delegate": "user_radio"
+          },
+          "on": {
+            "submit": {
+              "action": "focus_next"
+            },
+            "key: ": {
+              "action": "focus_next"
+            }
+          },
+          "props": {
+            "constraints": [
+              "len:7",
+              "fill"
+            ],
+            "direction": "horizontal"
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "User:",
+                "style": {
+                  "fg": "gray"
+                },
+                "focus_style": {
+                  "fg": "black",
+                  "bg": "cyan",
+                  "bold": true
+                }
+              }
+            },
+            {
+              "type": "rwRadio",
+              "id": "user_radio",
+              "bind": "$/data/user",
+              "state": {
+                "focused": false,
+                "value": "same"
+              },
+              "props": {
+                "direction": "horizontal",
+                "layout": "spaced",
+                "default_value": "same",
+                "items": [
+                  {
+                    "value": "same",
+                    "label": "Same"
+                  },
+                  {
+                    "value": "user1",
+                    "label": "User1"
+                  },
+                  {
+                    "value": "user2",
+                    "label": "User2"
+                  },
+                  {
+                    "value": "user3",
+                    "label": "User3"
+                  }
+                ],
+                "true_str": {
+                  "content": "●",
+                  "style": {
+                    "fg": "green",
+                    "bold": true
+                  }
+                },
+                "false_str": {
+                  "content": "o",
+                  "style": {
+                    "fg": "dark_gray"
+                  }
+                },
+                "style": {
+                  "fg": "gray"
+                },
+                "select_style": {
+                  "fg": "yellow",
+                  "bold": true
+                },
+                "focus_style": {
+                  "fg": "black",
+                  "bg": "cyan",
+                  "bold": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "rLayout",
+          "id": "group_row",
+          "focus": {
+            "enabled": true,
+            "order": 20,
+            "delegate": "group_radio"
+          },
+          "on": {
+            "submit": {
+              "action": "confirmPicker"
+            },
+            "key: ": {
+              "action": "confirmPicker"
+            }
+          },
+          "props": {
+            "constraints": [
+              "len:7",
+              "fill"
+            ],
+            "direction": "horizontal"
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "Group:",
+                "style": {
+                  "fg": "gray"
+                },
+                "focus_style": {
+                  "fg": "black",
+                  "bg": "cyan",
+                  "bold": true
+                }
+              }
+            },
+            {
+              "type": "rwRadio",
+              "id": "group_radio",
+              "bind": "$/data/group",
+              "state": {
+                "focused": false,
+                "value": "same"
+              },
+              "props": {
+                "direction": "horizontal",
+                "layout": "spaced",
+                "default_value": "same",
+                "items": [
+                  {
+                    "value": "same",
+                    "label": "Same"
+                  },
+                  {
+                    "value": "user1",
+                    "label": "User1"
+                  },
+                  {
+                    "value": "user2",
+                    "label": "User2"
+                  },
+                  {
+                    "value": "user3",
+                    "label": "User3"
+                  }
+                ],
+                "true_str": {
+                  "content": "●",
+                  "style": {
+                    "fg": "magenta",
+                    "bold": true
+                  }
+                },
+                "false_str": {
+                  "content": "o",
+                  "style": {
+                    "fg": "dark_gray"
+                  }
+                },
+                "style": {
+                  "fg": "gray"
+                },
+                "select_style": {
+                  "fg": "yellow",
+                  "bold": true
+                },
+                "focus_style": {
+                  "fg": "black",
+                  "bg": "cyan",
+                  "bold": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

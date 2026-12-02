@@ -1,0 +1,1253 @@
+{
+  "id": "interactive_adapters_showcase",
+  "global": true,
+  "focus": {
+    "initial": "calendar",
+    "groups": [
+      {
+        "id": "main",
+        "order": 10
+      },
+      {
+        "id": "help",
+        "order": 20,
+        "trap_focus": true
+      }
+    ]
+  },
+  "state": {
+    "data": {
+      "calendar_date": "2026-06-16",
+      "choice_role": 1,
+      "combo_role": "editor",
+      "due_date": "2026-06-16",
+      "list_index": 0,
+      "menu_index": 0,
+      "amount": 42,
+      "volume": 35,
+      "tab_index": 0,
+      "menu_action": "none",
+      "file_selection": null,
+      "phase2_text": "Phase2",
+      "phase2_enabled": true
+    },
+    "widgets": {
+      "file_dialog": {
+        "active": false
+      }
+    }
+  },
+  "theme": {
+    "style": {
+      "panel": {
+        "fg": "white",
+        "bg": "black"
+      },
+      "muted": {
+        "fg": "dark_gray"
+      },
+      "accent": {
+        "fg": "cyan",
+        "bold": true
+      },
+      "focus": {
+        "fg": "black",
+        "bg": "cyan",
+        "bold": true
+      },
+      "selected": {
+        "fg": "black",
+        "bg": "yellow",
+        "bold": true
+      },
+      "warn": {
+        "fg": "yellow",
+        "bold": true
+      }
+    },
+    "engine": "rat-theme4",
+    "palette": "Imperial"
+  },
+  "layers": [
+    {
+      "id": "base",
+      "root": {
+        "small": "main_panel_small",
+        "medium": "main_panel",
+        "large": "main_panel_large",
+        "default": "main_panel"
+      }
+    },
+    {
+      "id": "role_choice_popup_layer",
+      "root": false,
+      "surface_order": "activation"
+    },
+    {
+      "id": "role_combo_popup_layer",
+      "root": false,
+      "surface_order": "activation"
+    },
+    {
+      "id": "main_menu_popup_layer",
+      "root": false,
+      "surface_order": "activation"
+    },
+    {
+      "id": "help",
+      "root": "file_dialog",
+      "visible": "$/widgets/file_dialog/active"
+    }
+  ],
+  "actions": {
+    "openFileDialog": [
+      {
+        "action": "set",
+        "path": "$/widgets/file_dialog/active",
+        "value": true
+      },
+      {
+        "action": "focus",
+        "target": "file_dialog"
+      }
+    ],
+    "closeFileDialog": [
+      {
+        "action": "set",
+        "path": "$/widgets/file_dialog/active",
+        "value": false
+      },
+      {
+        "action": "focus",
+        "target": "open_files_button"
+      }
+    ],
+    "finish": [
+      {
+        "action": "return"
+      }
+    ],
+    "menuFile": [
+      {
+        "action": "set",
+        "path": "$/data/menu_action",
+        "value": "file"
+      }
+    ],
+    "menuEdit": [
+      {
+        "action": "set",
+        "path": "$/data/menu_action",
+        "value": "edit"
+      }
+    ],
+    "menuOpen": [
+      {
+        "action": "set",
+        "path": "$/data/menu_action",
+        "value": "file/open"
+      }
+    ],
+    "menuSave": [
+      {
+        "action": "set",
+        "path": "$/data/menu_action",
+        "value": "file/save"
+      }
+    ],
+    "menuUndo": [
+      {
+        "action": "set",
+        "path": "$/data/menu_action",
+        "value": "edit/undo"
+      }
+    ],
+    "menuLogs": [
+      {
+        "action": "set",
+        "path": "$/data/menu_action",
+        "value": "view/logs"
+      }
+    ],
+    "menuAbout": [
+      {
+        "action": "set",
+        "path": "$/data/menu_action",
+        "value": "help/about"
+      }
+    ]
+  },
+  "on": {
+    "key:q": {
+      "action": "quit"
+    },
+    "key:f2": {
+      "action": "openFileDialog"
+    }
+  },
+  "nodes": {
+    "file_dialog": {
+      "type": "rwFileDialog",
+      "id": "file_dialog",
+      "bind": "$/data/file_selection",
+      "focus": {
+        "enabled": true,
+        "group": "help",
+        "order": 10
+      },
+      "state": {
+        "active": "$/widgets/file_dialog/active",
+        "use_default_roots": true,
+        "last_path": ".",
+        "mode": "open",
+        "path": ".",
+        "roots": [
+          {
+            "name": "project",
+            "path": "."
+          }
+        ]
+      },
+      "props": {
+        "ok_text": "Open",
+        "cancel_text": "Cancel",
+        "left": "percentage:8",
+        "right": "percentage:8",
+        "top": "length:2",
+        "bottom": "length:2",
+        "style": "$style.panel",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " FileDialog "
+          }
+        }
+      },
+      "on": {
+        "submit": {
+          "action": "closeFileDialog"
+        },
+        "cancel": {
+          "action": "closeFileDialog"
+        }
+      }
+    },
+    "status_panel": {
+      "type": "rwParagraph",
+      "props": {
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " Returned $/data "
+          }
+        },
+        "text": {
+          "$format_0": [
+            "calendar={{v0}} | choice={{v1}} | combo={{v2}} | due={{v3}} | list={{v4}} | menu={{v5}} | action={{v6}} | amount={{v7}} | volume={{v8}} | tab={{v9}} | file={{v10}} | p2text={{v11}} | p2check={{v12}}",
+            {
+              "v0": "$/data/calendar_date",
+              "v1": "$/data/choice_role",
+              "v2": "$/data/combo_role",
+              "v3": "$/data/due_date",
+              "v4": "$/data/list_index",
+              "v5": "$/data/menu_index",
+              "v6": "$/data/menu_action",
+              "v7": "$/data/amount",
+              "v8": "$/data/volume",
+              "v9": "$/data/tab_index",
+              "v10": "$/data/file_selection",
+              "v11": "$/data/phase2_text",
+              "v12": "$/data/phase2_enabled"
+            }
+          ]
+        },
+        "style": "$style.panel"
+      },
+      "id": "status_panel"
+    },
+    "calendar": {
+      "type": "rwCalendar",
+      "id": "calendar",
+      "focus": {
+        "enabled": true,
+        "order": 10
+      },
+      "bind": "$/data/calendar_date",
+      "state": {
+        "date": "2026-06-01"
+      },
+      "props": {
+        "show_year": true,
+        "show_month": true,
+        "show_weekdays": true,
+        "title_align": "center",
+        "style": "$style.panel",
+        "select_style": "$style.selected",
+        "focus_style": "$style.focus",
+        "title_style": "$style.warn",
+        "weekday_style": "$style.accent",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " Calendar "
+          }
+        }
+      }
+    },
+    "role_choice": {
+      "type": "rwChoice",
+      "id": "role_choice",
+      "focus": {
+        "enabled": true,
+        "order": 20
+      },
+      "bind": "$/data/choice_role",
+      "props": {
+        "items": [
+          {
+            "value": 0,
+            "label": "Admin"
+          },
+          {
+            "value": 1,
+            "label": "Editor"
+          },
+          {
+            "value": 2,
+            "label": "Viewer"
+          },
+          {
+            "value": 3,
+            "label": "Guest"
+          }
+        ],
+        "default_value": 1,
+        "unknown_item": "<unknown>",
+        "style": "$style.panel",
+        "button_style": "$style.warn",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "select_marker": ">",
+        "popup_len": 4,
+        "popup_alignment": "left",
+        "behave_focus": "separate_open",
+        "behave_select": "mouse_click",
+        "behave_close": "single_click",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " Choice "
+          }
+        },
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " roles "
+          }
+        }
+      },
+      "surfaces": {
+        "popup": "role_choice_popup_layer"
+      }
+    },
+    "role_combo": {
+      "type": "rwCombobox",
+      "id": "role_combo",
+      "focus": {
+        "enabled": true,
+        "order": 30
+      },
+      "bind": "$/data/combo_role",
+      "state": {
+        "cursor": "$/widgets/role_combo/cursor"
+      },
+      "props": {
+        "items": [
+          {
+            "value": "admin",
+            "label": "Admin"
+          },
+          {
+            "value": "editor",
+            "label": "Editor"
+          },
+          {
+            "value": "viewer",
+            "label": "Viewer"
+          },
+          {
+            "value": "guest",
+            "label": "Guest"
+          }
+        ],
+        "default_value": "editor",
+        "style": "$style.panel",
+        "button_style": "$style.warn",
+        "focus_style": "$style.focus",
+        "cursor_style": {
+          "fg": "black",
+          "bg": "white",
+          "bold": true
+        },
+        "select_style": "$style.selected",
+        "popup_len": 4,
+        "popup_alignment": "left",
+        "behave_focus": "separate_open",
+        "behave_select": "mouse_click",
+        "behave_close": "single_click",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " Combobox "
+          }
+        },
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " roles "
+          }
+        }
+      },
+      "surfaces": {
+        "popup": "role_combo_popup_layer"
+      }
+    },
+    "due_date": {
+      "type": "rwDateInput",
+      "id": "due_date",
+      "focus": {
+        "enabled": true,
+        "order": 40
+      },
+      "bind": "$/data/due_date",
+      "state": {
+        "pattern": "%Y-%m-%d",
+        "overwrite": true,
+        "cursor": 0
+      },
+      "props": {
+        "compact": false,
+        "style": "$style.panel",
+        "focus_style": {
+          "fg": "cyan",
+          "bold": true
+        },
+        "select_style": "$style.selected",
+        "invalid_style": {
+          "fg": "red",
+          "bold": true
+        },
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " DateInput "
+          }
+        }
+      }
+    },
+    "widget_list": {
+      "type": "rwList",
+      "id": "widget_list",
+      "focus": {
+        "enabled": true,
+        "order": 50
+      },
+      "bind": "$/data/list_index",
+      "state": {
+        "rows": 6,
+        "scroll_selection": true
+      },
+      "props": {
+        "items": [
+          "Calendar",
+          "Choice",
+          "Combobox",
+          "DateInput",
+          "FileDialog",
+          "List"
+        ],
+        "highlight_symbol": "> ",
+        "highlight_spacing": "always",
+        "scroll_padding": 1,
+        "style": "$style.panel",
+        "select_style": "$style.selected",
+        "focus_style": "$style.focus",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " List "
+          }
+        }
+      }
+    },
+    "main_menu": {
+      "type": "rwMenubar",
+      "id": "main_menu",
+      "focus": {
+        "enabled": true,
+        "order": 60
+      },
+      "state": {},
+      "props": {
+        "style": "$style.panel",
+        "right_style": "$style.accent",
+        "focus_style": "$style.focus",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " Menu "
+          }
+        },
+        "menus": [
+          {
+            "label": "_File",
+            "items": [
+              "_Open|O",
+              "_Save|S"
+            ]
+          },
+          {
+            "label": "_Edit",
+            "items": [
+              "_Undo|U"
+            ]
+          },
+          {
+            "label": "_View",
+            "items": [
+              "_Logs|L"
+            ]
+          },
+          {
+            "label": "_Help",
+            "items": [
+              "_About|A"
+            ]
+          }
+        ],
+        "submenu_focus_style": {
+          "fg": "black",
+          "bg": "yellow",
+          "bold": true
+        },
+        "submenu_highlight_style": {
+          "fg": "magenta",
+          "bg": "yellow",
+          "bold": true,
+          "underlined": true
+        },
+        "submenu_key_style": {
+          "fg": "white",
+          "bg": "blue",
+          "bold": true
+        }
+      },
+      "surfaces": {
+        "popup": "main_menu_popup_layer"
+      },
+      "on": {
+        "submit": [
+          {
+            "action": "set",
+            "target": "$/data/menu_index",
+            "value": "$data"
+          },
+          {
+            "action": "emit",
+            "name": {
+              "$format_0": [
+                "menu_{{menu}}_{{selected}}",
+                "$/data/menu_index"
+              ]
+            },
+            "target": "main_menu"
+          }
+        ],
+        "menu_0_0": "menuOpen",
+        "menu_0_1": "menuSave",
+        "menu_1_0": "menuUndo",
+        "menu_2_0": "menuLogs",
+        "menu_3_0": "menuAbout"
+      }
+    },
+    "amount_input": {
+      "type": "rwNumberInput",
+      "id": "amount_input",
+      "focus": {
+        "enabled": true,
+        "order": 70
+      },
+      "bind": "$/data/amount",
+      "state": {
+        "pattern": "####0.00",
+        "overwrite": true,
+        "cursor": 0
+      },
+      "props": {
+        "compact": false,
+        "style": "$style.panel",
+        "focus_style": {
+          "fg": "cyan",
+          "bold": true
+        },
+        "select_style": "$style.selected",
+        "invalid_style": {
+          "fg": "red",
+          "bold": true
+        },
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " NumberInput "
+          }
+        }
+      }
+    },
+    "volume_slider": {
+      "type": "rwSlider",
+      "id": "volume_slider",
+      "focus": {
+        "enabled": true,
+        "order": 80
+      },
+      "bind": "$/data/volume",
+      "state": {},
+      "props": {
+        "direction": "horizontal",
+        "range": [
+          0,
+          100
+        ],
+        "step": 1,
+        "long_step": 10,
+        "lower_bound": "0",
+        "upper_bound": "100",
+        "track_char": "-",
+        "horizontal_knob": "o",
+        "text_align": "center",
+        "style": {
+          "fg": "gray"
+        },
+        "bounds_style": "$style.muted",
+        "knob_style": "$style.warn",
+        "focus_style": "$style.focus",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " Slider "
+          }
+        }
+      }
+    },
+    "main_tabs": {
+      "type": "rwTabbed",
+      "id": "main_tabs",
+      "focus": {
+        "enabled": true,
+        "order": 90
+      },
+      "bind": "$/data/tab_index",
+      "state": {},
+      "props": {
+        "tab_type": "attached",
+        "placement": "top",
+        "closeable": true,
+        "tabs": [
+          "Overview",
+          "Details",
+          "Logs"
+        ],
+        "contents": [
+          {
+            "type": "rwParagraph",
+            "props": {
+              "text": "Overview tab content\n\nThis text is rendered inside TabbedState.widget_area.",
+              "style": "$style.panel"
+            }
+          },
+          {
+            "type": "rwParagraph",
+            "props": {
+              "text": {
+                "$format_0": [
+                  "Details\n\nChoice={{v0}} Combo={{v1}} Amount={{v2}}",
+                  {
+                    "v0": "$/data/choice_role",
+                    "v1": "$/data/combo_role",
+                    "v2": "$/data/amount"
+                  }
+                ]
+              },
+              "style": "$style.panel"
+            }
+          },
+          {
+            "type": "rwParagraph",
+            "props": {
+              "text": {
+                "$format_0": [
+                  "Logs\n\nLast menu action: {{v0}}",
+                  {
+                    "v0": "$/data/menu_action"
+                  }
+                ]
+              },
+              "style": "$style.panel"
+            }
+          }
+        ],
+        "style": {
+          "fg": "gray"
+        },
+        "tab_style": "$style.panel",
+        "hover_style": "$style.warn",
+        "select_style": "$style.accent",
+        "focus_style": "$style.focus",
+        "block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": " Tabbed "
+          }
+        }
+      }
+    },
+    "action_buttons": {
+      "props": {
+        "spacing": 1,
+        "constraints": [
+          "25%",
+          "25%",
+          "25%",
+          "25%"
+        ]
+      },
+      "children": [
+        {
+          "type": "rwButton",
+          "id": "open_files_button",
+          "focus": {
+            "enabled": true,
+            "order": 100
+          },
+          "state": {
+            "focused": {
+              "$eq": [
+                "$/runtime/focused",
+                "open_files_button"
+              ]
+            }
+          },
+          "props": {
+            "label": "FileDialog",
+            "style": "$style.panel",
+            "focus_style": "$style.focus",
+            "block": {
+              "type": "rBlock",
+              "props": {
+                "constructor": "bordered",
+                "title": " F2 open/close "
+              }
+            }
+          },
+          "on": {
+            "submit": {
+              "action": "openFileDialog"
+            }
+          }
+        },
+        {
+          "type": "rwButton",
+          "id": "done_button",
+          "focus": {
+            "enabled": true,
+            "order": 110
+          },
+          "state": {
+            "focused": {
+              "$eq": [
+                "$/runtime/focused",
+                "done_button"
+              ]
+            }
+          },
+          "props": {
+            "label": "Done",
+            "style": "$style.panel",
+            "focus_style": "$style.focus",
+            "block": {
+              "type": "rBlock",
+              "props": {
+                "constructor": "bordered",
+                "title": " Submit "
+              }
+            }
+          },
+          "on": {
+            "submit": {
+              "action": "finish"
+            }
+          }
+        },
+        {
+          "type": "rwTextInput",
+          "id": "phase2_text",
+          "focus": {
+            "enabled": true,
+            "order": 120
+          },
+          "bind": "$/data/phase2_text",
+          "props": {
+            "style": "$style.panel",
+            "focus_style": "$style.focus"
+          }
+        },
+        {
+          "type": "rwCheckbox",
+          "id": "phase2_enabled",
+          "focus": {
+            "enabled": true,
+            "order": 130
+          },
+          "bind": "$/data/phase2_enabled",
+          "props": {
+            "text": "P2 registry",
+            "behave_check": "single_click",
+            "style": "$style.panel",
+            "focus_style": "$style.focus"
+          }
+        }
+      ],
+      "id": "action_buttons",
+      "layout": "phase5_action_row"
+    },
+    "footer_hint": {
+      "type": "yOverlay",
+      "id": "footer_hint",
+      "children": [
+        {
+          "type": "rFill",
+          "props": {
+            "symbol": "·",
+            "style": {
+              "fg": "dark_gray"
+            }
+          }
+        },
+        {
+          "type": "yMargin",
+          "props": {
+            "horizontal": 1
+          },
+          "children": [
+            {
+              "type": "rwParagraph",
+              "id": "footer_hint_text",
+              "props": {
+                "text": "Keys: combo types text; Up/Down opens/selects presets; menu mnemonics select; tabs show content; F2 opens FileDialog.",
+                "style": "$style.muted"
+              }
+            }
+          ]
+        },
+        {
+          "type": "yAbsolute",
+          "children": [
+            {
+              "type": "rFill",
+              "placement": {
+                "x": 65535,
+                "y": 65535,
+                "width": 4,
+                "height": 2
+              },
+              "props": {
+                "symbol": " "
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "main_panel_small": {
+      "type": "rBlock",
+      "id": "main_panel_small",
+      "props": {
+        "constructor": "bordered",
+        "title": " interactive adapters showcase: small breakpoint | q quit ",
+        "border_style": {
+          "fg": "yellow",
+          "bold": true
+        },
+        "style": "$style.panel"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "len:3",
+              "len:8",
+              "len:5",
+              "len:5",
+              "len:4",
+              "len:8",
+              "len:4",
+              "len:4",
+              "len:4",
+              "len:8",
+              "len:4",
+              "len:3",
+              "min:1"
+            ],
+            "direction": "vertical"
+          },
+          "children": [
+            {
+              "ref": "status_panel"
+            },
+            {
+              "ref": "calendar"
+            },
+            {
+              "ref": "role_choice"
+            },
+            {
+              "ref": "role_combo"
+            },
+            {
+              "ref": "due_date"
+            },
+            {
+              "ref": "widget_list"
+            },
+            {
+              "ref": "main_menu"
+            },
+            {
+              "ref": "amount_input"
+            },
+            {
+              "ref": "volume_slider"
+            },
+            {
+              "ref": "main_tabs"
+            },
+            {
+              "ref": "action_buttons"
+            },
+            {
+              "ref": "phase12_view"
+            },
+            {
+              "ref": "footer_hint"
+            }
+          ]
+        }
+      ]
+    },
+    "main_panel": {
+      "type": "rBlock",
+      "id": "main_panel",
+      "props": {
+        "constructor": "bordered",
+        "title": " interactive adapters showcase: medium breakpoint | Tab focus | F2 file dialog | q quit ",
+        "border_style": {
+          "fg": "cyan",
+          "bold": true
+        },
+        "style": "$style.panel"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "len:3",
+              "len:8",
+              "len:8",
+              "len:6",
+              "len:3",
+              "len:3"
+            ],
+            "direction": "vertical"
+          },
+          "children": [
+            {
+              "ref": "status_panel"
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "spacing": 1,
+                "constraints": [
+                  "34%",
+                  "33%",
+                  "33%"
+                ],
+                "direction": "horizontal"
+              },
+              "children": [
+                {
+                  "ref": "calendar"
+                },
+                {
+                  "ref": "role_choice"
+                },
+                {
+                  "ref": "role_combo"
+                }
+              ]
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "spacing": 1,
+                "constraints": [
+                  "25%",
+                  "25%",
+                  "25%",
+                  "25%"
+                ],
+                "direction": "horizontal"
+              },
+              "children": [
+                {
+                  "ref": "due_date"
+                },
+                {
+                  "ref": "widget_list"
+                },
+                {
+                  "ref": "main_menu"
+                },
+                {
+                  "ref": "amount_input"
+                }
+              ]
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "spacing": 1,
+                "constraints": [
+                  "34%",
+                  "33%",
+                  "33%"
+                ],
+                "direction": "horizontal"
+              },
+              "children": [
+                {
+                  "ref": "volume_slider"
+                },
+                {
+                  "ref": "main_tabs"
+                },
+                {
+                  "ref": "action_buttons"
+                }
+              ]
+            },
+            {
+              "ref": "phase12_view"
+            },
+            {
+              "ref": "footer_hint"
+            }
+          ]
+        }
+      ]
+    },
+    "main_panel_large": {
+      "type": "rBlock",
+      "id": "main_panel_large",
+      "props": {
+        "constructor": "bordered",
+        "title": " interactive adapters showcase: large breakpoint | wider grouped layout | F2 file dialog | q quit ",
+        "border_style": {
+          "fg": "green",
+          "bold": true
+        },
+        "style": "$style.panel"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "len:3",
+              "len:8",
+              "len:8",
+              "min:6",
+              "len:3",
+              "len:3"
+            ],
+            "direction": "vertical"
+          },
+          "children": [
+            {
+              "ref": "status_panel"
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "spacing": 1,
+                "constraints": [
+                  "25%",
+                  "25%",
+                  "25%",
+                  "25%"
+                ],
+                "direction": "horizontal"
+              },
+              "children": [
+                {
+                  "ref": "calendar"
+                },
+                {
+                  "ref": "role_choice"
+                },
+                {
+                  "ref": "role_combo"
+                },
+                {
+                  "ref": "due_date"
+                }
+              ]
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "spacing": 1,
+                "constraints": [
+                  "25%",
+                  "25%",
+                  "25%",
+                  "25%"
+                ],
+                "direction": "horizontal"
+              },
+              "children": [
+                {
+                  "ref": "widget_list"
+                },
+                {
+                  "ref": "main_menu"
+                },
+                {
+                  "ref": "amount_input"
+                },
+                {
+                  "ref": "volume_slider"
+                }
+              ]
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "spacing": 1,
+                "constraints": [
+                  "67%",
+                  "33%"
+                ],
+                "direction": "horizontal"
+              },
+              "children": [
+                {
+                  "ref": "main_tabs"
+                },
+                {
+                  "ref": "action_buttons"
+                }
+              ]
+            },
+            {
+              "ref": "phase12_view"
+            },
+            {
+              "ref": "footer_hint"
+            }
+          ]
+        }
+      ]
+    },
+    "phase12_view": {
+      "type": "rwView",
+      "focus": true,
+      "props": {
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 72,
+          "height": 4
+        },
+        "hscroll": true,
+        "vscroll": true
+      },
+      "children": [
+        {
+          "id": "phase12_view_button",
+          "type": "rwButton",
+          "focus": true,
+          "placement": {
+            "x": 2,
+            "y": 1,
+            "width": 24,
+            "height": 1
+          },
+          "props": {
+            "text": "Phase 12 relocated child"
+          }
+        }
+      ]
+    }
+  },
+  "breakpoints": {
+    "small": {
+      "width": {
+        "min": 0,
+        "max": 80
+      }
+    },
+    "medium": {
+      "width": {
+        "min": 81,
+        "max": 140
+      }
+    },
+    "large": {
+      "width": {
+        "min": 141
+      }
+    }
+  },
+  "layouts": {
+    "phase5_action_row": {
+      "type": "rLayout",
+      "props": {
+        "direction": "horizontal",
+        "spacing": 2,
+        "flex": "legacy"
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "type": "rwTable",
+  "id": "files_table",
+  "state": {
+    "focused": true,
+    "rows": 8,
+    "selected": 0
+  },
+  "props": {
+    "widths": [
+      "length:18",
+      "length:14",
+      "min:20"
+    ],
+    "header": {
+      "style": {
+        "fg": "yellow",
+        "bold": true
+      },
+      "cells": [
+        "Name",
+        "Kind",
+        "Status"
+      ]
+    },
+    "rows": [
+      [
+        "Cargo.toml",
+        "manifest",
+        "ready"
+      ],
+      [
+        "src/lib.rs",
+        "rust",
+        "ready"
+      ],
+      [
+        "builders/mod.rs",
+        "rust",
+        "edited"
+      ],
+      [
+        "rat_widget_choice.rs",
+        "rust",
+        "new"
+      ],
+      [
+        "rat_widget_table.rs",
+        "rust",
+        "new"
+      ],
+      [
+        "examples.sh",
+        "script",
+        "edited"
+      ],
+      [
+        "choice example",
+        "example",
+        "new"
+      ],
+      [
+        "table example",
+        "example",
+        "new"
+      ]
+    ],
+    "footer": [
+      "",
+      "",
+      "q/Esc exits"
+    ],
+    "column_spacing": 2,
+    "flex": "legacy",
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "header_style": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "select_row_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "yellow"
+    },
+    "show_row_focus": true,
+    "show_empty": true,
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Table ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

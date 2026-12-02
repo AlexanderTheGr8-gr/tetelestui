@@ -1,0 +1,23 @@
+{
+  "id": "phase2_registry_native_state",
+  "children": [
+    {
+      "type": "rFill",
+      "props": {
+        "symbol": "."
+      }
+    },
+    {
+      "type": "rwTextInput",
+      "id": "name",
+      "props": {}
+    },
+    {
+      "type": "rwCheckbox",
+      "id": "enabled",
+      "props": {
+        "text": "Enabled"
+      }
+    }
+  ]
+}

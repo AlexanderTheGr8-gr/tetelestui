@@ -1,0 +1,1399 @@
+LEGEND:
+	- Unless marked `[Future]`, entries define the Tetelestui V1 public/runtime contract.
+	- [Future]: Explicitly deferred; not part of V1.
+
+- Project vision / Roadmap
+	- Project name: Tetelestui.
+	- Target operating systems: Linux and Windows. Linux is the tested runtime target and the release builder currently targets native Linux; Windows functionality and distribution remain experimental until separately compiled and tested. Document platform-specific availability and provide equivalent implementations where practical.
+	- JSON / YAML / HJSON schema → TUI based on Ratatui / rat-widget / rat-salsa.
+	- Schema loaders:
+		- `.json` → JSON parser.
+		- `.yaml` / `.yml` → maintained YAML parser.
+		- `.hjson` → HJSON parser.
+		- All formats normalize immediately to the same `serde_json::Value` schema representation.
+		- The expression engine, registry, renderer, runtime, actions, focus, widgets, layouts, layers, and bindings are format-independent.
+	- Standalone flow:
+		schema file
+		→ detect/choose input format
+		→ parse to `serde_json::Value`
+		→ normalize/resolve Tetelestui schema structure
+		→ build runtime
+		→ run TUI
+		→ `return` produces the explicit payload, custom return override if present, or `$/data`; `quit` terminates without a result.
+	- Library flow:
+		- Library users can register custom schema elements/actions and then execute the same runtime.
+		- Registration supports both simple leaf widgets and advanced containers/plugins.
+	- Core rule:
+		schema element
+		→ registered schema-element adapter/builder
+		→ real upstream library widget/layout/state
+		→ upstream render/event behavior.
+	- Tetelestui wraps upstream behavior; it does not rewrite it when the wrapped library already provides a suitable implementation.
+	- Ratatui/rat-widget widgets remain intact.
+	- Tetelestui-only behavior that genuinely changes/adds widget behavior or data model is a distinct Tetelestui type, never a silent replacement of an upstream type.
+		- Example: `TetelestuiAdvancedTable` / `yAdvancedTable` exists in addition to `RatatuiTable` / `rTable` and `RatWidgetTable` / `rwTable`.
+	- Schema owns:
+		structure;
+		layout declarations;
+		style/theme references;
+		bindings;
+		common runtime fields;
+		events;
+		actions/macros;
+		control-group membership;
+		layer declarations;
+		surface routing.
+	- Tetelestui owns:
+		schema/runtime semantics;
+		resolved active schema structure;
+		state;
+		focus policy;
+		event routing/bubbling;
+		action execution;
+		registry/native-state orchestration;
+		layers/surfaces;
+		return semantics.
+	- Upstream libraries own their real internals:
+		- Ratatui layout calculation and render primitives.
+		- rat-widget widget-local state/interaction where available.
+		- rat-focus low-level focus mechanics where useful.
+		- rat-salsa event-loop/control/timer/task primitives selected below.
+	- Tetelestui does not require modifications to upstream library source code.
+
+- Built-in schema type naming
+	- Every built-in registration has one full canonical name.
+	- Built-in ergonomic aliases identify the origin library explicitly:
+		- `rXxx`  → Ratatui.
+		- `rwXxx` → rat-widget.
+		- `yXxx`  → Tetelestui-defined.
+	- Unprefixed shortest names such as `Table`, `Button`, `Layout`, `AdvancedTable`, etc. are deliberately NOT occupied by core built-ins.
+		- They are left available for end-user/plugin registrations.
+	- No prop/state heuristic is ever allowed to decide which library implementation a type means.
+		- Adding/removing a prop never silently changes which library implementation a type denotes.
+	- Deterministic grammar inference remains valid:
+		- `{"ref":"foo"}` → `TetelestuiRef`.
+		- `{"layout":"name", ...}` → type inferred from the referenced reusable layout definition.
+		- `{"surface":"element.surface"}` → `TetelestuiSurfaceRef`.
+	- Canonical Ratatui registrations:
+		- `RatatuiLayout`            alias `rLayout`
+		- `RatatuiBarChart`          alias `rBarChart`
+		- `RatatuiBlock`             alias `rBlock`
+		- `RatatuiMonthly`           alias `rMonthly`
+		- `RatatuiCanvas`            alias `rCanvas`
+		- `RatatuiChart`             alias `rChart`
+		- `RatatuiClear`             alias `rClear`
+		- `RatatuiFill`              alias `rFill`
+		- `RatatuiGauge`             alias `rGauge`
+		- `RatatuiLineGauge`         alias `rLineGauge`
+		- `RatatuiLine`              alias `rLine`
+		- `RatatuiList`              alias `rList`
+		- `RatatuiLogo`              alias `rLogo`
+		- `RatatuiMascot`            alias `rMascot`
+		- `RatatuiParagraph`         alias `rParagraph`
+		- `RatatuiScrollbar`         alias `rScrollbar`
+		- `RatatuiSparkline`         alias `rSparkline`
+		- `RatatuiSpan`              alias `rSpan`
+		- `RatatuiTable`             alias `rTable`
+		- `RatatuiTabs`              alias `rTabs`
+	- Canonical rat-widget registrations:
+		- `RatWidgetButton`              alias `rwButton`
+		- `RatWidgetCalendar`            alias `rwCalendar`
+		- `RatWidgetCheckbox`            alias `rwCheckbox`
+		- `RatWidgetChoice`              alias `rwChoice`
+		- `RatWidgetClipper`             alias `rwClipper`
+		- `RatWidgetCombobox`            alias `rwCombobox`
+		- `RatWidgetDateInput`           alias `rwDateInput`
+		- `RatWidgetDialogFrame`         alias `rwDialogFrame`
+		- `RatWidgetFileDialog`          alias `rwFileDialog`
+		- `RatWidgetForm`                alias `rwForm`
+		- `RatWidgetHover`               alias `rwHover`
+		- `RatWidgetLineNumber`          alias `rwLineNumber`
+		- `RatWidgetList`                alias `rwList`
+		- `RatWidgetMenuLine`            alias `rwMenuLine`
+		- `RatWidgetPopupMenu`           alias `rwPopupMenu`
+		- `RatWidgetMenubar`             alias `rwMenubar`
+		- `RatWidgetMsgDialog`           alias `rwMsgDialog`
+		- `RatWidgetNumberInput`         alias `rwNumberInput`
+		- `RatWidgetPaired`              alias `rwPaired`
+		- `RatWidgetParagraph`           alias `rwParagraph`
+		- `RatWidgetPopup`               alias `rwPopup`
+		- `RatWidgetRadio`               alias `rwRadio`
+		- `RatWidgetShadow`              alias `rwShadow`
+		- `RatWidgetSlider`              alias `rwSlider`
+		- `RatWidgetSplitter`            alias `rwSplitter`
+		- `RatWidgetStatusLine`          alias `rwStatusLine`
+		- `RatWidgetStatusLineStacked`   alias `rwStatusLineStacked`
+		- `RatWidgetTabbed`              alias `rwTabbed`
+		- `RatWidgetTable`               alias `rwTable`
+		- `RatWidgetTextInput`           alias `rwTextInput`
+		- `RatWidgetTextInputMask`       alias `rwTextInputMask`
+		- `RatWidgetTextArea`            alias `rwTextArea`
+		- `RatWidgetToolbar`             alias `rwToolbar`
+		- `RatWidgetView`                alias `rwView`
+	- Canonical Tetelestui registrations:
+		- `TetelestuiOverlay`         alias `yOverlay`
+		- `TetelestuiMargin`          alias `yMargin`
+		- `TetelestuiRef`             alias `yRef`
+		- `TetelestuiSurfaceRef`      alias `ySurfaceRef`
+		- `TetelestuiAbsolute`        alias `yAbsolute`
+		- `TetelestuiAdvancedTable`   alias `yAdvancedTable`
+	- `Group` is NOT a structural schema element.
+		- The word `groups` is reserved for Tetelestui control-group membership.
+		- Focus groups remain a separate focus concept.
+
+- Dynamic Expression engine
+	- Truthiness:
+		- Falsy: `null`, `false`, `0`, `""`, `[]`, `{}`.
+		- Truthy: everything else.
+	- Any schema common field or widget/layout-specific prop may be a normal value or a dynamic expression.
+	- Expression rule:
+		- A string starting with a reserved `$OPERATOR`, or an object with a reserved `$OPERATOR` key, is an expression.
+		- Everything else is normal data.
+		- `$$` escapes one leading `$`.
+			- `"$${/example}"` is not special.
+			- `"$$/data/x"` resolves to the literal string `"$/data/x"`.
+	- Fetchers:
+		- `$/`             shorthand for `$state`.
+		- `$!/`            shorthand for `$not` wrapped around `$state`.
+		- `$state`         fetch state path; missing path resolves `null`.
+	- Core:
+		- `$?` / `$if`     conditional; only selected branch is evaluated.
+		- `$!if`           `$if` with an inverted condition (the true/false branches are swapped); only the selected branch is evaluated.
+			- `{"$!if":[condition,a,b]}` is equivalent to `{"$if":[condition,b,a]}`; it does NOT negate the returned branch value.
+		- `$format_0`      named `{{placeholder}}` substitution.
+		- `$if` / `$?` and `$!if` accept an omitted third argument (null fallback). In action position only the selected branch executes; null is a no-op.
+		- `$switch`: ordered `[condition, branch]` pairs. First truthy condition wins; optional `[true, fallback]` default, no fallthrough; no match returns null or performs no action.
+		- `$format_1`: literal template with direct `{{$/data/name}}`, path-alias and loop-reference interpolation; ordinary strings are not interpolated. `$format_0` remains available for arbitrary named expression values.
+	- Casts:
+		- `$bool`
+		- `$str`
+		- `$int`
+		- `$float`
+		- Each cast has ONE argument, represented by the value of its operator key. No implicit multi-argument casts.
+		- `$int` and `$float` accept single scalar values (including expressions resolving to scalars); arrays are an error, even for one-element arrays.
+		- To cast multiple values, use `$map`: `{"$map": [your_array, {"$int": "$l_e"}]}` (or `$float` instead of `$int`).
+		- The array rejection error for `$int`/`$float` must explicitly point to `$map` with this syntax.
+		- `$bool` accepts any resolved value, including arrays and objects: it tests its ONE argument's truthiness. In particular, an empty array is false and ANY nonempty array is true, regardless of the truthiness of its members. To check multiple conditions, use `$and` / `$or`; to negate individual array entries, use `$array_not`.
+		- `$str` accepts any resolved value, including arrays and objects. Scalars use their string forms; arrays/objects produce compact JSON text (e.g., `[1,2,3]`), NOT a joined sequence of their members. `$join` and `$split` are not V1 expression operators.
+	- Comparisons/boolean:
+		- `$==` / `$eq`
+		- `$!=` / `$ne`
+		- `$!` / `$not`
+		- `$!!` / `$array_not`
+		- `$&&` / `$and`
+		- `$||` / `$or`
+		- `$>` / `$gt`
+		- `$>=` / `$gte`
+		- `$<` / `$lt`
+		- `$<=` / `$lte`
+	- Transform/local:
+		- `$l` / `$loop`
+		- `$l_e` / `$loop_e`
+		- `$l_i` / `$loop_i`
+		- `$map`
+		- `$filter`
+		- `$sort`
+		- `$len`
+		- `$contains`
+		- `$max`
+		- `$min`
+	- Local loop lookup:
+		- `e` = current element.
+		- `i` = current index.
+		- Nested paths use `/`, e.g. `{"$loop":"e/name"}`.
+	- `$l_e` / `$loop_e` is shorthand for `{"$loop":"e"}`.
+	- `$l_i` / `$loop_i` is shorthand for `{"$loop":"i"}`.
+	- `$map` transforms each input element using the supplied expression/template and returns an array.
+	- `$sort` compares numeric-convertible key pairs numerically and otherwise compares their string forms; may sort by an expression and optional ascending/descending direction. Mixed alphanumeric filenames use lexical ordering (`file10` before `file2`); clarification of the original natural filename sorting requirement remains open.
+	- `$len`:
+		array length;
+		string character count;
+		object key count;
+		null → 0.
+	- `$contains`:
+		string substring;
+		array member;
+		object key.
+	- `$max` / `$min` cast bool/string values to numbers when possible and ignore non-numeric values; empty numeric set → `null`.
+	- [Future] Structural expression operator `$ref` may allow expression-driven Ref selection.
+		- Current structural shorthand remains `{"ref":"id"}` and does not require `$ref`.
+	- Examples:
+		- Fetchers:
+			- `"$/data/user"`
+			- `"$!/data/user/friendly"`
+			- `{"$state":"/data/abc"}`
+		- Core:
+			- `{"$if":[{"$gt":["$/data/count",0]},{"$format_0":["{{count}} results",{"count":"$/data/count"}]},"No results"]}`
+			- `{"$!if":[{"$gt":["$/data/count",0]},"No results","Has results"]}`
+			- `{"$!if":[true,"YES","NO"]}` = `{"$if":[true,"NO","YES"]}` → `"NO"`
+			- `{"$format_0":["{{name}} has {{count}} messages",{"name":"$/data/user/name","count":"$/data/message_count"}]}`
+		- Casts:
+			- `{"$bool":3}` / `{"$bool":""}` / `{"$bool":[]}`
+			- `{"$str":3}` / `{"$str":[1,2,3]}`
+			- `{"$int":true}` / `{"$int":"3"}` / `{"$int":3.4888}`
+			- `{"$float":true}` / `{"$float":"3"}` / `{"$float":3}`
+			- `{"$str":[1,2,3]}` → `"[1,2,3]"` (JSON serialization, not joining)
+			- `{"$bool":[false,false]}` → `true` (array is nonempty; use `$and` to test every condition)
+			- `{"$int":["10","20","30"]}` → error: use `$map` instead
+			- `{"$map": [["10","20","30"], {"$int": "$l_e"}]}` → `[10,20,30]`
+		- Comparisons / boolean:
+			- `{"$==":["$/data/status","active"]}` / `{"$eq": ["$/data/count", 3]}`
+			- `{"$!=":["$/data/count",3]}` / `{"$ne":["$/data/count",3]}`
+			- `{"$!":"$/data/enabled"}` / `{"$not": {"$eq": ["$/data/role", "admin"]}}`
+			- `{"$&&":["$/data/enabled",{"$eq":["$/data/role","admin"]}]}` / `{"$and":["$/data/enabled",$/data/focused]}`
+			- `{"$||":["$/data/is_owner","$/data/is_admin"]}` / `{"$or":["$/data/is_owner","$/data/is_admin"]}`
+			- `{"$>":["$/data/count","$/data/count2"]}` / `{"$gt":["$/data/count","$/data/count2"]}`
+			- `{"$>=":["$/data/count","$/data/count2"]}` / `{"$gte":["$/data/count","$/data/count2"]}`
+			- `{"$<":["$/data/count","$/data/count2"]}` / `{"$lt":["$/data/count","$/data/count2"]}`
+			- `{"$<=":["$/data/count","$/data/count2"]}` / `{"$lte":["$/data/count","$/data/count2"]}`
+		- Transforms:
+			- `{"$map":["$/data/users",{"label":"$l_e/name","value":"$l_i"}]}`
+			- `{"$filter":["$/data/users",{"$loop":"e/active"}]}`
+		- `{"$sort":["$/data/users",{"$loop":"i"},"asc"]}`
+		- `{"$len":"$/data/users"}`
+		- `{"$contains":["$/data/user/name","Ada"]}`
+		- `{"$max":["$/data/an_int","$/data/a_float",1,2.5,"2.8"]}`
+		- `{"$min":["$/data/an_int","$/data/a_float",1,2.5,"2.8"]}`
+	- Common schema usage:
+		- `"visible":"$/widgets/sidebar/open"`
+		- `"enabled":"$!/widgets/sidebar/open"`
+		- `"style":{"$if":[{"$eq":["$/runtime/focused","name"]},"$style.input_focus","$style.input"]}`
+		- `"props":{"text":{"$format_0":["Current user: {{user}}",{"user":"$/data/user"}]}}`
+
+- App / state model
+- Root `app` options:
+	- `title`, `version`, `description`: optional application metadata displayed in Help.
+	- `help`: enabled by default, F1 opens; `false` disables. Object options: `key` (custom shortcut), `shortcuts` (key-to-description map). Explicit schema event bindings take precedence. Escape or the help key closes; help does not change widget focus.
+	- `logs`: optional diagnostic file path, relative to working directory or absolute. Append timestamped JSON lines; false/null/omitted disables.
+	- `focus_history_limit` [default: 200]
+	- `action_macro_depth` [default: 50]
+- Runtime state:
+	{
+		"state": {
+			"data": {},
+			"widgets": {},
+			"runtime": {}
+		}
+	}
+	- `$/data` / `state.data`:
+		- Contains ONLY application result values intended to be returned.
+		- Mandatory root object.
+		- The `return` action produces current `$/data` unless a custom return override or explicit payload exists. `quit` produces no result.
+		- UI-only/backing/transient values do not belong here unless the application intentionally wants them returned.
+	- `$/widgets` / `state.widgets`:
+		- UI/schema-element state and schema-facing stable projections.
+		- Optional in input; runtime creates it.
+		- Examples: search text, menu selection, UI backing rows, status text, exposed cursor/selection/offsets, `visible`, `enabled`.
+		- Full private native Rust state is NOT serialized here.
+	- `$/runtime` / `state.runtime`:
+		- Whole-runtime values and runtime-managed mirrors/control state.
+		- Examples:
+			- `focused`
+			- `layers`
+			- `groups`
+		- Not returned.
+	- Schema-driven mutations and binding writes must preserve all three root objects; `data_files` imports follow the same policy.
+		- Reject writes/unsets to managed mirrors (`focused`, `area/width`, `area/height`, `breakpoints/active`, `events`, `jobs`, `effects`) and overlapping ancestor/descendant paths.
+		- Keep group/layer controls, config and ordinary nested application state writable. Trusted internal runtime writes remain unchanged.
+	- Document-local `path_aliases` map short names to canonical absolute state paths. `$@name/suffix` and `$!@name/suffix` expand before runtime execution; aliases can be used in binding/assignment targets, data imports and `$format_1`. No alias-to-alias targets, no interpretation of initial/imported data, no bypass of protected paths.
+	- Authoritative focus:
+		- `FocusManager.current`.
+		- Read-only schema mirror: `$/runtime/focused`.
+		- Schema-visible focus is represented by `$/runtime/focused`; there is no per-widget `focused` mirror.
+	- For an element with public ID:
+		- omitted `visible` → `$/widgets/<id>/visible`, initialized `true` if absent.
+		- omitted `enabled` → `$/widgets/<id>/enabled`, initialized `true` if absent.
+		- explicit `visible` or `enabled` expression replaces that element's default per-element state binding.
+	- Anonymous elements:
+		- own omitted visible/enabled default to true;
+		- control-group and ancestor gates still apply.
+	- Omitted `bind`:
+		- Only bindable registrations participate.
+		- If `bind` is omitted AND `$/data/<id>` already exists, implicitly bind to that path.
+		- If `$/data/<id>` does not already exist, do NOT create it.
+		- UI-only widgets use explicit `$/widgets/...` binding/projection when needed.
+	- For custom return, runtime stores a separate optional return override. See `quit`, `set_return` and `return`.
+	- Persistent runtime prop overlay:
+		- Every logical element may acquire a runtime-only prop override through `prop.set`, `prop.unset`, or `props.patch`.
+		- It persists across redraws until explicitly removed or element lifetime ends.
+		- It belongs to the individual element, never to a control-group.
+		- Effective prop precedence:
+			upstream/default builder values
+			→ automatic `theme.styles.<canonical-type>` bundle
+			→ root-level selected/inline `style` bundle
+			→ schema `props`
+			→ runtime prop overlay.
+		- Object layers recursively merge.
+		- Later scalar/array values replace earlier values.
+		- `prop.unset` removes only the runtime override so the underlying schema/theme value becomes visible again.
+	- Examples:
+		- `$/data/user`
+		- `$/widgets/name/visible`
+		- `$/runtime/focused`
+
+- Rendering / common visibility-enabled semantics
+	- `visible:false`:
+		- no render;
+		- no layout space;
+		- no focus;
+		- no normal hit-routed input;
+		- an explicitly targeted named event may still reach it if effectively enabled.
+	- `enabled:false`:
+		- still renders;
+		- still occupies layout space;
+		- no focus;
+		- no events, including explicitly targeted named events.
+	- Effective visibility:
+		active resolved placement
+		AND containing Layer effectively visible
+		AND own visibility truthy
+		AND every ancestor visibility truthy
+		AND every control-group visibility gate truthy.
+	- Effective enabled:
+		own enabled truthy
+		AND every ancestor enabled truthy
+		AND every control-group enabled gate truthy.
+	- Invisible/disabled elements retain persistent native state.
+	- A hidden element becoming visible again retains cursor/selection/scroll/popup/etc.
+
+- Control-groups
+	- Schema element membership:
+		- canonical: `"groups":["editable","advanced"]`
+		- shorthand: `"groups":"editable"`
+	- Membership does NOT inherit to descendants.
+	- Control-groups and focus groups are unrelated systems.
+	- Runtime auto-creates encountered control-groups:
+		- `$/runtime/groups/<id>/visible = true`
+		- `$/runtime/groups/<id>/enabled = true`
+		unless schema runtime state pre-seeds different values.
+	- Group visible/enabled values are independent gates.
+		- They do not overwrite each member's own `$/widgets/<id>/visible/enabled`.
+		- With multiple groups, all group gates must permit the element.
+	- A control-group is also a generic element selector.
+		- Action target form: `{"group":"group_id"}`.
+		- The action fans out once per current member.
+		- The group records membership only; it does not record the action or the last value applied.
+	- Generic runtime prop mutation:
+		- `prop.set`
+			- target element/group;
+			- `path` is relative to the target element's `props`;
+			- writes one runtime prop override.
+		- `prop.unset`
+			- removes a runtime prop override path.
+		- `props.patch`
+			- recursively patches target runtime props using an object.
+		- No group-level prop inheritance exists.
+		- No centralized hardcoded property whitelist/validation is required for these generic prop actions.
+		- Each target builder uses what it understands; irrelevant unknown runtime props may be ignored by that builder.
+
+- Themes / styles
+	- Theme resolution runs before builder invocation.
+	- Builders receive resolved concrete props and do not query global theme state.
+	- Target schema:
+		"theme": {
+			"engine": "rat-theme4",
+			"palette": "...",
+			"style": {...},
+			"styles": {...}
+		}
+	- `theme.style`:
+		- named individual concrete Ratatui Style definitions.
+		- `$style.foo` resolves only here.
+		- `base:"other"` inherits another `theme.style` entry.
+	- `theme.styles`:
+		- named widget-style/property bundles.
+		- automatic bundles may use the exact schema element `type` code (preferred for user-facing schemas) or its registered canonical type name (backward compatible).
+			- Example: `rwCheckbox` first applies `theme.styles.RatWidgetCheckbox` if present, then `theme.styles.rwCheckbox` if present.
+			- Both bundles recursively merge; for conflicting properties, the exact schema type code wins.
+			- Canonical type names remain registry identities and may also be used directly as schema `type` values.
+		- `base:"other_bundle"` inherits another bundle in this namespace.
+		- Bundle property names mirror actual upstream/widget builder properties; do not normalize to generic `normal`/`focused`.
+	- Root-level element `style`:
+		- string → select another widget-style bundle.
+		- object → inline widget-style bundle patch.
+		- object may have `base`.
+	- `props.style`, `props.focus_style`, `props.styles`, and every other prop remain actual upstream widget properties where that wrapped API provides them.
+	- `props.styles` is never stolen as a Tetelestui generic merge operator.
+	- Style/props layering uses recursive object merge:
+		- object + object → recursively merge.
+		- later scalar/array → replace earlier value.
+		- Therefore explicit `props.focus_style.fg` overrides only `fg`, not unrelated fields inherited from an earlier focus style.
+	- rat-theme4:
+		- integrate engine/palette instead of merely storing strings.
+		- engine provides palette/style primitives;
+		- schema `theme.style` / `theme.styles` may extend/override;
+		- no Tetelestui-hardcoded finite palette list.
+
+- Schema identity / definitions / resolved structure
+	- `nodes` is a definition table, not runtime parentage.
+	- `nodes` map key implies the logical public element ID.
+		- If an explicit `id` is also supplied, it must equal the map key.
+	- Explicit IDs are globally unique logical identities.
+	- Anonymous elements are allowed when stable public/runtime identity is unnecessary.
+	- Stable public ID is required when a feature requires stable identity, including:
+		Ref target;
+		focusable element;
+		persistent native state;
+		bind;
+		explicit action/event target;
+		surface source;
+		anchor/source;
+		public widget state.
+	- Named reusable layout instances may be anonymous unless another feature requires identity.
+	- One logical element may have multiple Ref placement sites in mutually-exclusive alternatives.
+	- The same logical ID may be materialized at most once in the active resolved UI.
+		- A second active placement is a hard schema/runtime error.
+	- Canonical Ref:
+		- full: `{"type":"TetelestuiRef","ref":"calendar"}`
+		- alias: `{"type":"yRef","ref":"calendar"}`
+		- preferred shorthand: `{"ref":"calendar"}`
+	- Resolved active schema representation:
+		- one shared structural representation/index is consumed by renderer, focus, mouse hit-testing, event bubbling, binding/runtime dispatch.
+		- It records at least:
+			active layer roots;
+			active breakpoint selection;
+			Ref placements;
+			named layout expansion;
+			active Tabbed child;
+			effective parentage;
+			effective visibility/enabled;
+			effective focus group;
+			schema occurrence;
+			active ID → occurrence.
+		- Definition parentage is not runtime parentage:
+			a Ref'd element's effective parent is its active placement parent.
+	- [Future] Template/component expansion occurs before final active identity indexing.
+	- [Future] `$ref` structural expression operator.
+
+- Schema elements
+	- Common/root fields are Tetelestui metadata; `props` mirrors the selected registered upstream/custom type.
+	- Frequently encountered `props` include style/text/label/options/columns/selection/scroll/placeholder/min/max/format fields.
+		- `props` are registration-specific; only the selected registered type's upstream/custom properties apply.
+	- Common fields, when applicable:
+		- `id`
+		- `type`
+		- `layout`
+		- `ref`
+		- `surface`
+		- `placement`
+		- `bind`
+		- `visible`
+		- `enabled`
+		- `groups`
+		- `focus`
+		- `style`
+		- `surfaces`
+		- `popup`
+		- `children`
+		- `props`
+		- `on`
+	- Deterministic structural shorthand:
+		- `{"layout":"name", ...}` infers to reusable layout definition.
+		- `{"ref":"id"}` infers to `TetelestuiRef` / `yRef`.
+		- `{"surface":"element.surface"}` infers to `TetelestuiSurfaceRef` / `ySurfaceRef`.
+	- Tetelestui metadata `style` selects or patches a widget-style bundle; upstream widget style props remain inside `props`.
+	- `popup` is syntactic sugar for popup-surface configuration, where the source type provides it.
+	- `children` support is explicit per registration; arbitrary child containment is not universal.
+	- `on` declares schema event handlers.
+	- `placement` is optional parent-container-specific child-placement metadata.
+		- It is interpreted by the parent container registration, not by the child widget builder.
+		- Examples:
+			- `yAbsolute` uses a relative Ratatui Rect.
+			- View/Clipper use virtual/offscreen placement metadata.
+			- Form uses its upstream layout-entry metadata.
+	- Line / Span / Paragraph rich text
+		- `RatatuiSpan` = styled inline text fragment.
+		- `RatatuiLine` = one line containing ordered Spans plus optional line-level style/alignment.
+		- Paragraph text forms include:
+			- plain string.
+			- Line object.
+			- array of Line objects for multiline.
+			- shorthand array of span-like `{content,style}` objects interpreted as one Line.
+		- Block titles accept equivalent Line/Span forms where upstream accepts Line.
+		- Multi-line rich text example:
+			"text": [
+				{"spans": [{"content": "Name: ", "style": "$style.muted"}, {"content": "$/data/name", "style": "$style.text"}]},
+				{"spans": [{"content": "Role: ", "style": "$style.muted"}, {"content": "$/data/role", "style": "$style.text"}]}
+			]
+		- One-line shorthand:
+			`"text":[{"content":"Name: ","style":"$style.muted"},{"content":"$/data/name","style":"$style.text"}]`
+
+- Reusable layout definitions / layout instances
+	- Terminology:
+		- layout definition = reusable root `layouts` entry.
+		- layout instance = materialized use in active schema tree.
+	- Reusable definition keeps normal `{type, props}` shape and contains no runtime `id` or `children`.
+		"layouts": {
+			"form_column": {
+				"type": "rLayout",
+				"props": {...}
+			}
+		}
+	- Materialization:
+		- `{"layout":"form_column","children":[...]}` infers the type from the definition.
+		- Explicit matching `type` may also be written.
+		- Instance may be anonymous.
+		- Instance `props` recursively patch definition props; instance wins.
+	- Root `layouts` may contain registered types that declare reusable layout/container strategy support.
+		- Current primary examples: `RatatuiLayout` and `TetelestuiAbsolute`.
+
+- Ratatui Layout
+	- `RatatuiLayout` / `rLayout` is the canonical general constraint layout engine.
+	- Delegate area mathematics to `ratatui::layout::Layout`.
+	- Expose actual relevant Ratatui concepts:
+		- Direction.
+		- Constraints:
+			- Length
+			- Percentage
+			- Ratio
+			- Min
+			- Max
+			- Fill
+		- Flex:
+			- legacy
+			- start
+			- end
+			- center
+			- space_between
+			- space_evenly
+			- space_around
+		- spacing.
+		- margin.
+		- horizontal_margin.
+		- vertical_margin.
+	- Constraint schemas may use currently supported numeric/string/object forms.
+	- If constraints are omitted:
+		- synthesize `Fill(1)` for every effectively visible direct child.
+	- Positional constraint handling:
+		- match constraints to direct resolved children;
+		- effectively invisible children and their corresponding constraints are removed before upstream split;
+		- `enabled:false` does not remove the layout slot.
+	- Flex decides distribution of excess space after constraints are satisfied; it is a Layout property, not a standalone schema element.
+
+- Persistent native state / registry
+	- `SchemaElementRegistry` is the dynamic schema-element registry.
+	- Registry is the only authority for built-in schema type names/aliases/capabilities.
+	- Universal rendering and runtime event dispatch resolve type capabilities through the registry rather than separate type tables.
+	- Native state:
+		- concrete upstream state objects remain unchanged.
+		- same state object survives render/event cycles, visibility changes, breakpoint/Ref relocation.
+		- internal heterogeneous storage may use erased storage such as `Box<dyn Any>`.
+		- plugin authors never manually downcast; typed registration helpers hide erasure.
+	- FileDialog and other stateful registrations use the generic `NativeStateStore`.
+	- Normal upstream widget builder values may be recreated each render from current resolved props.
+	- Registry optional metadata/callback capabilities:
+		- canonical `name`
+		- aliases
+		- `focusable_default`
+		- state factory
+		- explicit state patch
+		- stable state projection
+		- bind value read/write conversion
+		- native focus setter
+		- screen cursor
+		- main Buffer/render-context renderer
+		- upstream raw-event handler
+		- upstream-outcome translator
+		- structural/active-child hook
+		- child placement/layout hook
+		- before/after-child chrome/render phases
+		- special child render-context hook
+		- secondary surface definitions/render/event callbacks
+		- relocation / relocated-surface capability
+		- widget-specific action registrations
+		- optional documentation metadata.
+	- Callback presence is the real runtime capability.
+		- Callback/capability presence itself is authoritative; there is no parallel central type classifier.
+	- `focusable_default`:
+		- tells FocusManager what the registered type naturally does when schema does not override focusability.
+	- `focus_navigation`: registration capability (default false) for widgets that own Tab/Shift+Tab navigation internally. FileDialog uses this capability; external registrations may opt in.
+	- `screen_cursor`:
+		- focused text-like state may provide terminal cursor position to the top-level renderer/driver.
+	- Native state synchronization is directional:
+		- `state_factory` = initial creation/hydration only.
+		- bind write = externally changed bound value into native state.
+		- `set_focus` = FocusManager projection.
+		- explicit writable projected fields = state patch.
+		- after upstream changes, project stable state + bound value outward.
+		- never blindly deserialize the whole JSON projection over native state every frame.
+	- Buffer/render-context path is canonical.
+		- Frame wrappers are optional convenience Rust APIs; the Buffer/render-context path is canonical.
+	- Module-local builder helper names are internal implementation details and are not part of the public schema/runtime contract.
+
+- Ref / reusable logical element placement
+	- `nodes` is the definition table; `Ref` places an existing logical schema element into active structure.
+	- Ref is the mechanism for placing the same logical element differently across mutually-exclusive breakpoint/layout alternatives without duplicating its definition.
+	- The referenced element keeps the same ID, native state, binding, event configuration, and runtime prop overlay when its active placement changes.
+	- Example definition:
+		"nodes": {
+			"calendar": {"type": "rwCalendar"}
+		}
+	- Shorthand form: `{"ref":"calendar"}`
+	- Explicit form: `{"type":"yRef","ref":"calendar"}`
+	- Only one placement of the same logical ID may be active at a time; mutually-exclusive breakpoint alternatives may contain different Ref sites for that ID.
+
+- Focus
+	- Tetelestui FocusManager owns policy; rat-focus mechanics may be used underneath.
+	- Focus is completely independent from Layers except that an invisible containing Layer makes an element not effectively visible.
+	- Root focus declaration:
+		"focus": {
+			"initial": "name",
+			"groups": [
+				{"id":"main","order":40},
+				{"id":"modal","order":60,"trap_focus":true}
+			]
+		}
+	- Implicit `main` focus-group exists if omitted.
+	- Focus-group IDs unique.
+	- Focus-group ordering:
+		- lower `order` first;
+		- equal order → focus-group declaration occurrence.
+	- Element ordering inside a group:
+		- lower element `focus.order` first;
+		- equal order → resolved schema occurrence.
+		- negative orders allowed.
+	- Group assignment inherits from nearest ancestor in resolved active tree unless explicitly overridden/reset.
+	- Element focus shorthand:
+		- `false` / `"false"` → explicitly non-focusable.
+		- `true` / `"true"` → explicitly focusable, inherited/default group, automatic order.
+		- numeric or numeric string (e.g. `10`, `"10"`) → focusable, order=10, inherited/default group.
+		- `"help_modal"` → group assignment only; does not change type/default focusability.
+		- `"help_modal:10"` → focusable, group=help_modal, order=10.
+		- full object:
+			`{"enabled":true,"group":"help_modal","order":10}`.
+	- `resolve_focus_enabled`:
+		- explicit full-object `focus.enabled` wins first.
+		- false shorthand disables.
+		- true/numeric/group:order shorthand enables.
+		- group-only shorthand leaves focusability to registration default.
+		- otherwise registration `focusable_default`.
+	- `is_focus_candidate(element)` requires:
+		active resolved placement;
+		effectively visible Layer;
+		ancestor + own + control-group visibility;
+		ancestor + own + control-group enabled;
+		resolved focusability.
+	- `is_focus_traversal_target(element, group)`:
+		`is_focus_candidate` AND effective focus group equals traversal group.
+	- Navigation:
+		- Tab → `focus_next` in current group.
+		- Shift+Tab → `focus_prev` in current group.
+		- F6 → `focus_group_next`.
+		- Shift+F6 → `focus_group_prev`.
+		- No Alt+Tab/Alt+F6 focus navigation defaults.
+	- Entering another group:
+		- restore that group's remembered last eligible focused member if available;
+		- otherwise choose its first eligible element.
+	- Active trap:
+		- Tab/Shift+Tab continue within trapped group.
+		- F6/Shift+F6 group switching is a no-op.
+	- Trap groups:
+		- declared with `trap_focus:true`.
+		- no `trap_owner` field.
+		- the schema element that explicitly establishes the trapped group boundary for its subtree is the modality/trap owner.
+		- descendants inherit that group rather than each redundantly declaring it.
+		- trap activation order is the time owners become effectively visible; schema nesting alone does not pre-push hidden nested traps.
+		- trap stack entries contain:
+			owner ID;
+			group ID;
+			`return_focus`.
+		- nested traps are valid.
+		- owner visible transition false→true:
+			push trap;
+			store exact current return focus;
+			activate trapped group;
+			focus remembered/first eligible member.
+		- owner visible transition true→false:
+			remove/pop owner activation;
+			restore stored return focus if eligible;
+			otherwise use general history/fallback.
+	- Focus history:
+		- every successful committed focus transition is recorded.
+		- bounded LIFO semantics using deque-like storage;
+		- max entries = `app.focus_history_limit`, default 200;
+		- trim oldest when over limit;
+		- restore newest eligible; discard ineligible entries while walking backward.
+	- Central focus request modes:
+		- Direct(target)
+		- Next
+		- Previous
+		- NextGroup
+		- PreviousGroup
+		- Blur
+		- Force(target)
+	- Every focus cause canonicalizes into this one pipeline:
+		mouse;
+		actions;
+		Tab;
+		F6;
+		trap activation/restoration;
+		element becoming ineligible.
+	- Direct A→B:
+		1. validate candidate/trap policy;
+		2. emit cancellable `blur` on A, with `$data.related_target=B`;
+		3. if vetoed, abort;
+		4. emit cancellable `focus` on B, with `$data.related_target=A`;
+		5. if vetoed, abort;
+		6. atomically update authority/native FocusFlags/history;
+		7. emit non-cancellable `focus_changed` with `{from,to,reason}`.
+	- Next/Previous:
+		- cancellable blur current only once;
+		- if blur vetoes → stop.
+		- candidate `focus` veto → skip candidate and continue traversal.
+		- if no candidate accepts → no commit; original focus remains.
+	- Explicit `blur`:
+		- cancellable blur current with related_target null;
+		- if accepted, commit focused=null;
+		- emit `focus_changed`.
+	- `force_focus`:
+		- uses same central transaction machinery;
+		- may escape active trap restriction;
+		- bypasses cancellable blur/focus vetoes;
+		- still requires target to exist, have active placement, be visible, enabled, and focusable.
+		- does NOT remove a still-visible trap; subsequent ordinary navigation again obeys the trap.
+	- Examples:
+		- Initial focus: `{"focus":{"initial":"name_input"}}`
+		- Focus groups:
+			{
+				"focus": {
+					"groups": [
+						{"id": "main", "order": 40},
+						"secondary:60",
+						{"id": "help_modal", "order": 55, "trap_focus": true},
+						"confirm_modal:65:true"
+					]
+				}
+			}
+		- Element shorthand: `"focus":"secondary:10"`.
+
+- Events
+	- Categories:
+		- Raw/system events normalized from Crossterm/runtime.
+		- Named Tetelestui events generated by widget outcomes/runtime/emit/plugins.
+		- Internal runtime events such as delayed-action continuation/task completion.
+	- Internal named-event representation uses `Named`.
+	- Preserve original Crossterm event until upstream handling completes.
+	- Canonical raw names:
+		- key press: `key:a`, `key:enter`, `key:ctrl+c`, etc.
+		- key repeat: `key:repeat:a`, `key:repeat:ctrl+down`, etc.
+		- key release: `key:release:a`, etc.
+		- mouse:
+			`mouse:down`
+			`mouse:up`
+			`mouse:drag`
+			`mouse:move`
+			`mouse:scroll_up`
+			`mouse:scroll_down`
+			`mouse:scroll_left`
+			`mouse:scroll_right`
+			`mouse:click` (Tetelestui synthesized gesture)
+		- `paste`
+		- `resize`
+		- `terminal:focus_gained`
+		- `terminal:focus_lost`
+	- Preserve all Crossterm modifiers including ctrl/alt/shift/super/hyper/meta and all supported KeyCode variants.
+	- `on` and `on_global` support event maps or ordered groups of `{when?, events}`; guards evaluate at dispatch time and matching groups run in order. A guard alone does not suppress native input.
+	- Multi-event binding names use whitespace only: `key:a key:b`, `key:[g h i]`, `key:[enter space] mouse:click submit`. Brackets explicitly group suffixes with a shared prefix; no implicit inheritance, pipe or comma separators. Named literal keys include space, comma, pipe, left_bracket and right_bracket. The exact legacy standalone `key: ` spelling remains accepted.
+	- Prefer element-local handlers for element-specific shortcuts; global capture is for app-wide keys or deliberate native overrides.
+	- Mouse payload preserves:
+		button;
+		screen column/row;
+		target-local x/y when target exists;
+		modifiers.
+	- Synthesized click:
+		- physical matching Down/Up produces one schema `mouse:click`;
+		- wrapped upstream widget receives the original physical Down and Up exactly once;
+		- synthetic click event generated after that must not replay Down/Up and double-activate it.
+		- a programmatically injected raw `mouse:click` is expanded through synthetic Down then Up before emitting one click event, so upstream widgets observe their normal input mechanics.
+	- Reserved raw/system names injected through event emission are processed by the raw pipeline; ordinary names become NamedEvents.
+	- Raw/global capture pipeline:
+		Crossterm/internal raw event
+		→ normalize name/payload + resolve contextual target
+		→ global/root raw handlers
+		→ may `event.prevent_default` and/or stop schema propagation
+		→ active interactive secondary surfaces, topmost first
+		→ if not consumed, ordinary focused/hit-tested registered widget handler
+		→ upstream outcome translation
+		→ NamedEvent target handler
+		→ bubble through resolved effective parent chain
+		→ global/root named handler
+		→ actions.
+	- Named events are open-ended strings.
+		- `change`, `submit`, `cancel`, `focus`, `blur`, `focus_changed`, `open`, `close`, `select`, `toggle` are conventions only.
+		- Registered widgets/plugins document whatever events they actually emit.
+	- Event bubbling uses resolved runtime ancestry, not definition nesting.
+	- Event context:
+		- `$self` = element receiving current schema handler.
+		- omitted action target defaults contextually to `$self` where the action accepts a target.
+		- explicit `"target":"$self"` is equivalent.
+		- `"target":null` explicitly clears target.
+		- empty string is NOT canonical target clearing.
+		- `$data` = current event payload.
+		- focus/blur other endpoint is in `$data.related_target`; do not overload `$target`.
+	- Event controls:
+		- `event.prevent_default`
+		- `event.stop_propagation`
+	- Hidden/disabled target semantics:
+		- hidden but effectively enabled may receive explicitly targeted NamedEvent.
+		- disabled receives no event, including explicit NamedEvent.
+	- `emit`:
+		- queues; never recursively calls dispatch.
+		- normal names produce queued NamedEvents.
+		- reserved raw/system names inject into raw pipeline.
+	- A runtime/event turn must be protected from pathological infinite queued-event loops by an implementation safety bound.
+	- Example:
+		"on": {
+			"key:enter": [],
+			"key:ctrl+c": [],
+			"mouse:click": [],
+			"resize": [],
+			"paste": [],
+			"cancel": [],
+			"focus": [],
+			"blur": [],
+			"submit": [ { "action": "emit", "name": "login" } ],
+			"change": [{"action":"set","target":"$/data/dirty","value":true}],
+			"key:escape": [{"action":"layer.hide","target":"modal"}],
+			"choice:opened": [],
+			"table:row_selected": [],
+			"my_custom_event": []
+		}
+
+- Actions / macros
+	- Real dynamic ActionRegistry:
+		- Rust action name → registered handler/spec.
+		- schema macros coexist with registered Rust actions.
+		- widget/plugin registration may install widget-specific actions.
+		- no giant central hardcoded `match` as extensibility mechanism.
+	- Action call: calls registered actions and action macros.
+		- Object form: `{"action":"name", ...}`.
+		- String shorthand is accepted for no-argument calls: `"quit"` → `{"action":"quit"}`.
+		- Compact actions: `{"$set":[path,value]}`, `{"$toggle":path}`, `{"$focus":id}`.
+		- Batched assignments: `{"$set":{path1:value1,path2:value2}}`. Evaluate all values from one pre-batch snapshot before committing; reject overlapping/invalid destinations and I/O in batch values.
+		- Conditional actions: `$if` / `$?`, `$!if`, `$switch`; selected branches may be a single action, macro name, action sequence or null. No execution of unselected branches.
+		- `action` selects the registered Rust action or schema macro.
+		- `target` is interpreted by the selected action; remaining fields are action arguments.
+		- Inside an event handler, omitted target defaults to `$self` for target-aware actions; explicit `"target":null` clears that contextual default.
+		- `$self` is the current event receiver and `$data` is the event payload.
+		- Runtime expressions are resolved immediately before each concrete registered action executes, including resumed actions after `delay`.
+		- Schema-macro invocation arguments are available inside the macro body as `$argument_name`; substitution is recursive through arrays/objects.
+			- Example invocation: `{"action": "myMacro", "target": "files", "delta": 5, "data": {"something": "here"}}`
+			- Expansion inside the registered "myMacro":
+				`$target` → `"files"`
+				`$delta` → `5`
+				`$data` → {"something": "here"}
+	- Core actions:
+		- `set`
+		- `unset`
+		- `toggle`
+		- `emit`
+		- `focus`
+		- `force_focus`
+		- `blur`
+		- `focus_next`
+		- `focus_prev`
+		- `focus_group_next`
+		- `focus_group_prev`
+		- `layer.show`
+		- `layer.hide`
+		- `layer.toggle`
+		- `return`
+		- `set_return`
+		- `quit`
+		- `array.push`
+		- `array.pop`
+		- `array.insert`
+		- `array.remove`
+		- `math.plus`
+		- `math.minus`
+		- `math.multiply`
+		- `math.divide`
+		- `file.output`
+		- `file.append`
+		- `process.spawn`
+		- `delay`
+		- `log`
+		- `event.prevent_default`
+		- `event.stop_propagation`
+		- `prop.set`
+		- `prop.unset`
+		- `props.patch`
+	- Action target forms:
+		- state path string: `$/...`
+		- element ID string
+		- group selector object: `{"group":"id"}`
+		- contextual omitted target inside event handler
+		- explicit `null`.
+	- `set`/`unset`/`toggle` operate on state paths.
+	- `log` accepts `message` and optional `level` (info, warning, error); writes to configured `app.logs`.
+	- `emit` accepts optional payload and schema element target.
+	- `unset` removes state key / array index; missing path is non-error.
+	- `toggle` toggles state as boolean; missing/null is treated as false.
+	- `array.*` operate on array at state target path
+		- Indexes are zero-based
+		- Fail safe. If value is missing, is null or [], it is initialized as [].
+		- Non-array values (string/int/etc) throw error.
+		- `array.insert` optinally accepts index.
+		- `array.remove` removed either by index or by value as defined by action args; No index pops
+		- negative indexes supported; they start from the end.
+		- When index is omitted or it's beyond available values, act at the end.
+	- `math.*` reads numeric target value, applies supplied operand/value, writes result.
+		- divide-by-zero returns numeric `0`, emits a non-fatal warning, and execution continues normally.
+	- `prop.set`/`prop.unset`/`props.patch` operate on per-element runtime prop overlays and support group targets.
+	- Action shorthand:
+		- `"quit"` → `{"action":"quit"}`.
+		- a single handler action may be object or string; arrays are canonical for multiple actions.
+	- `delay`:
+		- non-blocking;
+		- stores remaining action continuation + action context;
+		- schedules rat-salsa timer;
+		- timer queues ResumeActions internal event;
+		- no thread sleep.
+		- accepts `ms` / `milliseconds`.
+	- `file.output` / `file.append`:
+		- supported initial formats: JSON, YAML, HJSON.
+		- resolve dynamic path/payload/format at execution time.
+		- if format omitted, infer from final resolved extension.
+		- no known extension + no explicit format → non-fatal action error.
+		- explicit format + path missing that format extension → append extension.
+		- `file.append` is append form of `file.output`.
+	- Schema-local input data:
+		- root `data_files` maps `$/data/...`, `$/widgets/...`, or `$/runtime/...` destinations to `.json`, `.yaml/.yml`, or `.hjson` data files.
+		- relative file paths resolve against the loaded schema file directory; absolute paths are accepted.
+		- input files load once before RuntimeCore construction; invalid destinations/missing files are errors.
+		- data file contents supply state values, not executable schema fragments.
+		- prefer `$/runtime/config/...` for application-wide configuration; runtime-managed keys such as focused/layers/breakpoints should not be used for imported config.
+	- `process.spawn`:
+		- nonblocking subprocess launch from a schema event with `program`, optional `args` array of strings, optional `cwd`.
+		- no implicit shell; standard streams redirected to avoid corrupting the TUI; child is reaped asynchronously.
+		- available without a special launcher or environment setting; normal OS permissions apply.
+		- Sensitive OS operations and legacy file/process actions require explicit `app.permissions` grants. Omitted/empty = permission-free metadata operations only. Categories and individual names are accepted; `all` enables all operations.
+	- `yAdvancedTable` horizontal behavior:
+		- cell scrolling clamps to longest content minus visible cell width and does not move columns with no overflow.
+		- `table.scroll` `scope: "table"` pans across off-screen columns; without that scope, `cell_scroll: true` shifts overflowing cell text.
+		- with explicit fixed-width columns this avoids scrolling beyond the end of the longest line.
+	- `layer.*` updates $/runtime/layers/<id>/visible
+	- `quit` terminates without returning any data (even if `set_return` was previously called).
+	- `set_return` stores/changes a future return override without termination.
+	- `return` terminates and returns its explicit payload if supplied; otherwise the stored `set_return` override if present; otherwise `$/data`.
+	- `return` with omitted payload uses that default/override return value; it does NOT behave like `quit`.
+	- Schema action macros:
+		- root `actions` map.
+		- configurable maximum expansion depth `app.action_macro_depth`, default 50.
+		- macro args recursively substitute.
+		- `$self`, `$target`, `$data`, macro args capture invocation context.
+		- `$/...` and other runtime expressions resolve immediately before each concrete Rust action executes, including after delay.
+	- Widget-specific actions use dotted namespaces.
+		- `yAdvancedTable`:
+			- `table.move`
+			- `table.page`
+			- `table.scroll`
+			- `table.selection.toggle_row`
+	- Examples:
+		- `{"action": "set", "target": "$/data/message", "value": "Saved"}`
+		- `{"action": "unset", "target": "$/data/user/nickname"}`
+		- `{"action": "toggle", "target": "$/data/is_recursive"}`
+		- `{"action": "emit", "name": "selection_changed", "target": "files", "payload": { "source": "keyboard" }}`
+		- `{"action": "focus", "target": "search_input"}`
+		- `{"action": "focus_next"}`
+		- `{"action": "focus_prev"}`
+		- `{"action": "focus_group_next"}`
+		- `{"action": "focus_group_prev"}`
+		- `{"action": "layer.show", "target": "help"}`
+		- `{"action": "layer.hide", "target": "help"}`
+		- `{"action": "layer.toggle", "target": "help"}`
+		- `{"action": "quit"}`
+		- `{"action": "return" } / { "action": "return", "payload": "$/data/just/a/path" } / { "action": "return", "payload": 5 } / { "action": "return", "payload": {"user": "John", "surname": "$/data/something/here"}}`
+		- `{"action": "set_return", "payload": "$/data/just/a/path"}`
+		- `{"action": "array.push", "target": "$/data/items", "value": "new item"}`
+		- `{"action": "array.pop", "target": "$/data/items"}`
+		- `{"action": "array.insert", "target": "$/data/items", "index": 2, "value": "abcd" } / { "action": "array_insert", "target": "$/data/items", "value": 15.58}`
+		- `{"action": "array.remove", "target": "$/data/items", "index": 2 } / { "action": "array_remove", "target": "$/data/items", "value": "abcd"}`
+		- `{"action": "math.plus", "target": "$/data/count", "value": 2.8}`
+		- `{"action": "math.minus", "target": "$/data/count", "value": 1.15}`
+		- `{"action": "math.multiply", "target": "$/data/price", "value": 1.2}`
+		- `{"action": "math.divide", "target": "$/data/total", "value": 2}`
+		- `{"action": "delay", "ms": 350 } / { "action": "delay", "s": 1}`
+		- `{action": "file.output", "path": "abcd.my.stuff", "format": "json"} / {"action": "output", "path": "result.json"} / {"action": "output", "path": "result.json", "payload": [1, 4, 231, "asdsa"]}
+		- `{action": "file.append", "path": "abcd.my.stuff", "format": "json"}
+
+- Layers
+	- Layer = schema-defined ordered named render target/pass over the current frame.
+	- Layer is NOT:
+		focus scope;
+		focus group;
+		focus trap;
+		modality;
+		Escape-close policy;
+		outside-click policy.
+	- Array order is Layer paint order; later Layers paint over earlier Layers.
+	- All visible Layers are recomposited when rat-salsa requests a render.
+		- V1 does not maintain a separate per-Layer dirty repaint scheduler.
+		- Ratatui compares final current frame against previous terminal buffer and writes changed cells.
+	- Layer fields:
+		- `id`
+		- `root`
+		- optional `visible` expression
+		- optional `surface_order`: `occurrence` | `activation`
+	- Automatic runtime state:
+		- `$/runtime/layers/<id>/visible`, default true unless preseeded.
+	- Effective Layer visibility:
+		`runtime layer visible gate`
+		AND optional schema `visible` expression.
+		- `layer.show/hide/toggle` mutate the runtime gate.
+		- showing the runtime gate cannot override a false schema expression.
+	- `root` is the root schema element rendered into that layer
+	- `root` forms:
+		- omitted → same-ID schema node root.
+		- boolean true / string `"true"` / non-zero numeric scalar → same-ID root.
+		- false / `"false"` / zero / null → rootless Layer.
+		- any other string → explicit schema-element ID root.
+		- inline schema element object.
+		- breakpoint map with mandatory `default`.
+		- root values/common fields may themselves be expressions where normal schema expression rules apply.
+	- Rootless Layer:
+		- explicitly `root:false` (or false-equivalent);
+		- has no automatic schema-tree root;
+		- remains a destination for registered secondary surfaces/manual surface references.
+	- `surface_order`:
+		- `occurrence` → automatically routed active surfaces ordered by source resolved schema occurrence.
+		- `activation` → inactive→active transitions receive increasing activation sequence; most recently activated paints above older active surfaces.
+		- default:
+			- rootless Layer → `activation`
+			- rooted Layer → `occurrence`
+		- manual `{"surface":"..."}` placements inside a Layer root obey explicit schema-tree order rather than automatic surface sorting.
+	- No automatic `Clear(area)` is inserted before later Layers.
+		- opaque background/backdrop must be explicit schema content.
+	- Layer invisibility suppresses all content/surfaces routed there but does not mutate the source widget's native surface-active state.
+	- Example:
+		{
+			"layers": [
+				{"id": "background"},
+				{"id": "body", "root": {"compact": "body_compact", "wide": "body_wide", "default": "body_compact"}},
+				{"id":"popup","root":false},
+				{"id": "help", "root": "help_modal", "visible": "$/widgets/help_modal/visible"}
+			]
+		}
+
+- Secondary surfaces
+	- A registered schema element may expose zero or more named render/event surfaces:
+		- examples: `popup`, `modal`, `tooltip`, `autocomplete`, `collapsed_popup`.
+	- No closed surface enum.
+	- One logical element/state may render:
+		- normal main content at its tree placement;
+		- additional named surfaces elsewhere/later.
+	- Surface does NOT create a second widget/native-state/binding/focus identity.
+	- Source widget configuration:
+		- generic routing:
+			`"surfaces":{"popup":"floating_layer","tooltip":"tooltip"}`
+		- omitted routing:
+			- surface `popup` seeks Layer ID `popup`;
+			- surface `modal` seeks Layer ID `modal`;
+			- arbitrary surface name seeks same-named Layer.
+		- if no explicit mapping/manual placement/same-name Layer exists when active → runtime/schema error.
+	- Registered popup-bearing widget may expose root-level `popup` configuration sugar.
+		- It configures that widget's upstream popup-related properties without placing popup configuration on a SurfaceRef.
+		- The adapter maps concise popup fields to the actual upstream popup builder API.
+		- Routing still uses generic `surfaces`.
+	- Manual placement:
+		- preferred shorthand: `{"surface":"role_choice.popup"}`
+		- full type: `{"type":"ySurfaceRef","source":"role_choice","name":"popup"}`
+		- uses source element's SAME persistent native state.
+		- popup/location config remains on source element, not the manual SurfaceRef.
+		- automatic routing and manual placement of the same source surface cannot both materialize simultaneously.
+	- Interaction priority:
+		- active registered interactive surfaces are ordered by final paint/interaction order;
+		- after global raw capture, top active surface receives raw event first;
+		- surface handler delegates to source registration/upstream widget;
+		- if consumed, lower surfaces/ordinary UI do not receive the event;
+		- outside click can therefore be handled by upstream PopupCore/Choice/Combobox/etc. and consumed without accidental click-through.
+	- Surface registration can expose:
+		- active-state query
+		- render callback
+		- raw-event callback
+		- interaction/capture behavior
+		- relocation support.
+	- View/Form/Clipper/offscreen surface routing:
+		- generic capability only; never built-in-type hardcoding.
+		- if registration provides required relocated-surface behavior → support it.
+		- if missing → reject only that unsupported composition clearly.
+
+- Widgets
+	- Popup / dialogs
+		- `RatWidgetPopup` / `rwPopup` is a public faithful PopupCore-backed arbitrary-content popup container.
+			- useful for custom anchored mini-forms, context menus, validation/help popups, etc.
+			- upstream PopupCore provides placement/alignment/boundary/offset calculation.
+			- Tetelestui universal-renders schema child content into the calculated popup area.
+		- Choice/Combobox/etc. use their own upstream popup implementation through their registered surface rather than an additional `rwPopup` wrapper.
+		- FileDialog/MsgDialog/DialogFrame remain their real upstream widgets.
+		- The rat-salsa/rat-dialog autonomous dialog stack is not Tetelestui's generic Layer/secondary-surface mechanism.
+		- Modality is focus trap/group policy; visual placement is Layer/surface/schema composition.
+	- Table families
+		- `RatatuiTable` / `rTable`:
+			- faithful Ratatui Table wrapper.
+		- `RatWidgetTable` / `rwTable`:
+			- faithful rat-widget/rat-ftable wrapper.
+			- expose upstream selection/scroll/focus/header/footer APIs directly.
+			- use upstream RowSetSelection where it satisfies requirements.
+			- no Tetelestui custom per-cell horizontal behavior.
+		- `TetelestuiAdvancedTable` / `yAdvancedTable`:
+			- separate Tetelestui data model built on top of appropriate upstream primitives.
+			- record-oriented `data`.
+			- columns:
+				- simple strings allowed as convenience.
+				- canonical rich form `{key,title,width,...}` where field mapping matters.
+			- selection:
+				- optional `value_field`.
+				- omitted `value_field` binds selected full row object(s).
+				- `_id` has no magic visibility; it is just an ordinary field if schema chooses it.
+			- scroll:
+				- vertical/horizontal configuration.
+				- Tetelestui-only overflowing-cell horizontal mode remains here.
+			- Tetelestui-only actions:
+				- `table.move`
+				- `table.page`
+				- `table.scroll`
+				- `table.selection.toggle_row`.
+			- `table.selection.select_all`, `table.selection.clear`, `table.selection.invert` (multi-select).
+			- optional `selection.navigation: "cursor"` separates the native highlighted row from
+			  the selected-value set and displays [x]/[ ] markers; moving the cursor does not
+			  change selected paths. The focused row can start at index 0 through
+			  `state.selected_rows: {"lead":0}`.
+			- upstream selection/native-state behavior is used wherever it provides the required semantics.
+			- Tetelestui-specific table behavior is confined to `yAdvancedTable`.
+	- Structural/container registrations
+		- `TetelestuiOverlay` / `yOverlay`:
+			- every visible child receives the same assigned area;
+			- render first-to-last;
+			- later child paints over earlier child.
+		- `TetelestuiMargin` / `yMargin`:
+			- reduce parent Rect using Ratatui Margin/Rect behavior;
+			- render children in inner Rect.
+		- `RatatuiBlock` / `rBlock` with children:
+			- render actual Ratatui Block;
+			- compute `Block::inner(area)`;
+			- render schema children inside that Rect.
+		- Real upstream widget `props.block` APIs remain available when that upstream widget genuinely exposes `.block(...)`.
+			- Generic block composition uses `rBlock`; `props.block` exists only where the wrapped upstream widget genuinely exposes it.
+		- No generic standalone `Padding`/`Border` schema elements:
+			- generic invisible area shrink → `yMargin`;
+			- border/title/padding composition → `rBlock`;
+			- real upstream per-widget APIs remain inside that widget's props.
+		- `TetelestuiAbsolute` / `yAbsolute`:
+			- each direct child supplies `placement` Rect fields `x`, `y`, `width`, `height`.
+			- coordinates are relative to the assigned parent Rect.
+			- Tetelestui creates/offsets Ratatui Rects and intersects/clamps against parent area; it does not implement a new constraint solver.
+			- child is then rendered normally through universal traversal.
+		- V1 uses nested `rLayout` composition instead of dedicated Grid/Dock schema elements.
+		- Internal `ScrollArea` remains infrastructure, not a public schema type.
+		- Layout/container registrations provide runtime structural behavior:
+			- calculate or obtain child areas;
+			- traverse/render children;
+			- apply structural visibility/enabled behavior;
+			- contribute resolved parentage used by focus, mouse routing, and event bubbling.
+	- Stateful upstream containers
+		- `rwSplitter`
+			- uses persistent upstream SplitState;
+			- upstream calculates pane areas and splitter mechanics;
+			- Tetelestui universal-renders schema children into upstream pane areas;
+			- upstream keyboard/mouse resize/drag handling remains authoritative.
+			- common `visible:false` removes that schema child from the current schema pane set; native Splitter-specific hidden-pane behavior remains separate upstream state/actions.
+		- `rwTabbed`
+			- uses persistent upstream TabbedState;
+			- upstream renders tab chrome/layout and supplies `widget_area`;
+			- Tetelestui renders only the selected schema child there;
+			- inactive tab descendants are not active for render/focus/normal events/layout.
+			- Upstream normal events remain intact.
+			- Tetelestui default keymap additionally supports:
+				- next tab: Ctrl+Tab, Ctrl+Alt+Tab, Ctrl+PageDown.
+				- previous tab: Ctrl+Shift+Tab, Ctrl+Alt+Shift+Tab, Ctrl+PageUp.
+		- `rwDialogFrame`
+			- upstream calculates dialog/content area/buttons and handles native interactions;
+			- Tetelestui renders schema content into upstream content `widget_area`;
+			- translate OK/Cancel outcomes to named schema events.
+		- `rwView`
+			- uses persistent upstream View state;
+			- upstream scrolls/clips and handles events;
+			- arbitrary registered schema children render through offscreen/relocated context;
+			- stateful child/surface requires registered relocation support.
+		- `rwClipper`
+			- uses persistent upstream Clipper state;
+			- generic registered children through upstream clipping/GenericLayout mechanisms;
+			- stateful child/surface requires registered relocation support.
+		- `rwForm`
+			- uses persistent upstream Form state;
+			- uses upstream LayoutForm/GenericLayout/page navigation;
+			- generic registered children mapped through parent-specific `placement`;
+			- translate page changes/outcomes.
+		- `rwHover`
+			- upstream delayed/offscreen compositing buffer;
+			- universal-render arbitrary compatible children into its buffer;
+			- not a popup-positioning system and not inherently an interactive popup.
+		- `rwPaired`
+			- is a faithful upstream two-widget convenience wrapper;
+			- it is not the general dynamic two-child schema container;
+			- arbitrary two-child composition uses `rLayout`.
+
+- Breakpoints
+	- Breakpoints select structural alternatives from current terminal dimensions.
+	- Missing bounds are unbounded in that direction.
+	- Breakpoint ranges must not overlap.
+		- If more than one breakpoint matches the same terminal dimensions, it is a schema/runtime error; declaration order does not define precedence.
+	- Breakpoint IDs are used by layer `root` maps and other breakpoint-aware selection.
+	- The active ID is mirrored at `$/runtime/breakpoints/active`.
+	- Structural breakpoint maps use breakpoint IDs plus mandatory `default`.
+		- Example Layer root: `{"compact":"body_compact","wide":"body_wide","default":"body_compact"}`.
+	- Breakpoint changes re-resolve active structure while preserving logical Ref identity and persistent native widget state.
+	- Example:
+		"breakpoints": {
+			"compact": {"width": {"min": 0, "max": 79}, "height": {"min": 0}},
+			"wide": {"width": {"min": 80}, "height": {"min": 0}}
+		}
+
+- Mouse hit testing
+	- Renderer records actual rendered interactive regions in final paint order.
+	- A logical element may have multiple physical render/hit regions because it may own secondary surfaces.
+	- Hit metadata contains:
+		source logical element ID;
+		optional surface name;
+		Rect;
+		paint/interaction order.
+	- `$self` remains the source logical element ID.
+	- Non-focusable visible elements may receive generic mouse events if they participate in hit testing.
+	- Mouse routing follows paint/interaction order; no "active focus layer" concept.
+
+- rat-salsa runtime
+	- Tetelestui V1 uses rat-salsa for selected polling/control/timer/task primitives.
+	- Tetelestui uses:
+		- PollCrossterm
+		- PollTimers
+		- Control::Changed / Unchanged / Continue / Event / Quit
+		- application message/event queue
+		- PollTasks / worker tasks
+		- PollQuit
+		- rat-focus/focus storage/helper mechanics where useful under Tetelestui FocusManager policy.
+	- Tetelestui V1 does not use:
+		- PollTick
+		- Async/Tokio tasks
+		- PollRendered
+		- rat-salsa terminal lifecycle/context helper abstraction.
+	- Tetelestui keeps its own terminal/renderer host boundary while using rat-salsa selected polling/control/task services.
+	- rat-salsa focus helpers are mechanics only; Tetelestui FocusManager remains authority.
+	- The optional rat-salsa dialog stack is not used as Tetelestui's generic Layers/popups mechanism.
+	- Repaint:
+		- state/widget/action processing aggregates to rat-salsa Control.
+		- `Changed` causes a complete current-frame recomposition through all visible Layers.
+		- `Unchanged` avoids render.
+		- no parallel Tetelestui dirty/repaint scheduler.
+	- Caches may have independent stale/invalidation flags.
+		- Cache invalidation is not repaint scheduling.
+	- Worker task rule:
+		- background worker never mutates RuntimeCore directly;
+		- worker result returns as application/internal event;
+		- main event loop applies runtime mutation.
+
+- Runtime architecture
+	- Conceptual RuntimeCore:
+		struct RuntimeCore {
+			schema: SchemaDocument,
+			registries: {
+				elements: SchemaElementRegistry,
+				actions: ActionRegistry,
+			},
+			state: {
+				data: serde_json::Value,
+				widgets: serde_json::Value,
+				runtime: serde_json::Value,
+			},
+			native_states: NativeStateStore,
+			runtime_prop_overrides: RuntimePropOverlayStore,
+			resolved: ResolvedSchemaCache,
+			focus: FocusManager,
+			layers: LayerManager,
+			theme: ThemeRuntime,
+			continuations: ActionContinuationStore,
+			return_override: Option<serde_json::Value>,
+			args: RuntimeArgs,
+		}
+	- rat-salsa host/driver is kept conceptually separate from RuntimeCore.
+	- `ResolvedSchemaCache` prioritizes correctness; derived structure may be rebuilt when needed rather than requiring fine-grained dependency caching.
+		- Further caching is a profiling-driven optimization, not part of V1 semantics.
+	- LayerManager owns Layer definitions/order/runtime visibility/surface destinations/paint metadata, not focus/modal policy.
+
+- Normal upstream interactive widget rule
+	- For every wrapped rat-widget widget with a suitable upstream event API:
+		persistent native state
+		→ original Crossterm event
+		→ upstream event handler
+		→ upstream outcome
+		→ Tetelestui binding/state projection/named-event translation.
+	- Wrapped rat-widget controls use registered upstream event adapters rather than a parallel handwritten canonical interaction layer.
+	- Tetelestui fallback/manual behavior exists only when:
+		- upstream genuinely exposes no suitable behavior; or
+		- a Tetelestui-defined `yXxx` intentionally defines new behavior.
+	- TextInputMask uses its own native MaskedInput/TextInputMask state/event adapter and is not classified as normal TextInput.
+	- Menu family:
+		- exposes upstream `rwMenuLine`, `rwPopupMenu`, and `rwMenubar`.
+		- upstream owns navigation/popup state.
+		- Tetelestui maps activation outcomes to configured schema actions.
+	- Toolbar:
+		- upstream tools/state/outcomes remain authoritative.
+		- popup/collapsed surfaces use the generic secondary-surface system.
+	- FileDialog uses the ordinary persistent-state registration path.
+	- `RatWidgetParagraph` / `rwParagraph` is the rat-widget interactive/scrollable paragraph wrapper.
+
+- Schema errors
+	- V1 reports structural invariant errors during normalization/build/runtime; no separate general validation feature or dedicated keymap mechanism.
+	- Schema event bindings use `on`/`on_global`.
+	- Generic `prop.set`/`props.patch` group mutation deliberately does not require a central hardcoded prop whitelist.
+
+- Library/plugin extensibility
+	- A new registry starts empty; the core registration function installs Tetelestui built-ins.
+	- Library user can register:
+		- stateless leaf.
+		- typed stateful leaf.
+		- container/layout/structural element.
+		- secondary surfaces.
+		- relocation behavior.
+		- actions.
+	- Typed registration helpers hide state erasure/downcasting.
+	- End-user/plugin types may freely use unprefixed short names (`Button`, `Table`, etc.) because core leaves them free.
+	- Explicit replacement APIs may deliberately replace an existing registration; accidental alias collisions fail clearly.
+	- Registry introspection is authoritative for known schema type names/capabilities/docs; hand-maintained widget-name truth tables are not runtime authorities.
+	- Level 1: a custom compiled Rust host using the shared registry/runtime. Level 2 SDK/adapter architecture is deliberately excluded. Level 3: dynamically load independently built native libraries into the standard executable with the same registration, state, Buffer, layers, surfaces, focus and event machinery. No alternate renderer or SDK.
+	- Level 3 is build-specific and experimental. Authors use the matching source dependency, lockfile, toolchain, target, features and profile. End users need only the executable, plugin library and schema. Reject incompatible build fingerprints/registrations and retain libraries until all dependent states and callbacks are destroyed. No stable Rust ABI across versions is promised.
+	- CLI plugin-directory precedence: `--plugins-dir`, `TETELESTUI_PLUGINS_DIR`, then `./plugins/`; missing default is fine, explicitly missing directory or load failure is an error.
+	- The normal executable selects the schema from an explicit path, `TETELESTUI_SCHEMA_PATH`, `TETELESTUI_SCHEMA` text, then automatic discovery of `tetelestui.*` and `schema.*` in cwd, user config directory and beside the executable. No schema means an error, not an implicit demo. Supported extensions: JSON, YAML/YML, HJSON. `--out`, `--help`, `--version`, `--native-build-id` and debug options are documented in the manual.
+
+- Reference examples / project quality
+	- `Roadmap_Based_Schema_Example.json` is the comprehensive copy-paste syntax reference for the V1 schema contract.
+	- `examples/app/interactive_adapters_breakpoints.json` is the main end-to-end integration playground, including breakpoints, registered interactive widgets, focus, actions, layers, and surfaces.
+	- Focused examples may demonstrate one capability at a time, but use the final V1 naming/schema conventions unless they intentionally demonstrate a user/plugin registration.
+	- Public schema-element coverage is distinct from source-code helper coverage.
+	- `tetelestui --gallery` provides the dynamic example menu. Schema examples use fresh isolated runtimes in one process, returning to the gallery with its selection retained; independent Rust runners are explicitly external. The gallery does not automatically compile native plugins.
+	- `docs/offline/` is the canonical user-facing manual, including the Level 3 author guide; keep it self-contained with relative links and offline search. Root roadmap/checklist and repository README serve distinct project-maintenance purposes.
+	- `./run_tests.sh` executes Gates 1–4 and the real Level 3 suite; `./scripts/build_release.sh` builds and verifies the native Linux release and extracted binary/source-kit pair before publishing candidates in `target/dist/`. Actual release-profile and platform-specific verification remains an acceptance condition.
+
+- Explicitly deferred / not part of V1
+	- [Future] Parameterized Template/component expansion.
+		- Unlike Ref, a template use would create an independent schema-element tree rather than another placement of one existing logical element.
+		- Expansion belongs before final identity indexing, focus registration, layout, rendering, and event routing.
+		- Future design scope includes parameters/defaults, caller overrides, ID namespacing, nested expansion, and cycle detection; syntax is not frozen yet.
+	- [Future] Structural-expression `$ref` for expression-driven Ref selection.
+	- [Future] Dedicated Grid/Dock schema elements if real requirements exceed nested `rLayout`.
+	- [Future] Full application router/navigation model with history/parameters/lifecycle if needed.
+	- [Future] Layer-buffer/render caching after profiling demonstrates a need.
+
+- Standalone OS capability track
+	- Schema-facing, dollar-prefixed return-producing operations for filesystem, process, OS, services, archives, network, jobs and data helpers; see `docs/offline/reference/os-functions.html` and the linked per-operation reference.
+	- `fs.move` preserves names and moves into a directory; `fs.rename` changes the basename in place. `fs.write` appends or creates; `fs.overwrite` replaces or creates.
+	- Explicitly triggered I/O in expression contexts; no repeated mutations on repaint.
+	- No external authorization or launcher configuration. Schema-local `app.permissions` grants: `read`, `write`, `process`, `system`, `service`, `desktop`, `all`, or individual operation names. Pure expressions, fs.list/search/exists/stat/readlink/size/access and os.info require no grant; all other OS operations require explicit grants. Ordinary OS permissions still apply.
+	- Document Linux/Windows availability per operation, ordinary OS permissions and platform-specific errors.
+	- Worker progress is exposed through read-only `$/runtime/jobs/<job>/progress` and `job.progress`. Bounded live process tails, cancellable metadata polling watches, and regular-file cross-filesystem moves are supported.
+	- Ordinary copying to mounted/removable drives is supported. Regular-file moves may cross mount/volume boundaries; directory move emulation across mounts, filesystem conversion and advanced metadata translation are excluded.
+	- Directory listing supports exclusive downward traversal (optionally recursive) or upward parent-chain traversal. Combining traversal directions requires separate calls and schema-level data composition.
+	- The ownership-picker example must be a single self-contained schema; any developer launcher only invokes it. Its transient form state belongs under `$/widgets`; completion quits silently. Use a compact user/group form with a top legend, a separate live scan-progress screen, then the `yAdvancedTable` matching-file selection screen with local keyboard handlers. Empty or failed scans display a message, wait for acknowledgement and exit without mutation. The file manager is also a self-contained schema. The scan direction contract above remains unchanged.
+	- Provide a dedicated offline permissions reference with all grants, permission-free operations and platform links.
+	- Archive functions support POSIX ustar TAR, gzip-compressed TAR and single-volume ZIP32 with STORE/DEFLATE; preserve bounded I/O, cancellation and safe extraction rules.
+	- Foreground process execution hands the terminal to a child and resumes the schema after exit; use the explicit process grant and document platform limitations.

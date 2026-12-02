@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "app": {
+    "title": "Two dynamically loaded native Rust widgets"
+  },
+  "state": {
+    "data": {
+      "message": "Plugin A: xGreeting"
+    }
+  },
+  "focus": {
+    "initial": "toggle_message"
+  },
+  "on": {
+    "key:q": "quit",
+    "key:ctrl+c": "quit"
+  },
+  "layers": [
+    {
+      "id": "main",
+      "root": "main_panel"
+    }
+  ],
+  "nodes": {
+    "main_panel": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": "Dynamic plugins: A and B, in one registry"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "len:5",
+              "len:5",
+              "len:3",
+              "fill"
+            ]
+          },
+          "children": [
+            {
+              "type": "xGreeting",
+              "id": "hello_panel",
+              "props": {
+                "message": "$/data/message"
+              }
+            },
+            {
+              "type": "xGreetingClone",
+              "id": "hello_panel_clone",
+              "props": {
+                "message": "Plugin B: xGreetingClone"
+              }
+            },
+            {
+              "type": "rwButton",
+              "id": "toggle_message",
+              "focus": {
+                "enabled": true,
+                "order": 10
+              },
+              "props": {
+                "label": "Toggle plugin A text (Enter)"
+              },
+              "on": {
+                "submit": {
+                  "action": "set",
+                  "path": "$/data/message",
+                  "value": {
+                    "$if": [
+                      {
+                        "$eq": [
+                          "$/data/message",
+                          "Plugin A: xGreeting"
+                        ]
+                      },
+                      "Plugin A: changed by a standard Tetelestui action",
+                      "Plugin A: xGreeting"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "Both shared libraries render through Tetelestui. Press q to quit."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

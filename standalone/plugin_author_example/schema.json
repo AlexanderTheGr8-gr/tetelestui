@@ -1,0 +1,8 @@
+{
+  "state": {"data": {"result": "author plugin rendered"}},
+  "nodes": {
+    "greeting": {"type": "xAuthorGreeting", "props": {"message": "Hello from an independent plugin!"}}
+  },
+  "layers": [{"id": "greeting"}],
+  "on": {"key:q": "return", "key:escape": "quit"}
+}

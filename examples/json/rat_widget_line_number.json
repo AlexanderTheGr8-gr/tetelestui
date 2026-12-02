@@ -1,0 +1,38 @@
+{
+  "type": "rwLineNumber",
+  "id": "demo_line_numbers",
+  "props": {
+    "start": 0,
+    "end": 30,
+    "cursor": 4,
+    "relative": false,
+    "margin": [
+      1,
+      1
+    ],
+    "flag_width": 1,
+    "flags": [
+      "",
+      "",
+      "▶"
+    ],
+    "style": {
+      "fg": "dark_gray"
+    },
+    "cursor_style": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " ln ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2453 @@
+{
+  "version": 1,
+  "app": {
+    "title": "Tetelestui complete target-schema reference",
+    "permissions": ["file.output", "file.append"],
+    "focus_history_limit": 200,
+    "action_macro_depth": 50
+  },
+  "state": {
+    "data": {
+      "name": "Alex",
+      "role": "admin",
+      "enabled": true,
+      "recursive": false,
+      "selected_user": null
+    },
+    "widgets": {
+      "search": {
+        "value": ""
+      },
+      "status": {
+        "message": "Ready"
+      },
+      "users_table": {
+        "rows": [
+          {
+            "id": 1,
+            "name": "Alex",
+            "role": "admin",
+            "active": true
+          },
+          {
+            "id": 2,
+            "name": "Maria",
+            "role": "editor",
+            "active": true
+          },
+          {
+            "id": 3,
+            "name": "Nikos",
+            "role": "viewer",
+            "active": false
+          }
+        ]
+      },
+      "help_modal": {
+        "visible": false
+      },
+      "save": {
+        "path": "tetelestui-result"
+      },
+      "reference": {
+        "array": [
+          1,
+          2,
+          3
+        ],
+        "number": 10,
+        "flag": false
+      },
+      "catalog_r_scrollbar": {
+        "content_length": 100,
+        "position": 10
+      }
+    },
+    "runtime": {
+      "groups": {
+        "advanced": {
+          "visible": false,
+          "enabled": true
+        }
+      },
+      "layers": {
+        "effects": {
+          "visible": false
+        }
+      }
+    }
+  },
+  "theme": {
+    "engine": "rat-theme4",
+    "palette": "Imperial",
+    "style": {
+      "app": {
+        "fg": "white",
+        "bg": "black"
+      },
+      "text": {
+        "fg": "white"
+      },
+      "muted": {
+        "fg": "dark_gray"
+      },
+      "border": {
+        "fg": "cyan"
+      },
+      "title": {
+        "fg": "yellow",
+        "bold": true
+      },
+      "input": {
+        "fg": "white",
+        "bg": "black"
+      },
+      "focus": {
+        "fg": "black",
+        "bg": "cyan",
+        "bold": true,
+        "italic": true
+      },
+      "selected": {
+        "fg": "black",
+        "bg": "yellow"
+      },
+      "danger": {
+        "fg": "red",
+        "bold": true
+      },
+      "danger_focus": {
+        "base": "focus",
+        "bg": "red"
+      }
+    },
+    "styles": {
+      "RatWidgetTextInput": {
+        "style": "$style.input",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected"
+      },
+      "RatWidgetCheckbox": {
+        "style": "$style.text",
+        "focus_style": "$style.focus"
+      },
+      "RatWidgetButton": {
+        "style": "$style.input",
+        "focus_style": "$style.focus"
+      },
+      "RatWidgetChoice": {
+        "style": "$style.input",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.app"
+      },
+      "TetelestuiAdvancedTable": {
+        "style": "$style.app",
+        "header_style": "$style.title",
+        "select_row_style": "$style.selected",
+        "focus_style": "$style.focus"
+      },
+      "danger_input": {
+        "base": "RatWidgetTextInput",
+        "focus_style": "$style.danger_focus"
+      }
+    }
+  },
+  "breakpoints": {
+    "compact": {
+      "width": {
+        "min": 0,
+        "max": 79
+      },
+      "height": {
+        "min": 0
+      }
+    },
+    "wide": {
+      "width": {
+        "min": 80
+      },
+      "height": {
+        "min": 0
+      }
+    }
+  },
+  "focus": {
+    "initial": "name",
+    "groups": [
+      {
+        "id": "main",
+        "order": 40
+      },
+      {
+        "id": "secondary",
+        "order": 50
+      },
+      {
+        "id": "modal",
+        "order": 60,
+        "trap_focus": true
+      }
+    ]
+  },
+  "layouts": {
+    "form_column": {
+      "type": "rLayout",
+      "props": {
+        "direction": "vertical",
+        "constraints": [
+          "length:3",
+          "length:3",
+          "length:1",
+          "length:1",
+          "length:3",
+          "min:8",
+          "length:1",
+          "length:1"
+        ],
+        "spacing": 1,
+        "flex": "start"
+      }
+    },
+    "two_columns": {
+      "type": "rLayout",
+      "props": {
+        "direction": "horizontal",
+        "constraints": [
+          "percentage:45",
+          "percentage:55"
+        ],
+        "spacing": 1,
+        "flex": "space_between"
+      }
+    },
+    "absolute_demo": {
+      "type": "yAbsolute",
+      "props": {}
+    }
+  },
+  "layers": [
+    {
+      "id": "background"
+    },
+    {
+      "id": "body",
+      "root": {
+        "compact": "body_compact",
+        "wide": "body_wide",
+        "default": "body_compact"
+      },
+      "surface_order": "occurrence"
+    },
+    {
+      "id": "popup",
+      "root": false
+    },
+    {
+      "id": "tooltip",
+      "root": false
+    },
+    {
+      "id": "modal",
+      "root": "help_modal",
+      "visible": "$/widgets/help_modal/visible",
+      "surface_order": "activation"
+    },
+    {
+      "id": "effects",
+      "root": 1,
+      "visible": "$/runtime/layers/effects/visible"
+    }
+  ],
+  "actions": {
+    "setStatus": [
+      {
+        "action": "set",
+        "target": "$/widgets/status/message",
+        "value": "$message"
+      }
+    ],
+    "openHelp": [
+      {
+        "action": "set",
+        "target": "$/widgets/help_modal/visible",
+        "value": true
+      }
+    ],
+    "closeHelp": [
+      {
+        "action": "set",
+        "target": "$/widgets/help_modal/visible",
+        "value": false
+      }
+    ],
+    "toggleAdvanced": [
+      {
+        "action": "toggle",
+        "target": "$/runtime/groups/advanced/visible"
+      }
+    ],
+    "paintEditableYellow": [
+      {
+        "action": "props.patch",
+        "target": {
+          "group": "editable"
+        },
+        "value": {
+          "style": {
+            "bg": "yellow",
+            "fg": "black"
+          }
+        }
+      }
+    ],
+    "resetEditableBackground": [
+      {
+        "action": "prop.unset",
+        "target": {
+          "group": "editable"
+        },
+        "path": "style.bg"
+      },
+      {
+        "action": "prop.unset",
+        "target": {
+          "group": "editable"
+        },
+        "path": "style.fg"
+      }
+    ],
+    "saveAndQuit": [
+      {
+        "action": "emit",
+        "name": "save_requested",
+        "payload": "$/data"
+      },
+      {
+        "action": "delay",
+        "ms": 350
+      },
+      {
+        "action": "file.output",
+        "path": "$/widgets/save/path",
+        "format": "hjson",
+        "payload": "$/data"
+      },
+      "quit"
+    ],
+    "cancelWithCustomReturn": [
+      {
+        "action": "return",
+        "payload": {
+          "status": "cancelled"
+        }
+      }
+    ],
+    "arrayAndMathReference": [
+      {
+        "action": "array.push",
+        "target": "$/widgets/reference/array",
+        "value": 4
+      },
+      {
+        "action": "array.insert",
+        "target": "$/widgets/reference/array",
+        "index": 0,
+        "value": 0
+      },
+      {
+        "action": "array.remove",
+        "target": "$/widgets/reference/array",
+        "index": 1
+      },
+      {
+        "action": "array.pop",
+        "target": "$/widgets/reference/array"
+      },
+      {
+        "action": "math.plus",
+        "target": "$/widgets/reference/number",
+        "value": 2
+      },
+      {
+        "action": "math.minus",
+        "target": "$/widgets/reference/number",
+        "value": 1
+      },
+      {
+        "action": "math.multiply",
+        "target": "$/widgets/reference/number",
+        "value": 3
+      },
+      {
+        "action": "math.divide",
+        "target": "$/widgets/reference/number",
+        "value": 2
+      }
+    ],
+    "fileReference": [
+      {
+        "action": "file.output",
+        "path": "result",
+        "format": "json",
+        "payload": "$/data"
+      },
+      {
+        "action": "file.append",
+        "path": "events.yaml",
+        "payload": {
+          "event": "saved"
+        }
+      },
+      {
+        "action": "file.output",
+        "path": "result.hjson",
+        "payload": "$/data"
+      }
+    ],
+    "focusReference": [
+      {
+        "action": "focus",
+        "target": "role"
+      },
+      {
+        "action": "focus_next"
+      },
+      {
+        "action": "focus_prev"
+      },
+      {
+        "action": "focus_group_next"
+      },
+      {
+        "action": "focus_group_prev"
+      },
+      {
+        "action": "force_focus",
+        "target": "name"
+      },
+      {
+        "action": "blur"
+      }
+    ],
+    "layerReference": [
+      {
+        "action": "layer.show",
+        "target": "effects"
+      },
+      {
+        "action": "layer.toggle",
+        "target": "effects"
+      },
+      {
+        "action": "layer.hide",
+        "target": "effects"
+      }
+    ],
+    "propReference": [
+      {
+        "action": "prop.set",
+        "target": "name",
+        "path": "focus_style.bg",
+        "value": "magenta"
+      },
+      {
+        "action": "props.patch",
+        "target": "name",
+        "value": {
+          "style": {
+            "bold": true
+          }
+        }
+      },
+      {
+        "action": "prop.unset",
+        "target": "name",
+        "path": "style.bold"
+      }
+    ],
+    "stateReference": [
+      {
+        "action": "set",
+        "target": "$/widgets/reference/value",
+        "value": 1
+      },
+      {
+        "action": "toggle",
+        "target": "$/widgets/reference/flag"
+      },
+      {
+        "action": "unset",
+        "target": "$/widgets/reference/value"
+      },
+      {
+        "action": "set_return",
+        "payload": "$/data"
+      }
+    ],
+    "advancedTableReference": [
+      {
+        "action": "table.move",
+        "target": "users_table",
+        "delta": 1
+      },
+      {
+        "action": "table.page",
+        "target": "users_table",
+        "delta": 1
+      },
+      {
+        "action": "table.scroll",
+        "target": "users_table",
+        "x": 5
+      },
+      {
+        "action": "table.selection.toggle_row",
+        "target": "users_table"
+      }
+    ],
+    "toggleEditableEnabled": [
+      {
+        "action": "toggle",
+        "target": "$/runtime/groups/editable/enabled"
+      }
+    ],
+    "injectRawClickReference": [
+      {
+        "action": "emit",
+        "name": "mouse:click",
+        "target": "help_button",
+        "payload": {
+          "button": "left"
+        }
+      }
+    ]
+  },
+  "on": {
+    "key:ctrl+c": "quit",
+    "key:q": "quit",
+    "key:f1": {
+      "action": "openHelp"
+    },
+    "key:repeat:down": {
+      "action": "emit",
+      "name": "held_down"
+    },
+    "key:release:space": {
+      "action": "emit",
+      "name": "space_released"
+    },
+    "mouse:click": {
+      "action": "emit",
+      "name": "global_click",
+      "payload": "$data"
+    },
+    "paste": {
+      "action": "emit",
+      "name": "raw_paste_seen",
+      "payload": "$data"
+    },
+    "resize": {
+      "action": "emit",
+      "name": "viewport_changed",
+      "payload": "$data"
+    },
+    "terminal:focus_gained": {
+      "action": "emit",
+      "name": "terminal_active"
+    },
+    "terminal:focus_lost": {
+      "action": "emit",
+      "name": "terminal_inactive"
+    },
+    "save_requested": {
+      "action": "set",
+      "target": "$/widgets/status/message",
+      "value": "Saved"
+    },
+    "focus_changed": {
+      "action": "emit",
+      "name": "focus_logged",
+      "payload": "$data"
+    },
+    "mouse:down": {
+      "action": "emit",
+      "name": "mouse_down_seen",
+      "payload": "$data"
+    },
+    "mouse:up": {
+      "action": "emit",
+      "name": "mouse_up_seen",
+      "payload": "$data"
+    },
+    "mouse:drag": {
+      "action": "emit",
+      "name": "mouse_drag_seen",
+      "payload": "$data"
+    },
+    "mouse:move": {
+      "action": "emit",
+      "name": "mouse_move_seen",
+      "payload": "$data"
+    },
+    "mouse:scroll_up": {
+      "action": "emit",
+      "name": "mouse_scroll_up_seen",
+      "payload": "$data"
+    },
+    "mouse:scroll_down": {
+      "action": "emit",
+      "name": "mouse_scroll_down_seen",
+      "payload": "$data"
+    },
+    "mouse:scroll_left": {
+      "action": "emit",
+      "name": "mouse_scroll_left_seen",
+      "payload": "$data"
+    },
+    "mouse:scroll_right": {
+      "action": "emit",
+      "name": "mouse_scroll_right_seen",
+      "payload": "$data"
+    }
+  },
+  "nodes": {
+    "background": {
+      "type": "rFill",
+      "props": {
+        "symbol": " ",
+        "style": "$style.app"
+      }
+    },
+    "effects": {
+      "type": "yOverlay",
+      "children": [
+        {
+          "type": "rwShadow",
+          "props": {
+            "direction": "bottom_right",
+            "style": {
+              "fg": "dark_gray"
+            }
+          }
+        },
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Effects layer",
+            "alignment": "right",
+            "style": "$style.muted"
+          }
+        }
+      ]
+    },
+    "name": {
+      "type": "rwTextInput",
+      "groups": [
+        "editable",
+        "yellowable"
+      ],
+      "focus": 20,
+      "style": "danger_input",
+      "props": {
+        "placeholder": "Name",
+        "focus_style": {
+          "fg": "white"
+        }
+      },
+      "on": {
+        "change": {
+          "action": "setStatus",
+          "message": "Name changed"
+        },
+        "submit": {
+          "action": "focus",
+          "target": "role"
+        },
+        "blur": {
+          "action": "emit",
+          "name": "name_blur_attempt",
+          "payload": "$data"
+        }
+      }
+    },
+    "role": {
+      "type": "rwChoice",
+      "bind": "$/data/role",
+      "groups": [
+        "editable",
+        "yellowable"
+      ],
+      "focus": "main:30",
+      "popup": {
+        "placement": "below_or_above",
+        "alignment": "left",
+        "len": 3,
+        "block": {
+          "constructor": "bordered",
+          "title": "Select role"
+        }
+      },
+      "props": {
+        "items": [
+          {
+            "value": "admin",
+            "label": "Admin"
+          },
+          {
+            "value": "editor",
+            "label": "Editor"
+          },
+          {
+            "value": "viewer",
+            "label": "Viewer"
+          }
+        ],
+        "default_value": "admin"
+      },
+      "on": {
+        "change": {
+          "action": "setStatus",
+          "message": "Role changed"
+        }
+      }
+    },
+    "enabled": {
+      "type": "rwCheckbox",
+      "bind": "$/data/enabled",
+      "groups": [
+        "editable",
+        "yellowable"
+      ],
+      "focus": 60,
+      "props": {
+        "label": "Enabled"
+      }
+    },
+    "search": {
+      "type": "rwTextInput",
+      "bind": "$/widgets/search/value",
+      "groups": "editable",
+      "focus": 40,
+      "props": {
+        "placeholder": "Search active users"
+      },
+      "enabled": "$/data/enabled"
+    },
+    "users_table": {
+      "type": "yAdvancedTable",
+      "bind": "$/data/selected_user",
+      "focus": 50,
+      "props": {
+        "columns": [
+          {
+            "key": "id",
+            "title": "ID",
+            "width": 6
+          },
+          {
+            "key": "name",
+            "title": "Name",
+            "width": 24
+          },
+          {
+            "key": "role",
+            "title": "Role",
+            "width": 16
+          }
+        ],
+        "data": {
+          "$filter": [
+            "$/widgets/users_table/rows",
+            {
+              "$and": [
+                {
+                  "$loop": "e/active"
+                },
+                {
+                  "$contains": [
+                    {
+                      "$loop": "e/name"
+                    },
+                    "$/widgets/search/value"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "selection": {
+          "mode": "single"
+        },
+        "scroll": {
+          "vertical": true,
+          "horizontal": true,
+          "horizontal_mode": "overflowing_cells_only",
+          "step": 5,
+          "page_step": "viewport"
+        }
+      },
+      "on": {
+        "select": {
+          "action": "setStatus",
+          "message": "User selected"
+        }
+      }
+    },
+    "recursive": {
+      "type": "rwCheckbox",
+      "bind": "$/data/recursive",
+      "groups": [
+        "advanced",
+        "editable",
+        "yellowable"
+      ],
+      "focus": 70,
+      "props": {
+        "label": "Recursive"
+      }
+    },
+    "advanced_note": {
+      "type": "rParagraph",
+      "groups": [
+        "advanced"
+      ],
+      "props": {
+        "text": "Advanced options are visible.",
+        "style": "$style.muted"
+      }
+    },
+    "actions_row": {
+      "layout": "two_columns",
+      "props": {
+        "spacing": 2
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "horizontal",
+            "constraints": [
+              "fill:1",
+              "fill:1"
+            ],
+            "spacing": 1
+          },
+          "children": [
+            {
+              "type": "rwButton",
+              "focus": 80,
+              "props": {
+                "label": {
+                  "$if": [
+                    "$/runtime/groups/advanced/visible",
+                    "Hide advanced",
+                    "Show advanced"
+                  ]
+                }
+              },
+              "on": {
+                "submit": "toggleAdvanced"
+              },
+              "id": "toggle_advanced_button"
+            },
+            {
+              "type": "rwButton",
+              "focus": 90,
+              "props": {
+                "label": "Paint editable yellow"
+              },
+              "on": {
+                "submit": "paintEditableYellow"
+              },
+              "id": "paint_yellow_button"
+            }
+          ]
+        },
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "horizontal",
+            "constraints": [
+              "fill:1",
+              "fill:1"
+            ],
+            "spacing": 1
+          },
+          "children": [
+            {
+              "type": "rwButton",
+              "focus": 100,
+              "props": {
+                "label": "Help"
+              },
+              "on": {
+                "submit": "openHelp"
+              },
+              "id": "help_button"
+            },
+            {
+              "type": "rwButton",
+              "focus": 110,
+              "props": {
+                "label": "Save + quit"
+              },
+              "on": {
+                "submit": "saveAndQuit"
+              },
+              "id": "save_button"
+            }
+          ]
+        }
+      ]
+    },
+    "preview": {
+      "type": "rParagraph",
+      "props": {
+        "text": [
+          {
+            "content": "Name: ",
+            "style": "$style.muted"
+          },
+          {
+            "content": "$/data/name",
+            "style": "$style.text"
+          },
+          {
+            "content": " | Role: ",
+            "style": "$style.muted"
+          },
+          {
+            "content": "$/data/role",
+            "style": "$style.text"
+          }
+        ]
+      }
+    },
+    "footer": {
+      "type": "yOverlay",
+      "children": [
+        {
+          "type": "rFill",
+          "props": {
+            "symbol": "·",
+            "style": "$style.muted"
+          }
+        },
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": {
+              "$format_0": [
+                "{{message}} | F1 help | Tab/Shift+Tab focus | F6/Shift+F6 group | Ctrl+C quit",
+                {
+                  "message": "$/widgets/status/message"
+                }
+              ]
+            },
+            "style": "$style.text"
+          }
+        }
+      ]
+    },
+    "body_compact": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": "Tetelestui — compact",
+        "border_type": "rounded",
+        "border_style": "$style.border",
+        "padding": {
+          "horizontal": 1,
+          "vertical": 1
+        }
+      },
+      "children": [
+        {
+          "layout": "form_column",
+          "children": [
+            {
+              "ref": "name"
+            },
+            {
+              "ref": "role"
+            },
+            {
+              "ref": "enabled"
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "horizontal",
+                "constraints": [
+                  "length:18",
+                  "min:1"
+                ],
+                "spacing": 1
+              },
+              "children": [
+                {
+                  "ref": "recursive"
+                },
+                {
+                  "ref": "advanced_note"
+                }
+              ],
+              "groups": [
+                "advanced"
+              ]
+            },
+            {
+              "ref": "actions_row"
+            },
+            {
+              "ref": "users_table"
+            },
+            {
+              "ref": "preview"
+            },
+            {
+              "ref": "footer"
+            }
+          ]
+        }
+      ]
+    },
+    "body_wide": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": "Tetelestui — wide",
+        "border_type": "rounded",
+        "border_style": "$style.border",
+        "padding": {
+          "horizontal": 1,
+          "vertical": 1
+        }
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "horizontal",
+            "constraints": [
+              "percentage:42",
+              "percentage:58"
+            ],
+            "spacing": 1,
+            "flex": "start"
+          },
+          "children": [
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "vertical",
+                "constraints": [
+                  "length:3",
+                  "length:3",
+                  "length:1",
+                  "length:1",
+                  "length:3",
+                  "min:3"
+                ],
+                "spacing": 1
+              },
+              "children": [
+                {
+                  "ref": "name"
+                },
+                {
+                  "ref": "role"
+                },
+                {
+                  "ref": "enabled"
+                },
+                {
+                  "ref": "recursive"
+                },
+                {
+                  "ref": "actions_row"
+                },
+                {
+                  "ref": "preview"
+                }
+              ]
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "vertical",
+                "constraints": [
+                  "length:3",
+                  "min:5",
+                  "length:1"
+                ],
+                "spacing": 1
+              },
+              "children": [
+                {
+                  "ref": "search"
+                },
+                {
+                  "ref": "users_table"
+                },
+                {
+                  "ref": "footer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "help_modal": {
+      "type": "rBlock",
+      "visible": "$/widgets/help_modal/visible",
+      "focus": "modal",
+      "props": {
+        "constructor": "bordered",
+        "title": "Help",
+        "border_type": "double",
+        "border_style": "$style.title",
+        "padding": {
+          "horizontal": 2,
+          "vertical": 1
+        }
+      },
+      "on": {
+        "key:escape": "closeHelp",
+        "mouse:click": {
+          "action": "emit",
+          "name": "modal_clicked",
+          "payload": "$data"
+        }
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "constraints": [
+              "min:3",
+              "length:3"
+            ],
+            "spacing": 1
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": [
+                  {
+                    "spans": [
+                      {
+                        "content": "This owner explicitly establishes trapped focus group ",
+                        "style": "$style.text"
+                      },
+                      {
+                        "content": "modal",
+                        "style": "$style.title"
+                      }
+                    ]
+                  },
+                  {
+                    "spans": [
+                      {
+                        "content": "Escape closes the owner; the Layer itself has no modal semantics.",
+                        "style": "$style.muted"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "rwButton",
+              "focus": "modal:10",
+              "props": {
+                "label": "Close"
+              },
+              "on": {
+                "submit": "closeHelp"
+              },
+              "id": "help_close_button"
+            }
+          ]
+        }
+      ]
+    },
+    "reference_absolute": {
+      "type": "yAbsolute",
+      "children": [
+        {
+          "type": "rParagraph",
+          "placement": {
+            "x": 2,
+            "y": 1,
+            "width": 24,
+            "height": 1
+          },
+          "props": {
+            "text": "relative Rect"
+          }
+        },
+        {
+          "type": "rwButton",
+          "placement": {
+            "x": 2,
+            "y": 3,
+            "width": 14,
+            "height": 3
+          },
+          "props": {
+            "label": "Absolute"
+          },
+          "id": "absolute_button"
+        }
+      ]
+    },
+    "reference_margin": {
+      "type": "yMargin",
+      "props": {
+        "horizontal": 2,
+        "vertical": 1
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "inside Margin"
+          }
+        }
+      ]
+    },
+    "reference_surface_manual": {
+      "surface": "role.popup"
+    },
+    "catalog_r_barchart": {
+      "type": "rBarChart",
+      "props": {
+        "constructor": "grouped",
+        "data": [
+          {
+            "label": "A",
+            "bars": [
+              {
+                "label": "A1",
+                "value": 4
+              },
+              {
+                "label": "A2",
+                "value": 7
+              }
+            ]
+          }
+        ],
+        "bar_width": 5,
+        "bar_gap": 1,
+        "max": 10
+      }
+    },
+    "catalog_r_block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": "Block",
+        "padding": {
+          "horizontal": 1,
+          "vertical": 1
+        }
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Block child"
+          }
+        }
+      ]
+    },
+    "catalog_r_monthly": {
+      "type": "rMonthly",
+      "props": {
+        "display_date": "2026-09-09",
+        "show_surrounding": "$style.muted"
+      }
+    },
+    "catalog_r_canvas": {
+      "type": "rCanvas",
+      "props": {
+        "x_bounds": [
+          -10.0,
+          10.0
+        ],
+        "y_bounds": [
+          -10.0,
+          10.0
+        ],
+        "marker": "braille",
+        "paint": [
+          {
+            "type": "line",
+            "x1": -8.0,
+            "y1": -8.0,
+            "x2": 8.0,
+            "y2": 8.0,
+            "color": "cyan"
+          }
+        ]
+      }
+    },
+    "catalog_r_chart": {
+      "type": "rChart",
+      "props": {
+        "datasets": [
+          {
+            "name": "line",
+            "graph_type": "Line",
+            "data": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                1.0,
+                2.0
+              ]
+            ]
+          }
+        ],
+        "x_axis": {
+          "bounds": [
+            0.0,
+            1.0
+          ]
+        },
+        "y_axis": {
+          "bounds": [
+            0.0,
+            2.0
+          ]
+        }
+      }
+    },
+    "catalog_r_clear": {
+      "type": "rClear"
+    },
+    "catalog_r_fill": {
+      "type": "rFill",
+      "props": {
+        "symbol": ".",
+        "style": "$style.muted"
+      }
+    },
+    "catalog_r_gauge": {
+      "type": "rGauge",
+      "props": {
+        "ratio": 0.65,
+        "label": "65%"
+      }
+    },
+    "catalog_r_line_gauge": {
+      "type": "rLineGauge",
+      "props": {
+        "ratio": 0.65,
+        "label": "65%"
+      }
+    },
+    "catalog_r_line": {
+      "type": "rLine",
+      "props": {
+        "spans": [
+          {
+            "content": "Line ",
+            "style": "$style.text"
+          },
+          {
+            "content": "with spans",
+            "style": "$style.title"
+          }
+        ]
+      }
+    },
+    "catalog_r_list": {
+      "type": "rList",
+      "props": {
+        "items": [
+          "One",
+          "Two",
+          "Three"
+        ],
+        "highlight_style": "$style.selected"
+      }
+    },
+    "catalog_r_logo": {
+      "type": "rLogo"
+    },
+    "catalog_r_mascot": {
+      "type": "rMascot"
+    },
+    "catalog_r_paragraph": {
+      "type": "rParagraph",
+      "props": {
+        "text": [
+          {
+            "spans": [
+              {
+                "content": "Line one",
+                "style": "$style.text"
+              }
+            ]
+          },
+          {
+            "spans": [
+              {
+                "content": "Line two",
+                "style": "$style.muted"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "catalog_r_scrollbar": {
+      "type": "rScrollbar",
+      "props": {
+        "orientation": "vertical_right"
+      }
+    },
+    "catalog_r_sparkline": {
+      "type": "rSparkline",
+      "props": {
+        "data": [
+          1,
+          4,
+          2,
+          8,
+          3
+        ]
+      }
+    },
+    "catalog_r_span": {
+      "type": "rSpan",
+      "props": {
+        "content": "Span",
+        "style": "$style.title"
+      }
+    },
+    "catalog_r_table": {
+      "type": "rTable",
+      "props": {
+        "widths": [
+          "length:6",
+          "fill:1"
+        ],
+        "header": {
+          "cells": [
+            "ID",
+            "Name"
+          ]
+        },
+        "rows": [
+          [
+            1,
+            "Alex"
+          ],
+          [
+            2,
+            "Maria"
+          ]
+        ]
+      }
+    },
+    "catalog_r_tabs": {
+      "type": "rTabs",
+      "props": {
+        "titles": [
+          "One",
+          "Two",
+          "Three"
+        ],
+        "highlight_style": "$style.selected"
+      }
+    },
+    "catalog_r_layout": {
+      "type": "rLayout",
+      "props": {
+        "direction": "horizontal",
+        "constraints": [
+          "length:10",
+          "fill:1"
+        ],
+        "spacing": 1,
+        "flex": "space_between"
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "A"
+          }
+        },
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "B"
+          }
+        }
+      ]
+    },
+    "catalog_rw_button": {
+      "type": "rwButton",
+      "focus": true,
+      "props": {
+        "label": "Button",
+        "block": {
+          "constructor": "bordered",
+          "title": "Upstream Button block"
+        }
+      }
+    },
+    "catalog_rw_calendar": {
+      "type": "rwCalendar",
+      "focus": true,
+      "props": {
+        "date": "2026-09-01",
+        "show_year": true,
+        "show_month": true
+      }
+    },
+    "catalog_rw_checkbox": {
+      "type": "rwCheckbox",
+      "focus": true,
+      "props": {
+        "label": "Checkbox"
+      }
+    },
+    "catalog_rw_choice": {
+      "type": "rwChoice",
+      "focus": true,
+      "surfaces": {
+        "popup": "popup"
+      },
+      "popup": {
+        "placement": "below_or_above",
+        "alignment": "left",
+        "len": 3
+      },
+      "props": {
+        "items": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default_value": "a"
+      }
+    },
+    "catalog_rw_clipper": {
+      "type": "rwClipper",
+      "focus": true,
+      "props": {
+        "auto_label": true,
+        "scroll": true
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "placement": {
+            "key": 0,
+            "label": "intro",
+            "x": 1,
+            "y": 0,
+            "width": 40,
+            "height": 1
+          },
+          "props": {
+            "text": "Clipper child"
+          }
+        },
+        {
+          "type": "rwButton",
+          "placement": {
+            "key": 1,
+            "label": "save",
+            "x": 1,
+            "y": 2,
+            "width": 14,
+            "height": 3
+          },
+          "props": {
+            "label": "Save"
+          },
+          "id": "clipper_save_button"
+        }
+      ]
+    },
+    "catalog_rw_combobox": {
+      "type": "rwCombobox",
+      "focus": true,
+      "surfaces": {
+        "popup": "popup"
+      },
+      "popup": {
+        "placement": "below_or_above",
+        "alignment": "left",
+        "len": 4
+      },
+      "props": {
+        "items": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "default_value": "Alpha"
+      }
+    },
+    "catalog_rw_date_input": {
+      "type": "rwDateInput",
+      "focus": true,
+      "props": {
+        "compact": false
+      }
+    },
+    "catalog_rw_dialog_frame": {
+      "type": "rwDialogFrame",
+      "focus": true,
+      "props": {
+        "ok_text": "OK",
+        "cancel_text": "Cancel"
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "DialogFrame content"
+          }
+        }
+      ]
+    },
+    "catalog_rw_file_dialog": {
+      "type": "rwFileDialog",
+      "focus": true,
+      "props": {
+        "ok_text": "Open",
+        "cancel_text": "Cancel"
+      }
+    },
+    "catalog_rw_form": {
+      "type": "rwForm",
+      "focus": true,
+      "props": {
+        "show_navigation": true,
+        "auto_label": true
+      },
+      "children": [
+        {
+          "type": "rwTextInput",
+          "placement": {
+            "key": 0,
+            "label": "Name"
+          },
+          "props": {
+            "placeholder": "Name"
+          },
+          "id": "form_name_input"
+        },
+        {
+          "type": "rwCheckbox",
+          "placement": {
+            "key": 1,
+            "label": "Enabled"
+          },
+          "props": {
+            "label": "Enabled"
+          },
+          "id": "form_enabled_checkbox"
+        }
+      ]
+    },
+    "catalog_rw_hover": {
+      "type": "rwHover",
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "deferred hover-buffer content"
+          }
+        }
+      ]
+    },
+    "catalog_rw_line_number": {
+      "type": "rwLineNumber",
+      "props": {
+        "start": 1,
+        "end": 20,
+        "cursor": 7,
+        "relative": true
+      }
+    },
+    "catalog_rw_list": {
+      "type": "rwList",
+      "focus": true,
+      "props": {
+        "items": [
+          "A",
+          "B",
+          "C"
+        ],
+        "select_style": "$style.selected"
+      }
+    },
+    "catalog_rw_menu_line": {
+      "type": "rwMenuLine",
+      "focus": true,
+      "props": {
+        "title": "Menu",
+        "items": [
+          {
+            "label": "_Open",
+            "action": "openHelp"
+          },
+          {
+            "label": "_Quit",
+            "action": "quit"
+          }
+        ]
+      }
+    },
+    "catalog_rw_popup_menu": {
+      "type": "rwPopupMenu",
+      "focus": true,
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "items": [
+          {
+            "label": "_Help",
+            "action": "openHelp"
+          },
+          {
+            "label": "_Quit",
+            "action": "quit"
+          }
+        ]
+      }
+    },
+    "catalog_rw_menubar": {
+      "type": "rwMenubar",
+      "focus": true,
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "menus": [
+          {
+            "label": "_File",
+            "items": [
+              {
+                "label": "_Open",
+                "action": "openHelp"
+              },
+              {
+                "label": "_Quit",
+                "action": "quit"
+              }
+            ]
+          },
+          {
+            "label": "_Help",
+            "items": [
+              {
+                "label": "_About",
+                "action": "openHelp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "catalog_rw_msg_dialog": {
+      "type": "rwMsgDialog",
+      "focus": true,
+      "props": {
+        "message": "Message dialog",
+        "markdown": false,
+        "ok_text": "OK"
+      }
+    },
+    "catalog_rw_number_input": {
+      "type": "rwNumberInput",
+      "focus": true,
+      "props": {
+        "compact": false
+      }
+    },
+    "catalog_rw_paired": {
+      "type": "rwPaired",
+      "props": {
+        "split": "horizontal",
+        "spacing": 1,
+        "flex": "start",
+        "first": {
+          "type": "rParagraph",
+          "props": {
+            "text": "First"
+          }
+        },
+        "second": {
+          "type": "rParagraph",
+          "props": {
+            "text": "Second"
+          }
+        }
+      }
+    },
+    "catalog_rw_paragraph": {
+      "type": "rwParagraph",
+      "focus": true,
+      "props": {
+        "text": "Scrollable rat-widget paragraph",
+        "wrap": true
+      }
+    },
+    "catalog_rw_popup": {
+      "type": "rwPopup",
+      "props": {
+        "placement": "below_or_above",
+        "alignment": "center",
+        "relative_to": [
+          0,
+          0,
+          24,
+          3
+        ],
+        "boundary": [
+          0,
+          0,
+          80,
+          24
+        ],
+        "offset": [
+          0,
+          1
+        ]
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Arbitrary popup content"
+          }
+        }
+      ]
+    },
+    "catalog_rw_radio": {
+      "type": "rwRadio",
+      "focus": true,
+      "props": {
+        "direction": "horizontal",
+        "default_value": "schema",
+        "items": [
+          {
+            "value": "schema",
+            "label": "Schema"
+          },
+          {
+            "value": "runtime",
+            "label": "Runtime"
+          }
+        ]
+      }
+    },
+    "catalog_rw_shadow": {
+      "type": "rwShadow",
+      "props": {
+        "direction": "bottom_right",
+        "style": {
+          "fg": "dark_gray"
+        }
+      }
+    },
+    "catalog_rw_slider": {
+      "type": "rwSlider",
+      "focus": true,
+      "props": {
+        "direction": "horizontal",
+        "range": [
+          0,
+          100
+        ],
+        "step": 1,
+        "long_step": 10
+      }
+    },
+    "catalog_rw_splitter": {
+      "type": "rwSplitter",
+      "focus": true,
+      "props": {
+        "direction": "horizontal",
+        "constraints": [
+          "percentage:40",
+          "percentage:60"
+        ],
+        "split_type": "full_plain",
+        "resize": "full"
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Left pane"
+          }
+        },
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Right pane"
+          }
+        }
+      ]
+    },
+    "catalog_rw_status_line": {
+      "type": "rwStatusLine",
+      "props": {
+        "layout": [
+          "length:14",
+          "fill",
+          "length:16"
+        ],
+        "separator": " │ "
+      }
+    },
+    "catalog_rw_status_line_stacked": {
+      "type": "rwStatusLineStacked",
+      "props": {
+        "center_margin": 2,
+        "center": {
+          "text": "ready",
+          "alignment": "center"
+        }
+      }
+    },
+    "catalog_rw_tabbed": {
+      "type": "rwTabbed",
+      "focus": true,
+      "props": {
+        "tab_type": "attached",
+        "placement": "top",
+        "tabs": [
+          "Overview",
+          "Details"
+        ],
+        "closeable": true
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Overview content"
+          }
+        },
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Details content"
+          }
+        }
+      ]
+    },
+    "catalog_rw_table": {
+      "type": "rwTable",
+      "focus": true,
+      "props": {
+        "widths": [
+          "length:6",
+          "fill:1"
+        ],
+        "header": {
+          "cells": [
+            "ID",
+            "Name"
+          ]
+        },
+        "rows": [
+          [
+            1,
+            "Alex"
+          ],
+          [
+            2,
+            "Maria"
+          ]
+        ],
+        "selection": {
+          "type": "row_set"
+        }
+      }
+    },
+    "catalog_rw_text_input": {
+      "type": "rwTextInput",
+      "focus": true,
+      "props": {
+        "placeholder": "Text input"
+      }
+    },
+    "catalog_rw_text_input_mask": {
+      "type": "rwTextInputMask",
+      "focus": true,
+      "props": {
+        "compact": false,
+        "mask": "0000-00-00"
+      }
+    },
+    "catalog_rw_text_area": {
+      "type": "rwTextArea",
+      "focus": true,
+      "props": {
+        "text_wrap": true
+      }
+    },
+    "catalog_rw_toolbar": {
+      "type": "rwToolbar",
+      "focus": true,
+      "surfaces": {
+        "popup": "popup"
+      },
+      "props": {
+        "spacing": 1,
+        "tools": [
+          {
+            "type": "collapsed_buttons",
+            "text": "More"
+          },
+          {
+            "type": "button",
+            "key": "F1",
+            "text": "Help",
+            "collapsible": true
+          },
+          {
+            "type": "checkbox",
+            "key": "A",
+            "text": "Auto",
+            "checked": true
+          },
+          {
+            "type": "choice",
+            "key": "M",
+            "items": [
+              "Dev",
+              "Ops",
+              "Prod"
+            ],
+            "selected": 1
+          }
+        ]
+      }
+    },
+    "catalog_rw_view": {
+      "type": "rwView",
+      "focus": true,
+      "props": {
+        "view_size": {
+          "width": 96,
+          "height": 28
+        },
+        "scroll": true
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "placement": {
+            "x": 1,
+            "y": 1,
+            "width": 70,
+            "height": 2
+          },
+          "props": {
+            "text": "View child"
+          }
+        },
+        {
+          "type": "rwChoice",
+          "placement": {
+            "x": 1,
+            "y": 4,
+            "width": 24,
+            "height": 3
+          },
+          "surfaces": {
+            "popup": "popup"
+          },
+          "popup": {
+            "placement": "below_or_above"
+          },
+          "props": {
+            "items": [
+              "A",
+              "B"
+            ]
+          },
+          "id": "view_choice"
+        }
+      ]
+    },
+    "catalog_y_overlay": {
+      "type": "yOverlay",
+      "children": [
+        {
+          "type": "rFill",
+          "props": {
+            "symbol": "."
+          }
+        },
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Overlay"
+          }
+        }
+      ]
+    },
+    "catalog_y_margin": {
+      "type": "yMargin",
+      "props": {
+        "horizontal": 2,
+        "vertical": 1
+      },
+      "children": [
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "Margin"
+          }
+        }
+      ]
+    },
+    "catalog_y_ref": {
+      "type": "yRef",
+      "ref": "catalog_r_paragraph"
+    },
+    "catalog_y_surface_ref": {
+      "type": "ySurfaceRef",
+      "source": "role",
+      "name": "popup"
+    },
+    "catalog_y_absolute": {
+      "type": "yAbsolute",
+      "children": [
+        {
+          "type": "rParagraph",
+          "placement": {
+            "x": 1,
+            "y": 1,
+            "width": 20,
+            "height": 1
+          },
+          "props": {
+            "text": "Absolute"
+          }
+        }
+      ]
+    },
+    "catalog_y_advanced_table": {
+      "type": "yAdvancedTable",
+      "focus": true,
+      "props": {
+        "columns": [
+          {
+            "key": "id",
+            "title": "ID",
+            "width": 6
+          },
+          {
+            "key": "name",
+            "title": "Name",
+            "width": 20
+          }
+        ],
+        "data": [
+          {
+            "id": 1,
+            "name": "Alex"
+          },
+          {
+            "id": 2,
+            "name": "Maria"
+          }
+        ],
+        "selection": {
+          "mode": "multi"
+        },
+        "scroll": {
+          "vertical": true,
+          "horizontal": true,
+          "horizontal_mode": "overflowing_cells_only"
+        }
+      }
+    },
+    "expression_reference": {
+      "type": "rParagraph",
+      "visible": {
+        "$or": [
+          true,
+          {
+            "$not": false
+          }
+        ]
+      },
+      "enabled": {
+        "$and": [
+          true,
+          {
+            "$gte": [
+              3,
+              2
+            ]
+          },
+          {
+            "$lte": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "props": {
+        "text": {
+          "$format_0": [
+            "{{ifv}} | {{eq}} {{ne}} | {{gt}} {{gte}} {{lt}} {{lte}} | {{bool}} {{str}} {{int}} {{float}} | {{len}} {{contains}} | {{max}} {{min}} | {{map}} {{filter}} {{sort}}",
+            {
+              "ifv": {
+                "$if": [
+                  true,
+                  "yes",
+                  "no"
+                ]
+              },
+              "eq": {
+                "$eq": [
+                  1,
+                  1
+                ]
+              },
+              "ne": {
+                "$ne": [
+                  1,
+                  2
+                ]
+              },
+              "gt": {
+                "$gt": [
+                  3,
+                  2
+                ]
+              },
+              "gte": {
+                "$gte": [
+                  3,
+                  3
+                ]
+              },
+              "lt": {
+                "$lt": [
+                  2,
+                  3
+                ]
+              },
+              "lte": {
+                "$lte": [
+                  3,
+                  3
+                ]
+              },
+              "bool": {
+                "$bool": 1
+              },
+              "str": {
+                "$str": 3
+              },
+              "int": {
+                "$int": "3"
+              },
+              "float": {
+                "$float": "3.5"
+              },
+              "len": {
+                "$len": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "contains": {
+                "$contains": [
+                  "Tetelestui",
+                  "TUI"
+                ]
+              },
+              "max": {
+                "$max": [
+                  1,
+                  7,
+                  3
+                ]
+              },
+              "min": {
+                "$min": [
+                  1,
+                  7,
+                  3
+                ]
+              },
+              "map": {
+                "$map": [
+                  [
+                    {
+                      "name": "A"
+                    },
+                    {
+                      "name": "B"
+                    }
+                  ],
+                  {
+                    "$loop": "e/name"
+                  }
+                ]
+              },
+              "filter": {
+                "$filter": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  {
+                    "$gt": [
+                      {
+                        "$loop": "e"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              },
+              "sort": {
+                "$sort": [
+                  [
+                    3,
+                    1,
+                    2
+                  ],
+                  "asc"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "event_control_reference": {
+      "type": "rParagraph",
+      "props": {
+        "text": "Event-control syntax reference"
+      },
+      "on": {
+        "example_prevent": [
+          {
+            "action": "event.prevent_default"
+          },
+          {
+            "action": "event.stop_propagation"
+          }
+        ]
+      }
+    },
+    "expression_reference_extra": {
+      "type": "rParagraph",
+      "visible": "$!/widgets/reference/flag",
+      "props": {
+        "text": {
+          "$format_0": [
+            "{{state}} {{notif}} {{arrnot}} {{not}} {{le}} {{li}} {{loop}}",
+            {
+              "state": {
+                "$state": "/data/name"
+              },
+              "notif": {
+                "$!if": [
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "arrnot": {
+                "$array_not": [
+                  false,
+                  null,
+                  0,
+                  ""
+                ]
+              },
+              "not": {
+                "$not": false
+              },
+              "le": {
+                "$map": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  "$l_e"
+                ]
+              },
+              "li": {
+                "$map": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  "$l_i"
+                ]
+              },
+              "loop": {
+                "$map": [
+                  [
+                    {
+                      "name": "A"
+                    }
+                  ],
+                  {
+                    "$l": "e/name"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "catalog_style_inline_bundle": {
+      "type": "rwButton",
+      "focus": true,
+      "style": {
+        "base": "RatWidgetButton",
+        "focus_style": {
+          "bg": "green"
+        }
+      },
+      "props": {
+        "label": "Inline style bundle",
+        "focus_style": {
+          "fg": "white"
+        }
+      }
+    }
+  }
+}

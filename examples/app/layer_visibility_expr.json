@@ -1,0 +1,325 @@
+{
+  "id": "layer_visibility_expr",
+  "global": true,
+  "focus": {
+    "initial": "open_help_button",
+    "groups": [
+      {
+        "id": "help",
+        "order": 20,
+        "trap_focus": true
+      }
+    ]
+  },
+  "state": {
+    "data": {
+      "status": "F1 or Enter on the button opens the help layer.",
+      "accepted": false
+    },
+    "runtime": {
+      "layers": {
+        "help": {
+          "open": false
+        }
+      }
+    }
+  },
+  "theme": {
+    "styles": {
+      "panel": {
+        "fg": "white",
+        "bg": "black"
+      },
+      "accent": {
+        "fg": "cyan",
+        "bold": true
+      },
+      "focus": {
+        "fg": "black",
+        "bg": "yellow",
+        "bold": true
+      },
+      "muted": {
+        "fg": "dark_gray"
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "root": "main_panel"
+    },
+    {
+      "id": "help",
+      "root": "help_panel",
+      "visible": "$/runtime/layers/help/open"
+    }
+  ],
+  "actions": {
+    "openHelp": [
+      {
+        "action": "set",
+        "path": "$/runtime/layers/help/open",
+        "value": true
+      },
+      {
+        "action": "set",
+        "path": "$/data/status",
+        "value": "Help layer is open because state says so."
+      },
+      {
+        "action": "focus",
+        "target": "help_close_button"
+      }
+    ],
+    "closeHelp": [
+      {
+        "action": "set",
+        "path": "$/runtime/layers/help/open",
+        "value": false
+      },
+      {
+        "action": "set",
+        "path": "$/data/status",
+        "value": "Help layer closed by changing runtime state."
+      },
+      {
+        "action": "focus",
+        "target": "open_help_button"
+      }
+    ],
+    "confirm": [
+      {
+        "action": "return"
+      }
+    ]
+  },
+  "on": {
+    "key:f1": {
+      "action": "openHelp"
+    },
+    "key:q": {
+      "action": "quit"
+    },
+    "key:escape": {
+      "action": "quit"
+    }
+  },
+  "children": [
+    {
+      "type": "rBlock",
+      "id": "main_panel",
+      "props": {
+        "constructor": "bordered",
+        "title": " layer visibility expression: F1 open | Esc close layer | q quit ",
+        "border_style": "$style.accent",
+        "style": "$style.panel"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "len:3",
+              "len:3",
+              "len:3",
+              "fill"
+            ],
+            "direction": "vertical"
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "block": {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " State-driven layer "
+                  }
+                },
+                "text": {
+                  "$format_0": [
+                    "help.open = {{v0}}",
+                    {
+                      "v0": "$/runtime/layers/help/open"
+                    }
+                  ]
+                },
+                "style": "$style.panel"
+              }
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "block": {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " Status "
+                  }
+                },
+                "text": "$/data/status",
+                "style": "$style.panel"
+              }
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "spacing": 1,
+                "constraints": [
+                  "50%",
+                  "50%"
+                ],
+                "direction": "horizontal"
+              },
+              "children": [
+                {
+                  "type": "rwButton",
+                  "id": "open_help_button",
+                  "focus": {
+                    "enabled": true,
+                    "order": 10
+                  },
+                  "state": {
+                    "focused": {
+                      "$eq": [
+                        "$/runtime/focused",
+                        "open_help_button"
+                      ]
+                    }
+                  },
+                  "props": {
+                    "label": "Open help",
+                    "style": "$style.panel",
+                    "focus_style": "$style.focus",
+                    "block": {
+                      "type": "rBlock",
+                      "props": {
+                        "constructor": "bordered"
+                      }
+                    }
+                  },
+                  "on": {
+                    "submit": {
+                      "action": "openHelp"
+                    }
+                  }
+                },
+                {
+                  "type": "rwButton",
+                  "id": "done_button",
+                  "focus": {
+                    "enabled": true,
+                    "order": 20
+                  },
+                  "state": {
+                    "focused": {
+                      "$eq": [
+                        "$/runtime/focused",
+                        "done_button"
+                      ]
+                    }
+                  },
+                  "props": {
+                    "label": "Done",
+                    "style": "$style.panel",
+                    "focus_style": "$style.focus",
+                    "block": {
+                      "type": "rBlock",
+                      "props": {
+                        "constructor": "bordered"
+                      }
+                    }
+                  },
+                  "on": {
+                    "submit": {
+                      "action": "confirm"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "The help layer has visible: \"$/runtime/layers/help/open\". No dedicated layer-open action is needed.",
+                "style": "$style.muted"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": {
+    "help_panel": {
+      "type": "rBlock",
+      "id": "help_panel",
+      "props": {
+        "constructor": "bordered",
+        "title": " Help layer ",
+        "border_style": "$style.accent",
+        "style": "$style.panel"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "margin": 1,
+            "spacing": 1,
+            "constraints": [
+              "fill",
+              "len:3"
+            ],
+            "direction": "vertical"
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "This layer is visible only while $/runtime/layers/help/open is true. Esc and outside click close it by writing false.",
+                "style": "$style.panel"
+              }
+            },
+            {
+              "type": "rwButton",
+              "id": "help_close_button",
+              "focus": {
+                "enabled": true,
+                "order": 10,
+                "group": "help"
+              },
+              "state": {
+                "focused": {
+                  "$eq": [
+                    "$/runtime/focused",
+                    "help_close_button"
+                  ]
+                }
+              },
+              "props": {
+                "label": "Close help",
+                "style": "$style.panel",
+                "focus_style": "$style.focus",
+                "block": {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered"
+                  }
+                }
+              },
+              "on": {
+                "submit": {
+                  "action": "closeHelp"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

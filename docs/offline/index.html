@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>What is Tetelestui? — Tetelestui</title><link href="style.css" rel="stylesheet"/></head><body data-base=""><header><a class="brand" href="index.html">Tetelestui</a><div class="links"><a href="index.html">Getting started</a><a href="basics/index.html">The Basics</a><a href="reference/index.html">Reference</a></div><div class="version">Tetelestui 1.0.0-rc.1</div></header><div class="layout"><aside><label for="search">Search reference</label><input autocomplete="off" id="search" placeholder="e.g. $map or Style" type="search"/><div aria-live="polite" id="search-results"></div><h2>Documentation</h2><div class="side-links"><a aria-current="page" class="current" href="index.html">Getting started</a><a href="basics/index.html">The Basics</a><a href="reference/index.html">Reference</a><a href="reference/core.html">Core schema</a><a href="reference/types.html">Value types</a><a href="reference/expressions.html">Expressions</a><a href="reference/actions.html">Actions</a><a href="reference/ratatui.html">Ratatui — v. 0.30.2</a><a href="reference/rat-widget.html">rat-widget — v. 3.2.1</a><a href="reference/rat-theme4.html">rat-theme4 — v. 4.5.3</a><a href="./reference/os-functions.html">OS functions</a><a href="plugins/index.html">Level 3 plugin development</a></div><div class="dep">Ratatui 0.30.2<br/>ratatui-core 0.1.2<br/>rat-widget 3.2.1<br/>rat-theme4 4.5.3<br/>rat-salsa 4.0.3<br/></div></aside><main><nav class="breadcrumb"><a href="index.html">Documentation</a></nav><h1>What is Tetelestui?</h1><p class="lead">Tetelestui is a schema-driven terminal UI engine. Describe a terminal application using JSON, YAML or HJSON, and the executable handles drawing, persistent widget state, keyboard/mouse input and action execution.</p><h2>What it does</h2><p>Build interactive menus, forms, tables and selection dialogs. Launch Tetelestui from a shell or another program, and return JSON data or save it to a file. You can also extend it with your own widgets and actions written in Rust.</p><h2>How an application works</h2><p>A schema describes the widgets, their properties, layout, and what happens when the user presses a key or interacts with a widget. Data and interface state are stored separately. Expressions read those values, and actions change them.</p><h2>First application</h2><p>Save the following as <code>app.json</code>. It displays a text input and returns its bound value on Enter. Escape exits without a result.</p><pre><code class="language-json">{
+    "state": {"data": {"name": ""}},
+    "focus": {"initial": "name"},
+    "nodes": {
+        "name": {"type":"rwTextInput", "bind":"$/data/name", "focus":true},
+        "body": {
+            "type":"rLayout",
+            "props":{"direction":"vertical", "constraints":["len:3", "fill"]},
+            "children":[
+                {"ref":"name"},
+                {"type":"rParagraph", "props":{"text":"Enter = confirm; Esc = quit"}}
+            ]
+        }
+    },
+    "layers":[{"id":"body"}],
+    "on": {
+        "key:enter":[{"action":"event.prevent_default"}, "return"],
+        "key:escape":"quit"
+    }
+}</code></pre><pre><code class="language-bash">tetelestui app.json</code></pre><p>Example returned value: <code>{"name":"Alice"}</code>. Use <code>--out=result.json</code> to keep output in a file. The current executable supports JSON, YAML and HJSON input, not an embedded scripting language.</p><h2>Where to go next</h2><p>Read <a href="basics/index.html">The Basics</a> to build an application, or use the <a href="reference/index.html">Reference</a> to look up syntax and parameters.</p><h2>Run without arguments</h2><p>Save your schema as <code>tetelestui.json</code> or <code>schema.json</code> in the working directory and run <code>tetelestui</code>. See <a href="basics/index.html#launch">schema discovery and other invocation methods</a>.</p><h2>Extending Tetelestui</h2><p><a href="plugins/index.html">Develop a Level 3 plugin</a> to register a custom Rust widget or action and load it with the existing executable.</p><h2>Installation and examples</h2><p><a href="basics/installation.html">Install or build the executable</a> and browse the <a href="basics/examples.html">complete application examples</a>. For integration with an existing application, see <a href="basics/integration.html">data files and calling Tetelestui</a>.</p><footer>Tetelestui 1.0.0-rc.1</footer></main></div><script src="search.js"></script></body></html>
+

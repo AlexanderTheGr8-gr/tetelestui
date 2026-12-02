@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>The Basics — Tetelestui</title><link href="../style.css" rel="stylesheet"/></head><body data-base="../"><header><a class="brand" href="../index.html">Tetelestui</a><div class="links"><a href="../index.html">Getting started</a><a href="index.html">The Basics</a><a href="../reference/index.html">Reference</a></div><div class="version">Tetelestui 1.0.0-rc.1</div></header><div class="layout"><aside><label for="search">Search reference</label><input autocomplete="off" id="search" placeholder="e.g. $map or Style" type="search"/><div aria-live="polite" id="search-results"></div><h2>Documentation</h2><div class="side-links"><a href="../index.html">Getting started</a><a aria-current="page" class="current" href="../basics/index.html">The Basics</a><a href="../reference/index.html">Reference</a><a href="../reference/core.html">Core schema</a><a href="../reference/types.html">Value types</a><a href="../reference/expressions.html">Expressions</a><a href="../reference/actions.html">Actions</a><a href="../reference/ratatui.html">Ratatui — v. 0.30.2</a><a href="../reference/rat-widget.html">rat-widget — v. 3.2.1</a><a href="../reference/rat-theme4.html">rat-theme4 — v. 4.5.3</a><a href="../reference/os-functions.html">OS functions</a><a href="../plugins/index.html">Level 3 plugin development</a></div><div class="dep">Ratatui 0.30.2<br/>ratatui-core 0.1.2<br/>rat-widget 3.2.1<br/>rat-theme4 4.5.3<br/>rat-salsa 4.0.3<br/></div></aside><main><nav class="breadcrumb"><a href="../index.html">Documentation</a></nav><h1>The Basics</h1><h2>1. Schema document</h2><p>Start with a single root element. Use a layered document when a more complex application needs named nodes, popup destinations or responsive alternatives.</p><pre><code class="language-json">{"type":"rParagraph", "id":"hello", "props":{"text":"Hello, world!"}, "on":{"key:escape":"quit"}}</code></pre><p>Run this schema in the CLI. The paragraph renders text; the document-level escape handler exits. The <code>props</code> object holds real widget properties, not global engine options.</p><p>See <a href="../reference/schema.html">Schema document</a> for precise fields and <a href="../reference/rParagraph.html">rParagraph</a> for its accepted properties.</p><h2>2. State and bindings</h2><p>Use <code>state.data</code> for values the application should return. Bind an input to a path such as <code>$/data/name</code>. Use <code>state.widgets</code> for temporary UI values that should not be returned. Read <a href="../reference/state-path.html">state paths</a>, <a href="../reference/rwTextInput.html">rwTextInput</a> and the <a href="../index.html">first application</a> for a complete example.</p><h2 id="launch">3. Starting an application</h2>
+<p>Save a schema as <code>tetelestui.json</code> (or <code>schema.json</code>) in your current working directory. Run the executable without parameters:</p><pre><code>tetelestui</code></pre>
+<p>Supported extensions are <code>json</code>, <code>yaml</code>, <code>yml</code> and <code>hjson</code>. Without an explicit file or environment override, Tetelestui searches the working directory, then <code>$XDG_CONFIG_HOME/tetelestui</code> (or <code>$HOME/.config/tetelestui</code>), then its executable directory. Within each, <code>tetelestui.*</code> precedes <code>schema.*</code>, and extensions are tried in the order above. An arbitrary filename such as app.json requires <code>tetelestui app.json</code>.</p>
+<p>An explicit schema path takes precedence over <code>TETELESTUI_SCHEMA_PATH</code> and then inline <code>TETELESTUI_SCHEMA</code>. Use <code>--out=result.json</code> to write the returned JSON to a file. See <a href="../reference/schema.html">Schema document</a>, <a href="../reference/return.html">return</a> and <a href="../reference/quit.html">quit</a>.</p>
+<h2 id="nodes">4. Nodes and layout</h2><p>Give a widget an ID when another part of the schema needs to target it. Use a named node and a <code>ref</code> to place it once in the active tree. Containers arrange their children; a vertical layout can allocate fixed lines and a flexible remaining area.</p><pre><code class="language-json">{
+    "type": "rLayout",
+    "props": {
+        "direction": "vertical",
+        "constraints": ["length:1", "min:1"],
+        "spacing": 0
+    },
+    "children": [
+        {"type":"rParagraph", "props":{"text":"Title"}},
+        {"type":"rParagraph", "props":{"text":"Body"}}
+    ]
+}</code></pre><p>See <a href="../reference/schema.html">Schema document</a>, <a href="../reference/node_id.html">node_id</a> and <a href="../reference/ratatui.html">Ratatui widgets</a>.</p>
+<p>Choose controls from the <a href="../reference/ratatui.html">Ratatui widget reference</a> and the <a href="../reference/rat-widget.html">rat-widget reference</a>. Each widget page describes its properties, supported builder calls, native state and binding behavior where applicable.</p><h2 id="expressions">5. Expressions and state</h2><p>Widget properties can read state using <code>$/data/name</code>. The <code>$if</code> operator chooses a value; <code>$map</code> and <code>$filter</code> transform or filter arrays without executing an action.</p><pre><code class="language-json">{"$if":["$/data/recursive", "[x] Recursive", "[ ] Recursive"]}</code></pre><p>See <a href="../reference/state-path.html">State paths</a>, <a href="../reference/expr-if.html">$if</a>, <a href="../reference/map.html">$map</a>, <a href="../reference/expr-filter.html">$filter</a> and <a href="../reference/expressions.html">all expressions</a>.</p>
+<h2 id="focus">6. Focus and keyboard events</h2><p>Focusable widgets accept keyboard input. Set <code>focus.initial</code> to an element ID. Tab and Shift+Tab navigate eligible focusable elements within the active group; F6 and Shift+F6 switch groups. A widget can bind local events in <code>on</code>, and the application can bind global events in <code>on_global</code>. Use <code>event.prevent_default</code> to replace a key's usual behavior.</p><pre><code class="language-json">{
+    "on_global": {
+        "key:escape": "quit",
+        "key:enter": [
+            {"action":"event.prevent_default"},
+            "return"
+        ]
+    }
+}</code></pre><p>See <a href="../reference/focus-groups.html">focus groups</a>, <a href="../reference/events.html">events</a>, <a href="../reference/focus.html">focus</a>, <a href="../reference/focus_next.html">focus_next</a>, <a href="../reference/event.prevent_default.html">event.prevent_default</a> and <a href="../reference/emit.html">emit</a>.</p>
+<h2 id="actions">7. Actions and macros</h2><p>An action runs in response to an event. Use an array to run multiple actions, or name the sequence in <code>actions</code> and invoke it by name. Delay pauses the action sequence, not the interface.</p><pre><code class="language-json">{
+    "actions": {
+        "flash": [
+            {"action":"set", "target":"$/data/status", "value":"Working"},
+            {"action":"delay", "ms":500},
+            {"action":"set", "target":"$/data/status", "value":"Ready"}
+        ]
+    },
+    "on_global": {"key:f2":"flash"}
+}</code></pre><p>See <a href="../reference/actions.html">Actions</a>, <a href="../reference/action-macros.html">named action macros</a>, <a href="../reference/set.html">set</a>, <a href="../reference/delay.html">delay</a> and <a href="../reference/log.html">log</a>.</p>
+<h2 id="layers">8. Layers and popup surfaces</h2><p>A layer renders one root in order over previous layers. A secondary widget surface, such as a choice popup, can target another layer without creating a separate widget identity. Focus groups with trap_focus restrict focus to the modal subtree; layers themselves only determine paint order. Use breakpoints to select a different arrangement when terminal dimensions change.</p><p>See <a href="../reference/breakpoints.html">breakpoints</a>, <a href="../reference/layers.html">Layers</a>, <a href="../reference/ySurfaceRef.html">secondary surfaces</a>, <a href="../reference/schema.html">Schema document</a>, <a href="../reference/layer.show.html">layer.show</a>, <a href="../reference/layer.hide.html">layer.hide</a> and <a href="../reference/layer.toggle.html">layer.toggle</a>.</p>
+<p>For child layouts, see <a href="../reference/rLayout.html">rLayout</a>, <a href="../reference/Constraint.html">constraints</a>, <a href="../reference/rBlock.html">rBlock</a>, <a href="../reference/yOverlay.html">yOverlay</a>, <a href="../reference/yAbsolute.html">yAbsolute</a>, <a href="../reference/yMargin.html">yMargin</a> and <a href="../reference/layouts.html">reusable layouts</a>. Use <a href="../reference/yRef.html">yRef</a> to place an existing logical node.</p><h2 id="style">9. Styles and themes</h2><p>Set foreground, background and text modifiers in a <code>Style</code> object. Use a theme to share named styles across widgets. See <a href="../reference/Style.html">Style</a>, <a href="../reference/Color.html">Color</a>, <a href="../reference/theme.html">theme</a> and <a href="../reference/app.html">application metadata and Help</a>.</p><pre><code class="language-json">{
+    "theme": {
+        "engine": "rat-theme4",
+        "palette": "Imperial",
+        "style": {
+            "strong": {
+                "base": "title",
+                "bold": true
+            }
+        }
+    },
+    "type": "rParagraph",
+    "id": "sample",
+    "props": {
+        "text": "Header",
+        "style": "$style.strong"
+    },
+    "on_global": {
+        "key:escape": "quit"
+    }
+}</code></pre><p>See <a href="../reference/theme-palette-styles.html">palette style names</a>, <a href="../reference/theme-style.html">concrete styles</a>, <a href="../reference/theme-bundles.html">widget bundles</a> and <a href="../reference/theme-precedence.html">merge precedence</a>.</p>
+<h2 id="os">10. Working with files and the OS</h2><p>To read files from a schema, run a function in <code>app.ready</code>. No special launcher is required. An I/O action runs asynchronously and stores the returned data. Bind a table's data property to that state path.</p><pre><code class="language-json">{
+    "on_global": {
+        "app.ready": {
+            "$fs.list": {
+                "path":".",
+                "into":"$/widgets/files",
+                "result":"$/widgets/scan"
+            }
+        }
+    }
+}</code></pre><p>Launch with <code>tetelestui</code> using a default schema filename, or supply a schema path. Declare needed sensitive operations through <a href="../reference/permissions.html">app.permissions</a>; basic file metadata needs no grant. See the <a href="../reference/permissions.html">permission categories</a>, <a href="../reference/os-linux.html">Linux reference</a> and <a href="../reference/os-windows.html">Windows reference</a>. See <a href="../reference/os-functions.html">OS functions</a>, <a href="../reference/fn-fs.list.html">$fs.list</a>, <a href="../reference/OsResult.html">OsResult</a>, <a href="../reference/fn-effect.html">$effect</a> and <a href="../reference/yAdvancedTable.html">yAdvancedTable</a>.</p><h2 id="plugins">11. Extensions</h2><p>Use a compiled plugin to add custom widgets or actions. Install it in the working directory’s <code>plugins/</code> folder. See <a href="../plugins/index.html">Level 3 plugin development</a> for compatible builds and installation.</p><h2 id="compact-schema">Compact schema syntax</h2><p>Shorten repetitive schemas with <a href="../reference/state-path.html#aliases">path aliases</a>, <a href="../reference/set.html">compact and batched assignments</a>, <a href="../reference/events.html#groups">guarded event groups</a>, <a href="../reference/events.html#multiple-events">multi-key bindings</a> (whitespace only, including explicit groups such as <code>key:[enter space]</code>), <a href="../reference/expr-switch.html">$switch</a>, <a href="../reference/expr-if.html">optional conditional fallbacks</a> and <a href="../reference/expr-format_1.html">direct interpolation</a>. The standalone ownership picker uses these features together.</p><h2 id="more-guides">Further basics</h2><ul><li><a href="installation.html">Installation, CLI and schema discovery</a></li><li><a href="integration.html">Data files and calling Tetelestui</a></li><li><a href="examples.html">Application examples</a></li></ul><footer>Tetelestui 1.0.0-rc.1</footer></main></div><script src="../search.js"></script></body></html>
+

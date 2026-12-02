@@ -1,0 +1,40 @@
+{
+  "type": "rwNumberInput",
+  "id": "amount_input",
+  "state": {
+    "pattern": "####0.00",
+    "value": 42.5,
+    "default_cursor": true
+  },
+  "props": {
+    "compact": false,
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "select_style": {
+      "fg": "black",
+      "bg": "yellow"
+    },
+    "invalid_style": {
+      "fg": "red",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget NumberInput ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

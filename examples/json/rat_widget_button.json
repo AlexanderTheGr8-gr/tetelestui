@@ -1,0 +1,41 @@
+{
+  "type": "rwButton",
+  "id": "save_button",
+  "state": {
+    "focused": true
+  },
+  "props": {
+    "label": "Save",
+    "alignment": "center",
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "green",
+      "bold": true
+    },
+    "armed_style": {
+      "fg": "black",
+      "bg": "yellow",
+      "bold": true
+    },
+    "hover_style": {
+      "fg": "black",
+      "bg": "cyan"
+    },
+    "armed_delay_ms": 80,
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Button ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "green"
+        }
+      }
+    }
+  }
+}

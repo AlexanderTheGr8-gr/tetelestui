@@ -1,0 +1,132 @@
+{
+  "type": "rBlock",
+  "id": "root_block",
+  "props": {
+    "constructor": "bordered",
+    "title": {
+      "spans": [
+        {
+          "content": " tetelestui ",
+          "style": {
+            "fg": "cyan",
+            "bold": true
+          }
+        },
+        {
+          "content": "Block + Line + Span tree",
+          "style": {
+            "fg": "yellow"
+          }
+        }
+      ],
+      "alignment": "center"
+    },
+    "title_alignment": "center",
+    "border_type": "rounded",
+    "border_style": {
+      "fg": "cyan"
+    },
+    "padding": {
+      "horizontal": 2,
+      "vertical": 1
+    }
+  },
+  "children": [
+    {
+      "type": "rLine",
+      "id": "line_1",
+      "props": {
+        "alignment": "left"
+      },
+      "children": [
+        {
+          "type": "rSpan",
+          "props": {
+            "content": "Name: ",
+            "style": {
+              "fg": "white",
+              "bold": true
+            }
+          }
+        },
+        {
+          "type": "rSpan",
+          "props": {
+            "content": "Alex",
+            "style": {
+              "fg": "light_green"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rLine",
+      "id": "line_2",
+      "props": {
+        "alignment": "left"
+      },
+      "children": [
+        {
+          "type": "rSpan",
+          "props": {
+            "content": "Status: ",
+            "style": {
+              "fg": "white",
+              "bold": true
+            }
+          }
+        },
+        {
+          "type": "rSpan",
+          "props": {
+            "content": "schema children rendered inside Block::inner()",
+            "style": {
+              "fg": "cyan"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rLine",
+      "id": "line_3",
+      "props": {
+        "spans": [
+          {
+            "content": "This line uses normal Line.props.spans instead of children. ",
+            "style": {
+              "fg": "gray"
+            }
+          },
+          {
+            "content": "Both forms are normalized by the example runtime.",
+            "style": {
+              "fg": "yellow",
+              "italic": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "rLine",
+      "id": "line_4",
+      "props": {
+        "alignment": "center"
+      },
+      "children": [
+        {
+          "type": "rSpan",
+          "props": {
+            "content": "Press q to quit",
+            "style": {
+              "fg": "magenta",
+              "bold": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

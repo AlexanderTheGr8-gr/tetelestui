@@ -1,0 +1,86 @@
+{
+  "id": "app",
+  "focus": {
+    "initial": "name_input"
+  },
+  "layers": [
+    {
+      "id": "body",
+      "root": "main"
+    },
+    {
+      "id": "popup",
+      "root": "help_popup"
+    }
+  ],
+  "children": [
+    {
+      "type": "rLayout",
+      "id": "main",
+      "children": [
+        {
+          "type": "rwTextInput",
+          "id": "name_input",
+          "focus": {
+            "enabled": true,
+            "order": 10,
+            "group": "form"
+          },
+          "props": {
+            "text": "Alexandros"
+          }
+        },
+        {
+          "type": "rwTextInput",
+          "id": "email_input",
+          "focus": {
+            "enabled": true,
+            "order": 20,
+            "group": "form"
+          },
+          "props": {
+            "text": "alexandros@example.com"
+          }
+        },
+        {
+          "type": "rwButton",
+          "id": "submit_button",
+          "focus": {
+            "enabled": true,
+            "order": 30,
+            "group": "form"
+          },
+          "props": {
+            "text": "Submit"
+          }
+        }
+      ],
+      "props": {
+        "direction": "vertical"
+      }
+    },
+    {
+      "type": "rwPopup",
+      "id": "help_popup",
+      "focus": {
+        "enabled": true,
+        "order": 1,
+        "group": "popup"
+      },
+      "children": [
+        {
+          "type": "rwButton",
+          "id": "close_help",
+          "focus": {
+            "enabled": true,
+            "order": 2,
+            "group": "popup"
+          },
+          "props": {
+            "text": "Close"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "rwTextInput",
+  "id": "name_input",
+  "focused": true,
+  "state": {
+    "value": "edit me"
+  },
+  "props": {
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "focus_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "select_style": {
+      "fg": "black",
+      "bg": "yellow"
+    },
+    "invalid_style": {
+      "fg": "red",
+      "bold": true
+    },
+    "cursor_style": {
+      "fg": "black",
+      "bg": "white"
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget TextInput ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "from": "source",
+    "to": "root",
+    "path": "/srv/projects/site-a/public/index.php"
+  },
+  {
+    "from": "backup",
+    "to": "root",
+    "path": "/srv/projects/site-a/storage/very-long-backup-filename-2026-10-15.tar.gz"
+  },
+  {
+    "from": "config",
+    "to": "root",
+    "path": "/etc/nginx/sites-available/example.conf"
+  },
+  {
+    "from": "log",
+    "to": "root",
+    "path": "/var/log/tetelestui/runtime.log"
+  },
+  {
+    "from": "document",
+    "to": "root",
+    "path": "/home/alice/Documents/notes.txt"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "type": "rwSplitter",
+  "id": "demo_splitter",
+  "state": {
+    "focused": true,
+    "area_lengths": [
+      24,
+      34,
+      24
+    ],
+    "focus_marker": 0
+  },
+  "props": {
+    "direction": "horizontal",
+    "constraints": [
+      "length:24",
+      "fill",
+      "length:24"
+    ],
+    "split_type": "full_plain",
+    "resize": "full",
+    "mark_offset": 2,
+    "mark_0": "▲",
+    "mark_1": "▼",
+    "style": {
+      "fg": "dark_gray"
+    },
+    "arrow_style": {
+      "fg": "yellow",
+      "bold": true
+    },
+    "drag_style": {
+      "fg": "black",
+      "bg": "cyan",
+      "bold": true
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget Split ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,601 @@
+{
+  "version": 1,
+  "app": {
+    "title": "Focus groups + trapping modal"
+  },
+  "focus": {
+    "initial": "left_1",
+    "groups": [
+      {
+        "id": "left",
+        "order": 10
+      },
+      {
+        "id": "right",
+        "order": 20
+      },
+      {
+        "id": "modal",
+        "order": 30,
+        "trap_focus": true
+      }
+    ]
+  },
+  "state": {
+    "data": {
+      "left_1": "One",
+      "left_2": "One",
+      "left_3": "One",
+      "right_1": "One",
+      "right_2": "One",
+      "right_3": "One",
+      "modal_1": "Accept",
+      "modal_2": "Cancel"
+    },
+    "widgets": {
+      "demo_modal": {
+        "open": false
+      }
+    }
+  },
+  "theme": {
+    "style": {
+      "normal": {
+        "fg": "white",
+        "bg": "reset"
+      },
+      "focus": {
+        "fg": "black",
+        "bg": "cyan",
+        "bold": true
+      },
+      "selected": {
+        "fg": "black",
+        "bg": "yellow",
+        "bold": true
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "root": "base_panel"
+    },
+    {
+      "id": "modal",
+      "root": "modal_margin",
+      "visible": "$/widgets/demo_modal/open"
+    },
+    {
+      "id": "choice_popup",
+      "root": false,
+      "surface_order": "activation"
+    }
+  ],
+  "actions": {
+    "openModal": [
+      {
+        "action": "set",
+        "path": "$/widgets/demo_modal/open",
+        "value": true
+      },
+      {
+        "action": "focus",
+        "target": "modal_1"
+      }
+    ],
+    "closeModal": [
+      {
+        "action": "set",
+        "path": "$/widgets/demo_modal/open",
+        "value": false
+      }
+    ]
+  },
+  "on": {
+    "key:f2": {
+      "action": "openModal"
+    },
+    "key:escape": {
+      "action": "closeModal"
+    },
+    "key:q": "quit",
+    "key:ctrl+c": "quit"
+  },
+  "nodes": {
+    "base_panel": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": "Focus groups | F6/Shift+F6 switch | F2 modal | Esc close | q quit"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "constraints": [
+              "len:2",
+              "fill",
+              "len:2"
+            ],
+            "spacing": 1,
+            "margin": 1
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": {
+                  "$format_0": [
+                    "Current focused widget: {{id}}",
+                    {
+                      "id": "$/runtime/focused"
+                    }
+                  ]
+                },
+                "style": "$style.normal"
+              }
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "horizontal",
+                "constraints": [
+                  "50%",
+                  "50%"
+                ],
+                "spacing": 1
+              },
+              "children": [
+                {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " LEFT focus group "
+                  },
+                  "children": [
+                    {
+                      "type": "rLayout",
+                      "props": {
+                        "direction": "vertical",
+                        "constraints": [
+                          "len:3",
+                          "len:3",
+                          "len:3",
+                          "fill"
+                        ],
+                        "spacing": 1,
+                        "margin": 1
+                      },
+                      "children": [
+                        {
+                          "type": "rwChoice",
+                          "id": "left_1",
+                          "focus": {
+                            "enabled": true,
+                            "group": "left",
+                            "order": 10
+                          },
+                          "bind": "$/data/left_1",
+                          "surfaces": {
+                            "popup": "choice_popup"
+                          },
+                          "props": {
+                            "items": [
+                              {
+                                "value": "One",
+                                "label": "One"
+                              },
+                              {
+                                "value": "Two",
+                                "label": "Two"
+                              },
+                              {
+                                "value": "Three",
+                                "label": "Three"
+                              }
+                            ],
+                            "popup_len": 4,
+                            "style": "$style.normal",
+                            "focus_style": "$style.focus",
+                            "select_style": "$style.selected",
+                            "popup_style": "$style.normal",
+                            "block": {
+                              "type": "rBlock",
+                              "props": {
+                                "constructor": "bordered",
+                                "title": "LEFT / left_1"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "rwChoice",
+                          "id": "left_2",
+                          "focus": {
+                            "enabled": true,
+                            "group": "left",
+                            "order": 20
+                          },
+                          "bind": "$/data/left_2",
+                          "surfaces": {
+                            "popup": "choice_popup"
+                          },
+                          "props": {
+                            "items": [
+                              {
+                                "value": "One",
+                                "label": "One"
+                              },
+                              {
+                                "value": "Two",
+                                "label": "Two"
+                              },
+                              {
+                                "value": "Three",
+                                "label": "Three"
+                              }
+                            ],
+                            "popup_len": 4,
+                            "style": "$style.normal",
+                            "focus_style": "$style.focus",
+                            "select_style": "$style.selected",
+                            "popup_style": "$style.normal",
+                            "block": {
+                              "type": "rBlock",
+                              "props": {
+                                "constructor": "bordered",
+                                "title": "LEFT / left_2"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "rwChoice",
+                          "id": "left_3",
+                          "focus": {
+                            "enabled": true,
+                            "group": "left",
+                            "order": 30
+                          },
+                          "bind": "$/data/left_3",
+                          "surfaces": {
+                            "popup": "choice_popup"
+                          },
+                          "props": {
+                            "items": [
+                              {
+                                "value": "One",
+                                "label": "One"
+                              },
+                              {
+                                "value": "Two",
+                                "label": "Two"
+                              },
+                              {
+                                "value": "Three",
+                                "label": "Three"
+                              }
+                            ],
+                            "popup_len": 4,
+                            "style": "$style.normal",
+                            "focus_style": "$style.focus",
+                            "select_style": "$style.selected",
+                            "popup_style": "$style.normal",
+                            "block": {
+                              "type": "rBlock",
+                              "props": {
+                                "constructor": "bordered",
+                                "title": "LEFT / left_3"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "rParagraph",
+                          "props": {
+                            "text": "Tab: within group | F6: next group",
+                            "style": "$style.normal"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rBlock",
+                  "props": {
+                    "constructor": "bordered",
+                    "title": " RIGHT focus group "
+                  },
+                  "children": [
+                    {
+                      "type": "rLayout",
+                      "props": {
+                        "direction": "vertical",
+                        "constraints": [
+                          "len:3",
+                          "len:3",
+                          "len:3",
+                          "fill"
+                        ],
+                        "spacing": 1,
+                        "margin": 1
+                      },
+                      "children": [
+                        {
+                          "type": "rwChoice",
+                          "id": "right_1",
+                          "focus": {
+                            "enabled": true,
+                            "group": "right",
+                            "order": 10
+                          },
+                          "bind": "$/data/right_1",
+                          "surfaces": {
+                            "popup": "choice_popup"
+                          },
+                          "props": {
+                            "items": [
+                              {
+                                "value": "One",
+                                "label": "One"
+                              },
+                              {
+                                "value": "Two",
+                                "label": "Two"
+                              },
+                              {
+                                "value": "Three",
+                                "label": "Three"
+                              }
+                            ],
+                            "popup_len": 4,
+                            "style": "$style.normal",
+                            "focus_style": "$style.focus",
+                            "select_style": "$style.selected",
+                            "popup_style": "$style.normal",
+                            "block": {
+                              "type": "rBlock",
+                              "props": {
+                                "constructor": "bordered",
+                                "title": "RIGHT / right_1"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "rwChoice",
+                          "id": "right_2",
+                          "focus": {
+                            "enabled": true,
+                            "group": "right",
+                            "order": 20
+                          },
+                          "bind": "$/data/right_2",
+                          "surfaces": {
+                            "popup": "choice_popup"
+                          },
+                          "props": {
+                            "items": [
+                              {
+                                "value": "One",
+                                "label": "One"
+                              },
+                              {
+                                "value": "Two",
+                                "label": "Two"
+                              },
+                              {
+                                "value": "Three",
+                                "label": "Three"
+                              }
+                            ],
+                            "popup_len": 4,
+                            "style": "$style.normal",
+                            "focus_style": "$style.focus",
+                            "select_style": "$style.selected",
+                            "popup_style": "$style.normal",
+                            "block": {
+                              "type": "rBlock",
+                              "props": {
+                                "constructor": "bordered",
+                                "title": "RIGHT / right_2"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "rwChoice",
+                          "id": "right_3",
+                          "focus": {
+                            "enabled": true,
+                            "group": "right",
+                            "order": 30
+                          },
+                          "bind": "$/data/right_3",
+                          "surfaces": {
+                            "popup": "choice_popup"
+                          },
+                          "props": {
+                            "items": [
+                              {
+                                "value": "One",
+                                "label": "One"
+                              },
+                              {
+                                "value": "Two",
+                                "label": "Two"
+                              },
+                              {
+                                "value": "Three",
+                                "label": "Three"
+                              }
+                            ],
+                            "popup_len": 4,
+                            "style": "$style.normal",
+                            "focus_style": "$style.focus",
+                            "select_style": "$style.selected",
+                            "popup_style": "$style.normal",
+                            "block": {
+                              "type": "rBlock",
+                              "props": {
+                                "constructor": "bordered",
+                                "title": "RIGHT / right_3"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "rParagraph",
+                          "props": {
+                            "text": "Tab: within group | F6: next group",
+                            "style": "$style.normal"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "When modal opens, F6 and Shift+F6 cannot escape its focus trap.",
+                "style": "$style.normal"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "modal_margin": {
+      "type": "yMargin",
+      "props": {
+        "margin": 4
+      },
+      "children": [
+        {
+          "type": "rBlock",
+          "id": "modal_box",
+          "focus": {
+            "enabled": false,
+            "group": "modal"
+          },
+          "props": {
+            "constructor": "bordered",
+            "title": " MODAL: Tab stays here; F6 cannot reach left/right. Esc closes. "
+          },
+          "children": [
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "vertical",
+                "margin": 2,
+                "spacing": 1,
+                "constraints": [
+                  "len:2",
+                  "len:3",
+                  "len:3",
+                  "fill"
+                ]
+              },
+              "children": [
+                {
+                  "type": "rParagraph",
+                  "props": {
+                    "text": "TRAPPED focus group: modal",
+                    "style": "$style.focus"
+                  }
+                },
+                {
+                  "type": "rwChoice",
+                  "id": "modal_1",
+                  "focus": {
+                    "enabled": true,
+                    "group": "modal",
+                    "order": 10
+                  },
+                  "bind": "$/data/modal_1",
+                  "surfaces": {
+                    "popup": "choice_popup"
+                  },
+                  "props": {
+                    "items": [
+                      {
+                        "value": "Accept",
+                        "label": "Accept"
+                      },
+                      {
+                        "value": "Later",
+                        "label": "Later"
+                      }
+                    ],
+                    "popup_len": 4,
+                    "style": "$style.normal",
+                    "focus_style": "$style.focus",
+                    "select_style": "$style.selected",
+                    "popup_style": "$style.normal",
+                    "block": {
+                      "type": "rBlock",
+                      "props": {
+                        "constructor": "bordered",
+                        "title": "MODAL / modal_1"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "rwChoice",
+                  "id": "modal_2",
+                  "focus": {
+                    "enabled": true,
+                    "group": "modal",
+                    "order": 20
+                  },
+                  "bind": "$/data/modal_2",
+                  "surfaces": {
+                    "popup": "choice_popup"
+                  },
+                  "props": {
+                    "items": [
+                      {
+                        "value": "Cancel",
+                        "label": "Cancel"
+                      },
+                      {
+                        "value": "Back",
+                        "label": "Back"
+                      }
+                    ],
+                    "popup_len": 4,
+                    "style": "$style.normal",
+                    "focus_style": "$style.focus",
+                    "select_style": "$style.selected",
+                    "popup_style": "$style.normal",
+                    "block": {
+                      "type": "rBlock",
+                      "props": {
+                        "constructor": "bordered",
+                        "title": "MODAL / modal_2"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "rParagraph",
+                  "props": {
+                    "text": "Use Esc to close the modal.",
+                    "style": "$style.normal"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

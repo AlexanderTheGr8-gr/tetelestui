@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "app": {
+    "title": "Delayed animation (5 seconds)"
+  },
+  "state": {
+    "data": {
+      "x": 0,
+      "choice": "Hello"
+    }
+  },
+  "focus": {
+    "initial": "moving_choice"
+  },
+  "theme": {
+    "style": {
+      "normal": {
+        "fg": "white",
+        "bg": "reset"
+      },
+      "focus": {
+        "fg": "black",
+        "bg": "cyan",
+        "bold": true
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "root": "root"
+    },
+    {
+      "id": "popups",
+      "root": false
+    }
+  ],
+  "on": {
+    "key:f5": {
+      "action": "startMotion"
+    },
+    "key:r": {
+      "action": "set",
+      "path": "$/data/x",
+      "value": 0
+    },
+    "key:q": "quit",
+    "key:ctrl+c": "quit"
+  },
+  "actions": {
+    "startMotion": [
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 0
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 3
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 6
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 9
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 12
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 15
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 18
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 21
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 24
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 27
+      },
+      {
+        "action": "delay",
+        "ms": 500
+      },
+      {
+        "action": "set",
+        "path": "$/data/x",
+        "value": 30
+      }
+    ]
+  },
+  "nodes": {
+    "root": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": "F5 start 5-second animation | R reset | q quit"
+      },
+      "children": [
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "constraints": [
+              "len:2",
+              "len:4",
+              "len:3",
+              "fill"
+            ],
+            "spacing": 1,
+            "margin": 1
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "F5 => 10 delayed steps, 500 ms each, +3 columns.",
+                "style": "$style.normal"
+              }
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "horizontal",
+                "spacing": 0,
+                "constraints": [
+                  {
+                    "length": "$/data/x"
+                  },
+                  "len:20",
+                  "fill:1"
+                ]
+              },
+              "children": [
+                {
+                  "type": "rParagraph",
+                  "props": {
+                    "text": "",
+                    "style": "$style.normal"
+                  }
+                },
+                {
+                  "type": "rwChoice",
+                  "id": "moving_choice",
+                  "bind": "$/data/choice",
+                  "focus": {
+                    "enabled": true,
+                    "order": 10
+                  },
+                  "surfaces": {
+                    "popup": "popups"
+                  },
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Hello",
+                        "value": "Hello"
+                      },
+                      {
+                        "label": "World",
+                        "value": "World"
+                      }
+                    ],
+                    "style": "$style.normal",
+                    "focus_style": "$style.focus",
+                    "popup_len": 2,
+                    "popup_style": "$style.normal"
+                  }
+                },
+                {
+                  "type": "rParagraph",
+                  "props": {
+                    "text": "",
+                    "style": "$style.normal"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": {
+                  "$format_0": [
+                    "Offset: {{x}} / 30 columns",
+                    {
+                      "x": "$/data/x"
+                    }
+                  ]
+                },
+                "style": "$style.normal"
+              }
+            },
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "Space opens Choice; no extra Rust widget or external timer is needed.\nUse an 80-column terminal to see all 30 positions.",
+                "style": "$style.normal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

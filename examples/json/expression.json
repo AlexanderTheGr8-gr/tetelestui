@@ -1,0 +1,84 @@
+{
+  "state": {
+    "data": {
+      "user": "Ada",
+      "page": "7"
+    },
+    "widgets": {
+      "sidebar": {
+        "open": true,
+        "child_count": 3
+      }
+    },
+    "runtime": {
+      "focused": null
+    }
+  },
+  "examples": [
+    {
+      "label": "shorthand get",
+      "expr": "$/data/user"
+    },
+    {
+      "label": "shorthand not",
+      "expr": {
+        "$ne": [
+          "$/runtime/focused",
+          "name"
+        ]
+      }
+    },
+    {
+      "label": "explicit get",
+      "expr": {
+        "$state": "/widgets/sidebar/open"
+      }
+    },
+    {
+      "label": "compare",
+      "expr": {
+        "$gt": [
+          "$/widgets/sidebar/child_count",
+          0
+        ]
+      }
+    },
+    {
+      "label": "format",
+      "expr": {
+        "$format_0": [
+          "Current user: {{v0}}",
+          {
+            "v0": "$/data/user"
+          }
+        ]
+      }
+    },
+    {
+      "label": "conditional",
+      "expr": {
+        "$if": [
+          "$/widgets/sidebar/open",
+          "expanded",
+          "collapsed"
+        ]
+      }
+    },
+    {
+      "label": "literal object with nested expressions",
+      "expr": {
+        "visible": "$/widgets/sidebar/open",
+        "enabled": {
+          "$not": "$!/widgets/sidebar/open"
+        },
+        "page": {
+          "$int": "$/data/page"
+        }
+      }
+    },
+    {
+      "label": "non-reserved dollar string stays literal",
+      "expr": "$style.input"
+    }
+  ]
+}

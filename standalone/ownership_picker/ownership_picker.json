@@ -1,0 +1,438 @@
+{
+    "version": 1,
+    "app": {
+        "title": "Change ownership",
+        "help": false,
+        "permissions": ["$fs.chown"]
+    },
+    "path_aliases": {"p": "$/widgets/picker", "w": "$/widgets"},
+    "state": {
+        "widgets": {
+            "picker": {
+                "user": {"id": null, "name": "Don't change"},
+                "group": {"id": null, "name": "Don't change"},
+                "recursive": false,
+                "selected_paths": [],
+                "result": null
+            },
+            "users": [{"value": {"id": null, "name": "Don't change"}, "label": "Don't change"}],
+            "groups": [{"value": {"id": null, "name": "Don't change"}, "label": "Don't change"}],
+            "ready": false,
+            "scan": null,
+            "rows": [],
+            "busy": false,
+            "screen": "ownership",
+            "ancestor_scan": null,
+            "message": ""
+        }
+    },
+    "focus": {"initial": "user"},
+    "layouts": {
+        "ownership_row": {
+            "type": "rLayout",
+            "props": {
+                "direction": "horizontal",
+                "constraints": ["length:6", "length:16", "fill"],
+                "spacing": 0
+            }
+        }
+    },
+    "theme": {
+        "styles": {
+            "rwChoice": {
+                "popup_len": 7,
+                "behave_focus": "open_on_focus_gained",
+                "focus_style": {"bg": "yellow", "fg": "black"},
+                "select_style": {"bg": "cyan", "fg": "black"},
+                "select_marker": ">"
+            }
+        }
+    },
+    "layers": [
+        {
+            "id": "ownership",
+            "root": "ownership_form",
+            "visible": {"$==": ["$@w/screen", "ownership"]}
+        },
+        {
+            "id": "scanning",
+            "root": "scanning_form",
+            "visible": {"$==": ["$@w/screen", "scanning"]}
+        },
+        {
+            "id": "notice",
+            "root": "notice_form",
+            "visible": {"$==": ["$@w/screen", "notice"]}
+        },
+        {
+            "id": "paths",
+            "root": "paths_form",
+            "visible": {"$==": ["$@w/screen", "paths"]}
+        },
+        {
+            "id": "popup",
+            "root": false,
+            "visible": {"$==": ["$@w/screen", "ownership"]},
+            "surface_order": "activation"
+        }
+    ],
+    "on_global": {
+        "app.ready": [
+            {"$fs.list": {"path": ".", "kind": "file", "hidden": true, "result": "$@w/scan", "job": "scan_owners", "on_error": "continue"}},
+            {
+                "$fs.list": {
+                    "path": ".",
+                    "direction": "up",
+                    "kind": "directory",
+                    "include_root": true,
+                    "hidden": true,
+                    "result": "$@w/ancestor_scan",
+                    "job": "scan_ancestors",
+                    "on_error": "continue"
+                }
+            },
+            {
+                "$?": [
+                    {"$&&": ["$@w/scan/ok", "$@w/ancestor_scan/ok"]},
+                    [
+                        {
+                            "action": "build_choices",
+                            "target": "$@w/users",
+                            "id_value": "$l_e/uid",
+                            "name_value": "$l_e/user"
+                        },
+                        {
+                            "action": "build_choices",
+                            "target": "$@w/groups",
+                            "id_value": "$l_e/gid",
+                            "name_value": "$l_e/group"
+                        },
+                        {"$set": {"$@w/ready": true, "$@w/scan": null, "$@w/ancestor_scan": null}}
+                    ],
+                    {"action": "show_notice", "message": "Could not scan available owners and groups. No ownership changes were made."}
+                ]
+            }
+        ],
+        "key:escape": ["event.prevent_default", "quit"]
+    },
+    "nodes": {
+        "ownership_form": {
+            "type": "rLayout",
+            "props": {
+                "direction": "vertical",
+                "constraints": ["length:2", "length:1", "length:1", "length:1"],
+                "flex": "start",
+                "spacing": 0
+            },
+            "children": [
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "wrap": true,
+                        "text": {
+                            "$switch": [
+                                ["$@w/ready", "Enter: Confirm, Esc: Quit, *: Toggle Recursive, ↑↓: Select value, Tab/Shift Tab: Focus"],
+                                ["$/runtime/jobs/scan_ancestors/progress", {"$format_1": "Scanning parent directories… Entries inspected: {{$/runtime/jobs/scan_ancestors/progress/completed}} | Esc: Quit"}],
+                                ["$/runtime/jobs/scan_ancestors/status", "Scanning parent directories… Esc: Quit"],
+                                ["$/runtime/jobs/scan_owners/progress", {"$format_1": "Scanning available owners… Entries inspected: {{$/runtime/jobs/scan_owners/progress/completed}} | Esc: Quit"}],
+                                [true, "Scanning available owners… Esc: Quit"]
+                            ]
+                        }
+                    }
+                },
+                {
+                    "layout": "ownership_row",
+                    "props": {"constraints": [
+                        "length:6",
+                        {"$int": {"$max": [16, {"$map": ["$@w/users", {"$len": {"$format_1": "{{$l_e/label}}    "}}]}]}},
+                        "fill"
+                    ]},
+                    "children": [
+                        {
+                            "type": "rParagraph",
+                            "props": {"text": "User"}
+                        },
+                        {
+                            "type": "rwChoice",
+                            "id": "user",
+                            "bind": "$@p/user",
+                            "focus": 10,
+                            "props": {"items": "$@w/users"}
+                        },
+                        {"type": "rFill"}
+                    ]
+                },
+                {
+                    "layout": "ownership_row",
+                    "props": {"constraints": [
+                        "length:6",
+                        {"$int": {"$max": [16, {"$map": ["$@w/groups", {"$len": {"$format_1": "{{$l_e/label}}    "}}]}]}},
+                        "fill"
+                    ]},
+                    "children": [
+                        {
+                            "type": "rParagraph",
+                            "props": {"text": "Group"}
+                        },
+                        {
+                            "type": "rwChoice",
+                            "id": "group",
+                            "bind": "$@p/group",
+                            "focus": 20,
+                            "props": {"items": "$@w/groups"}
+                        },
+                        {"type": "rFill"}
+                    ]
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": {"$?": ["$@p/recursive", "[x] Recursive", "[ ] Recursive"]}
+                    }
+                }
+            ],
+            "on": {
+                "key:enter": {"$?": ["$@w/ready", "scan_paths"]},
+                "key:[* shift+*]": "toggle_recursive"
+            }
+        },
+        "scanning_form": {
+            "type": "rLayout",
+            "props": {"direction": "vertical", "constraints": ["length:1", "length:2"], "flex": "start", "spacing": 0},
+            "children": [
+                {"type": "rParagraph", "props": {"text": "Esc: Cancel scan and quit"}},
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "wrap": true,
+                        "text": {
+                            "$?": [
+                                "$/runtime/jobs/scan_paths/progress",
+                                {"$format_1": "Scanning files… Entries inspected: {{$/runtime/jobs/scan_paths/progress/completed}}"},
+                                "Scanning files…"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "notice_form": {
+            "type": "rLayout",
+            "props": {"direction": "vertical", "constraints": ["length:1", "length:3", "length:1"], "flex": "start", "spacing": 0},
+            "children": [
+                {"type": "rParagraph", "props": {"text": "Enter / Esc: OK and quit"}},
+                {"type": "rParagraph", "props": {"text": "$@w/message", "wrap": true}},
+                {
+                    "type": "rLayout",
+                    "props": {"direction": "horizontal", "constraints": ["length:8", "fill"]},
+                    "children": [
+                        {
+                            "type": "rwButton",
+                            "id": "acknowledge",
+                            "focus": 10,
+                            "props": {"label": "OK", "focus_style": {"bg": "yellow", "fg": "black"}},
+                            "on": {"key:enter submit": "quit"}
+                        },
+                        {"type": "rFill"}
+                    ]
+                }
+            ]
+        },
+        "paths_form": {
+            "type": "rLayout",
+            "props": {
+                "direction": "vertical",
+                "constraints": ["length:2", "length:1", "length:1", "min:1"],
+                "spacing": 0
+            },
+            "children": [
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "wrap": true,
+                        "text": {
+                            "$switch": [
+                                ["$@w/busy", "Applying confirmed changes…  Esc: Cancel remaining"],
+                                [{"$!=": ["$@p/result", null]}, "Ownership changes failed or were incomplete. Esc: Quit"],
+                                [true, "Enter: Confirm | Esc: Quit | Space: Toggle+next | A/a: All/visible | I/i: Invert all/visible | Ctrl+Space: Range | ↑↓/PgUp/PgDn: Move | ←→: Scroll"]
+                            ]
+                        }
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {
+                        "text": {"$format_1": "User Group: {{$@p/user/name}} : {{$@p/group/name}}"}
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {"text": ""}
+                },
+                {
+                    "type": "yAdvancedTable",
+                    "id": "paths_table",
+                    "bind": "$@p/selected_paths",
+                    "focus": 10,
+                    "props": {
+                        "columns": [
+                            {"key": "owner", "title": "User Group", "width": "length:24", "scroll": false},
+                            {
+                                "key": "path",
+                                "title": "File",
+                                "width": {"fill": 1}
+                            }
+                        ],
+                        "data": "$@w/rows",
+                        "value_field": "path",
+                        "multiple": true,
+                        "selection": {
+                            "mode": "multi",
+                            "navigation": "cursor",
+                            "marker": "cursor",
+                            "cursor_prefix": "> ",
+                            "selected_style": {"fg": "black", "bg": "cyan"}
+                        },
+                        "cell_scroll": true,
+                        "scroll": {
+                            "vertical": true,
+                            "horizontal": true,
+                            "horizontal_mode": "overflowing_cells_only",
+                            "clamp_cells": true,
+                            "page_overlap": 2
+                        },
+                        "status_line": true,
+                        "header_style": {"underlined": true},
+                        "column_spacing": 1,
+                        "native_keyboard": false
+                    },
+                    "on": [
+                        {
+                            "when": {"$&&": ["$@w/ready", "$!@w/busy"]},
+                            "events": {
+                                "key:space": {"action": "table.selection.toggle_row", "advance": true},
+                                "key:a": "table.selection.select_visible",
+                                "key:shift+a": "table.selection.select_all",
+                                "key:i": "table.selection.invert_visible",
+                                "key:shift+i": "table.selection.invert",
+                                "key:[ctrl+@ ctrl+space]": "table.selection.range",
+                                "key:up": {"action": "table.move", "direction": "up"},
+                                "key:down": {"action": "table.move", "direction": "down"},
+                                "key:page_up": {"action": "table.page", "direction": "up"},
+                                "key:page_down": {"action": "table.page", "direction": "down"},
+                                "key:left": {"action": "table.scroll", "dx": -1},
+                                "key:right": {"action": "table.scroll", "dx": 1},
+                                "key:enter": "apply_ownership"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "actions": {
+        "build_choices": {
+            "$set": [
+                "$target",
+                {
+                    "$array.concat": [
+                        [{"value": {"id": null, "name": "Don't change"}, "label": "Don't change"}],
+                        {
+                            "$array.unique": {
+                                "$map": [
+                                    {"$array.concat": ["$@w/scan/data", "$@w/ancestor_scan/data"]},
+                                    {
+                                        "value": {"id": "$id_value", "name": "$name_value"},
+                                        "label": "$name_value"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "toggle_recursive": {"$toggle": "$@p/recursive"},
+        "show_notice": [
+            {"$set": {"$@w/message": "$message", "$@w/screen": "notice", "$@w/ready": false, "$@w/scan": null, "$@w/ancestor_scan": null}},
+            {"$focus": "acknowledge"}
+        ],
+        "apply_ownership": [
+            {"$set": ["$@w/busy", true]},
+            {
+                "$fs.chown": {
+                    "path": "$@p/selected_paths",
+                    "user": "$@p/user/id",
+                    "group": "$@p/group/id",
+                    "result": "$@p/result",
+                    "on_error": "continue",
+                    "job": "apply_ownership"
+                }
+            },
+            {"$?": ["$@p/result/ok", "quit", {"$set": {"$@w/busy": false, "$@w/ready": false}}]}
+        ],
+        "scan_paths": [
+            {"$set": {"$@w/ready": false, "$@w/scan": null, "$@w/screen": "scanning"}},
+            {
+                "$fs.list": {
+                    "path": ".",
+                    "kind": "file",
+                    "hidden": true,
+                    "recursive": "$@p/recursive",
+                    "result": "$@w/scan",
+                    "job": "scan_paths",
+                    "on_error": "continue"
+                }
+            },
+            {
+                "$?": [
+                    "$@w/scan/ok",
+                    [
+                        {
+                            "$set": {
+                                "$@w/rows": {
+                                    "$map": [
+                                        {
+                                            "$filter": [
+                                                "$@w/scan/data",
+                                                {
+                                                    "$||": [
+                                                        {
+                                                            "$&&": [
+                                                                {"$!=": ["$@p/user/id", null]},
+                                                                {"$!=": ["$l_e/uid", "$@p/user/id"]}
+                                                            ]
+                                                        },
+                                                        {
+                                                            "$&&": [
+                                                                {"$!=": ["$@p/group/id", null]},
+                                                                {"$!=": ["$l_e/gid", "$@p/group/id"]}
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {"owner": "$l_e/owner", "path": "$l_e/path"}
+                                    ]
+                                },
+                                "$@w/scan": null
+                            }
+                        },
+                        {
+                            "$?": [
+                                {"$len": "$@w/rows"},
+                                [
+                                    {"$set": {"$@w/ready": true, "$@w/screen": "paths"}},
+                                    {"$focus": "paths_table"}
+                                ],
+                                {"action": "show_notice", "message": "No files need an ownership change."}
+                            ]
+                        }
+                    ],
+                    {"action": "show_notice", "message": "Directory scan failed. No ownership changes were made."}
+                ]
+            }
+        ]
+    }
+}

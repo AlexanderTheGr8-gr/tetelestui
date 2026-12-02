@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "app": {
+    "title": "Change owner"
+  },
+  "state": {
+    "data": {
+      "recursive": false,
+      "selected_user": "alice",
+      "selected_group": "staff",
+      "selected_paths": []
+    },
+    "runtime": {
+      "config": {
+        "legend": {
+          "selected_user": "Space: open user list | ↑/↓: navigate",
+          "selected_group": "Space: open group list | ↑/↓: navigate",
+          "paths_table": "Space: toggle | a: all | A: none | i: invert | PgUp/PgDn: navigate"
+        }
+      }
+    }
+  },
+  "focus": { "initial": "selected_user" },
+  "theme": {
+    "engine": "rat-theme4",
+    "palette": "Imperial",
+    "style": {
+      "normal": { "fg": "white", "bg": "reset" },
+      "focus": { "fg": "reset", "bg": "yellow", "bold": true },
+      "selected": { "fg": "reset", "bg": "cyan", "bold": true }
+    },
+    "styles": {
+      "yAdvancedTable": {
+        "style": "$style.normal",
+        "focus_style": "$style.focus",
+        "select_row_style": null,
+        "show_row_focus": true
+      },
+      "rwChoice": {
+        "style": "$style.normal",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.normal"
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "main",
+      "root": {
+        "compact": "picker_compact",
+        "wide": "picker",
+        "default": "picker_compact"
+      }
+    },
+    { "id": "popup", "root": false, "surface_order": "activation" }
+  ],
+  "on": {
+    "key:*": {
+      "action": "toggle",
+      "target": "$/data/recursive"
+    },
+    "key:shift+*": {
+      "action": "toggle",
+      "target": "$/data/recursive"
+    },
+    "key:enter": "return",
+    "key:q": "quit",
+    "key:ctrl+c": "quit"
+  },
+  "breakpoints": {
+    "compact": {
+      "width": { "min": 0, "max": 79 }
+    },
+    "wide": {
+      "width": { "min": 80 }
+    }
+  },
+  "nodes": {
+    "selected_user": {
+      "type": "rwChoice",
+      "id": "selected_user",
+      "focus": { "enabled": true, "order": 10 },
+      "bind": "$/data/selected_user",
+      "surfaces": { "popup": "popup" },
+      "props": {
+        "items": { "$map": ["$/widgets/users", { "value": "$l_e", "label": "$l_e" }] },
+        "popup_len": 7,
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": "User"
+          }
+        },
+        "style": "$style.normal",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.normal",
+        "select_marker": ">"
+      }
+    },
+    "selected_group": {
+      "type": "rwChoice",
+      "id": "selected_group",
+      "focus": { "enabled": true, "order": 20 },
+      "bind": "$/data/selected_group",
+      "surfaces": { "popup": "popup" },
+      "props": {
+        "items": { "$map": ["$/widgets/groups", { "value": "$l_e", "label": "$l_e" }] },
+        "popup_len": 7,
+        "popup_block": {
+          "type": "rBlock",
+          "props": {
+            "constructor": "bordered",
+            "title": "Group"
+          }
+        },
+        "style": "$style.normal",
+        "focus_style": "$style.focus",
+        "select_style": "$style.selected",
+        "popup_style": "$style.normal",
+        "select_marker": ">"
+      }
+    },
+    "paths_table": {
+      "type": "yAdvancedTable",
+      "id": "paths_table",
+      "focus": { "enabled": true, "order": 30 },
+      "bind": "$/data/selected_paths",
+      "state": {
+        "selected_rows": { "lead": 0 }
+      },
+      "props": {
+        "columns": "$/widgets/paths_table/columns",
+        "data": "$/widgets/paths",
+        "value_field": "path",
+        "multiple": true,
+        "selection": {
+          "mode": "multi",
+          "navigation": "cursor"
+        },
+        "cell_scroll": true,
+        "show_row_focus": true,
+        "style": "$style.normal",
+        "focus_style": "$style.focus",
+        "select_row_style": null,
+        "scroll": {
+          "vertical": true,
+          "horizontal": true,
+          "horizontal_mode": "overflowing_cells_only",
+          "step": 10,
+          "page_step": "viewport"
+        }
+      },
+      "on": {
+        "key:a": { "action": "table.selection.select_all" },
+        "key:α": { "action": "table.selection.select_all" },
+        "key:shift+a": { "action": "table.selection.clear" },
+        "key:shift+α": { "action": "table.selection.clear" },
+        "key:i": { "action": "table.selection.invert" },
+        "key:ι": { "action": "table.selection.invert" },
+        "key: ": { "action": "table.selection.toggle_row" },
+        "key:left": { "action": "table.scroll", "dx": -8 },
+        "key:right": { "action": "table.scroll", "dx": 8 }
+      }
+    },
+    "picker": {
+      "type": "rLayout",
+      "props": {
+        "direction": "vertical",
+        "constraints": ["length:1", "length:2", "min:7", "length:2"],
+        "spacing": 1
+      },
+      "children": [
+        {
+          "type": "rwCheckbox",
+          "id": "recursive_checkbox",
+          "focus": false,
+          "bind": "$/data/recursive",
+          "props": {
+            "label": "Recursive",
+            "style": "$style.normal",
+            "focus_style": "$style.selected"
+          }
+        },
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "horizontal",
+            "constraints": ["percentage:50", "percentage:50"],
+            "spacing": 1
+          },
+          "children": [
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "vertical",
+                "constraints": ["length:1", "length:2"],
+                "spacing": 0
+              },
+              "children": [
+                {
+                  "type": "rParagraph",
+                  "props": {
+                    "text": "User",
+                    "style": { "fg": "cyan", "bold": true }
+                  }
+                },
+                {"ref": "selected_user"}
+              ]
+            },
+            {
+              "type": "rLayout",
+              "props": {
+                "direction": "vertical",
+                "constraints": ["length:1", "length:2"],
+                "spacing": 0
+              },
+              "children": [
+                {
+                  "type": "rParagraph",
+                  "props": {
+                    "text": "Group",
+                    "style": { "fg": "cyan", "bold": true }
+                  }
+                },
+                {"ref": "selected_group"}
+              ]
+            }
+          ]
+        },
+        {"ref": "paths_table"},
+        {
+          "type": "rParagraph",
+          "props": {
+            "style": { "fg": "yellow" },
+            "text": {"$state": {"$format_0": ["/runtime/config/legend/{{id}}", {"id": "$/runtime/focused"}]}}
+          }
+        }
+      ]
+    },
+    "picker_compact": {
+      "type": "rLayout",
+      "props": {
+        "direction": "vertical",
+        "constraints": [
+          "length:2",
+          "length:3",
+          "length:3",
+          "min:7",
+          "length:3"
+        ],
+        "spacing": 1
+      },
+      "children": [
+        {
+          "type": "rwCheckbox",
+          "id": "recursive_checkbox_compact",
+          "focus": false,
+          "bind": "$/data/recursive",
+          "props": {
+            "label": "Recursive [*]",
+            "style": "$style.normal"
+          }
+        },
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "constraints": ["length:1", "length:2"],
+            "spacing": 0
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "User",
+                "style": { "fg": "cyan", "bold": true }
+              }
+            },
+            { "ref": "selected_user" }
+          ]
+        },
+        {
+          "type": "rLayout",
+          "props": {
+            "direction": "vertical",
+            "constraints": [
+              "length:1",
+              "length:2"
+            ],
+            "spacing": 0
+          },
+          "children": [
+            {
+              "type": "rParagraph",
+              "props": {
+                "text": "Group",
+                "style": { "fg": "cyan", "bold": true }
+              }
+            },
+            { "ref": "selected_group" }
+          ]
+        },
+        { "ref": "paths_table" },
+        {
+          "type": "rParagraph",
+          "props": {
+            "text": "a: all  A: none  i: invert  Space: toggle  PgUp/PgDn: page  Shift+←/→: text  Ctrl+←/→: columns  *: recursive  Enter: return  q: quit",
+            "style": { "fg": "yellow" }
+          }
+        }
+      ]
+    }
+  },
+  "data_files": {
+    "$/widgets/paths_table/columns": "user_group_path_picker_data/columns.json",
+    "$/widgets/users": "user_group_path_picker_data/users.json",
+    "$/widgets/groups": "user_group_path_picker_data/groups.json",
+    "$/widgets/paths": "user_group_path_picker_data/paths.json"
+  }
+}

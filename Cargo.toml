@@ -1,11 +1,29 @@
 [package]
 name = "tetelestui"
-version = "0.1.0"
-edition = "2024"
+version = "1.0.0-rc.1"
+edition = "2026"
 
 [dependencies]
 anyhow = "1"
+libloading = "0.8"
+miniz_oxide = "=0.8.9"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+serde-saphyr = "1.2"
+nu-json = { version = "0.115", default-features = false }
+rat-salsa = "4.0.3"
+rat-theme4 = "4.5.3"
+ratatui = { version = "0.30.1", default-features = false, features = ["crossterm", "crossterm_0_29", "all-widgets", "layout-cache", "macros"] }
 
-ratatui = "0.30"
+time = "0.3"
+chrono = "0.4"
+rat-widget = { version = "3.2.1", default-features = false }
+rat-cursor = "2.0"
+ratatui-core = "0.1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+color-eyre = "0.6"
+crossterm = "0.29"

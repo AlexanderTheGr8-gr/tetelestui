@@ -1,0 +1,59 @@
+{
+  "type": "rMonthly",
+  "props": {
+    "display_date": "2024-06-29",
+    "events": {
+      "today": {
+        "fg": "red",
+        "bold": true
+      },
+      "items": [
+        {
+          "date": "2024-06-29",
+          "style": {
+            "fg": "blue",
+            "italic": true,
+            "bold": true
+          }
+        },
+        {
+          "date": "2024-06-01",
+          "style": {
+            "fg": "yellow",
+            "underlined": true
+          }
+        }
+      ]
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " Schema Monthly ",
+        "border_style": {
+          "fg": "cyan"
+        },
+        "padding": {
+          "left": 1,
+          "right": 1,
+          "top": 1,
+          "bottom": 0
+        }
+      }
+    },
+    "show_surrounding": {
+      "fg": "dark_gray"
+    },
+    "show_month_header": {
+      "bold": true,
+      "fg": "yellow"
+    },
+    "show_weekdays_header": {
+      "italic": true,
+      "fg": "light_green"
+    },
+    "default_style": {
+      "fg": "white"
+    }
+  }
+}

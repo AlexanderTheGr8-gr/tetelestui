@@ -1,0 +1,17 @@
+[
+  {
+    "key": "from",
+    "title": "From",
+    "width": "length:12"
+  },
+  {
+    "key": "to",
+    "title": "To",
+    "width": "length:12"
+  },
+  {
+    "key": "path",
+    "title": "Path",
+    "width": "fill:1"
+  }
+]

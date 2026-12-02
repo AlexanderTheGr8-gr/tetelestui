@@ -1,0 +1,40 @@
+{
+  "type": "rwFileDialog",
+  "id": "files_dialog",
+  "state": {
+    "use_default_roots": true,
+    "last_path": ".",
+    "active": true,
+    "mode": "open",
+    "path": ".",
+    "roots": [
+      {
+        "name": "project",
+        "path": "."
+      }
+    ]
+  },
+  "props": {
+    "ok_text": "Open",
+    "cancel_text": "Cancel",
+    "left": "percentage:8",
+    "right": "percentage:8",
+    "top": "length:2",
+    "bottom": "length:2",
+    "style": {
+      "fg": "white",
+      "bg": "black"
+    },
+    "block": {
+      "type": "rBlock",
+      "props": {
+        "constructor": "bordered",
+        "title": " rat-widget FileDialog ",
+        "border_type": "rounded",
+        "border_style": {
+          "fg": "cyan"
+        }
+      }
+    }
+  }
+}

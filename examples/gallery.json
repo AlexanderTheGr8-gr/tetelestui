@@ -1,0 +1,46 @@
+{
+    "version": 1,
+    "app": {"title": "Tetelestui example gallery", "help": false},
+    "state": {
+        "data": {"index": 0},
+        "widgets": {"entries": [], "count": 0, "status": "Select an example."}
+    },
+    "focus": {"initial": "gallery_list"},
+    "on_global": {
+        "key:enter": ["event.prevent_default", {"action": "return", "value": "$/data/index"}],
+        "key:escape": ["event.prevent_default", "quit"],
+        "key:q": ["event.prevent_default", "quit"]
+    },
+    "children": [
+        {
+            "type": "rLayout",
+            "props": {"direction": "vertical", "constraints": ["length:2", "min:1", "length:2"], "margin": 1},
+            "children": [
+                {
+                    "type": "rParagraph",
+                    "props": {"text": "Tetelestui example gallery\nUp/Down, PgUp/PgDn: Select | Enter: Open | Esc/q: Exit", "style": {"fg": "cyan", "bold": true}}
+                },
+                {
+                    "type": "rwList",
+                    "id": "gallery_list",
+                    "focus": true,
+                    "bind": "$/data/index",
+                    "state": {"rows": "$/widgets/count", "scroll_selection": true},
+                    "props": {
+                        "items": "$/widgets/entries",
+                        "highlight_symbol": "> ",
+                        "highlight_spacing": "always",
+                        "scroll_padding": 1,
+                        "focus_style": {"fg": "black", "bg": "cyan", "bold": true},
+                        "select_style": {"fg": "black", "bg": "yellow"},
+                        "block": {"constructor": "bordered", "title": " Examples "}
+                    }
+                },
+                {
+                    "type": "rParagraph",
+                    "props": {"text": "$/widgets/status", "wrap": true}
+                }
+            ]
+        }
+    ]
+}
