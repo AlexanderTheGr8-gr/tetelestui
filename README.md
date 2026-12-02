@@ -38,3 +38,10 @@ Open [docs/offline/index.html](docs/offline/index.html) locally in a browser. Th
 - [Roadmap](Project_Roadmap.txt) and [implementation checklist](Project_Checklist.md): contract and current verification status.
 
 Linux is the tested runtime target and the only current release-builder target. Windows backends exist but Windows compilation, runtime behavior and distribution remain experimental. Level 3 plugins are trusted native code with strict build-specific ABI compatibility. Review schemas that perform actual OS operations before running them.
+
+
+## License
+
+Tetelestui is licensed under the [BSD-2-Clause License](LICENSE).
+
+Copyright (c) 2026, AlexanderTheGr8-gr.
